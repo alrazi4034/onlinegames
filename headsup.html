@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b1055">
+<title>على الجبهة | Heads Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Lalezar&family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b1055;--bg2:#4a1b8c;--y:#ffd23f;--pink:#ff4f8b;--green:#20c46b;--orange:#ff8a1f;--w:#fff;--ink:#1b0b33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;min-height:100%;font-family:"Cairo",Tahoma,sans-serif;color:var(--w);
+  background:radial-gradient(circle at 20% 10%,#5d23b0 0,transparent 45%),radial-gradient(circle at 90% 90%,#8a1f6e 0,transparent 40%),var(--bg);overscroll-behavior:none}
+body{min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:16px;padding:12px 16px;font-size:17px;font-weight:900;color:var(--ink);background:var(--w);
+  box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.screen{display:none;min-height:100dvh;flex-direction:column;padding:16px;gap:14px;max-width:820px;margin:0 auto}
+.screen.active{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{padding:8px 12px;font-size:14px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.logo{text-align:center;margin:4px 0 0}
+.logo h1{font-family:"Lalezar","Cairo";font-size:54px;margin:0;line-height:1;color:var(--y);text-shadow:4px 4px 0 var(--pink)}
+html[lang=en] .logo h1{font-family:"Bungee",sans-serif;font-size:44px}
+.logo p{margin:4px 0 0;opacity:.8;font-weight:700}
+.box{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:14px}
+.box h3{margin:0 0 10px;font-size:16px;color:var(--y)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;padding:9px 6px;font-size:15px;background:rgba(255,255,255,.15);color:#fff;box-shadow:none;min-width:60px}
+.seg button.on{background:var(--y);color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.cat{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent}
+.cat .e{font-size:30px}.cat small{opacity:.7;font-size:12px}
+.cat.on{background:var(--pink);border-color:var(--y)}
+.teams{display:flex;flex-direction:column;gap:8px}
+.teams .row{display:flex;gap:6px}
+input{flex:1;padding:10px 12px;border-radius:12px;border:none;font-size:16px;font-family:inherit;font-weight:800;background:#fff;color:var(--ink)}
+.rm{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;padding:8px 14px}
+.go{background:var(--y);font-size:22px;padding:16px;box-shadow:0 6px 0 #c99a00}
+.go2{background:var(--green);color:#fff;box-shadow:0 6px 0 #138046}
+.hint{font-size:13px;opacity:.75;text-align:center;margin:0;line-height:1.7}
+/* ready */
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.center h2{font-family:"Lalezar","Cairo";font-size:38px;margin:0;color:var(--y)}
+html[lang=en] .center h2{font-family:"Bungee"}
+.phone-ico{font-size:80px;animation:tilt 2s infinite ease-in-out}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-20deg)}70%{transform:rotate(20deg)}}
+.how{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.how div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;font-weight:800;font-size:15px}
+/* play */
+#s-play{padding:0;max-width:none;position:fixed;inset:0;min-height:0;background:var(--bg2);overflow:hidden}
+#s-play.flash-ok{background:var(--green)!important}
+#s-play.flash-pass{background:var(--orange)!important}
+.zone{position:absolute;top:0;bottom:0;width:50%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(14px,env(safe-area-inset-bottom));z-index:2}
+.zone span{background:rgba(0,0,0,.25);padding:6px 14px;border-radius:999px;font-weight:900;font-size:15px;opacity:.85;pointer-events:none}
+.zone.r{right:0}.zone.l{left:0}
+.zone:active{background:rgba(255,255,255,.08)}
+.word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 30px;z-index:1;pointer-events:none}
+.word div{font-family:"Lalezar","Cairo";font-size:min(16vw,22vh);line-height:1.05;text-shadow:5px 5px 0 rgba(0,0,0,.25);word-break:break-word}
+html[lang=en] .word div{font-family:"Bungee","Cairo";font-size:min(11vw,18vh)}
+.hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 18px;z-index:3;pointer-events:none}
+.hud b{font-family:"Bungee",monospace;font-size:30px;background:rgba(0,0,0,.25);padding:2px 14px;border-radius:12px}
+.hud .sc{font-size:20px;font-weight:900;background:rgba(0,0,0,.25);padding:4px 12px;border-radius:12px}
+.hud .stop{pointer-events:auto;background:rgba(0,0,0,.3);color:#fff;box-shadow:none;padding:6px 12px;font-size:14px}
+.timebar{position:absolute;bottom:0;left:0;height:6px;background:var(--y);z-index:3;transition:width 1s linear}
+.big-count{font-family:"Bungee";font-size:min(40vw,50vh);color:var(--y)}
+.rotate{display:none;position:fixed;inset:0;background:var(--bg);z-index:10;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:20px;font-weight:900;font-size:20px}
+.rotate .e{font-size:70px;animation:rot 1.6s infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+/* results */
+.res-head{text-align:center}
+.res-head .n{font-family:"Bungee";font-size:70px;color:var(--y);line-height:1}
+.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.list span{padding:6px 12px;border-radius:999px;font-weight:900;font-size:16px}
+.list .ok{background:var(--green)}.list .ps{background:rgba(255,255,255,.15);text-decoration:line-through;opacity:.75}
+.board{display:flex;flex-direction:column;gap:6px}
+.board div{display:flex;justify-content:space-between;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;font-weight:900;font-size:18px}
+.board div.cur{background:var(--pink)}
+.board div b{color:var(--y)}
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<section class="screen active" id="s-setup">
+  <div class="top">
+    <button class="pill" onclick="toggleFS()" data-t="fs"></button>
+    <div class="seg" style="width:140px">
+      <button id="l-ar" class="on" onclick="setLang('ar')">عربي</button>
+      <button id="l-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+  <div class="logo"><h1 data-t="title"></h1><p data-t="sub"></p></div>
+
+  <div class="box"><h3 data-t="catT"></h3><div class="cats" id="cats"></div></div>
+
+  <div class="box">
+    <h3 data-t="timeT"></h3>
+    <div class="seg" id="times"></div>
+  </div>
+
+  <div class="box">
+    <h3 data-t="teamsT"></h3>
+    <div class="teams" id="teams"></div>
+    <button class="rm" style="margin-top:8px;width:100%" onclick="addTeam()" data-t="addTeam"></button>
+  </div>
+
+  <div class="box">
+    <h3 data-t="ctrlT"></h3>
+    <div class="seg">
+      <button id="c-both" class="on" onclick="setCtrl('both')" data-t="cBoth"></button>
+      <button id="c-tilt" onclick="setCtrl('tilt')" data-t="cTilt"></button>
+      <button id="c-touch" onclick="setCtrl('touch')" data-t="cTouch"></button>
+    </div>
+    <div class="seg" style="margin-top:8px">
+      <button id="snd" class="on" onclick="toggleOpt('snd')" data-t="sound"></button>
+      <button id="flip" onclick="toggleOpt('flip')" data-t="flip"></button>
+    </div>
+    <p class="hint" style="margin-top:8px" data-t="flipHint"></p>
+  </div>
+
+  <button class="go" onclick="startGame()" data-t="start"></button>
+</section>
+
+<!-- READY -->
+<section class="screen" id="s-ready">
+  <div class="center">
+    <div id="ready-team" style="font-weight:900;font-size:22px;background:var(--pink);padding:6px 18px;border-radius:999px"></div>
+    <div class="phone-ico">📱</div>
+    <h2 data-t="putT"></h2>
+    <div class="how" id="how"></div>
+    <button class="go" onclick="beginRound()" data-t="ready"></button>
+    <button class="pill" onclick="show('s-setup')" data-t="back"></button>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="s-play">
+  <div class="hud">
+    <b id="timer">60</b>
+    <span class="sc" id="live-sc">✓ 0</span>
+    <button class="stop" onclick="endRound()" data-t="stop"></button>
+  </div>
+  <div class="word"><div id="word"></div></div>
+  <div class="zone l" onpointerdown="touchAct('pass',event)"><span data-t="zPass"></span></div>
+  <div class="zone r" onpointerdown="touchAct('ok',event)"><span data-t="zOk"></span></div>
+  <div class="timebar" id="timebar"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="screen" id="s-res">
+  <div class="res-head">
+    <div id="res-team" style="font-weight:900;font-size:20px"></div>
+    <div class="n" id="res-n">0</div>
+    <div data-t="correct" style="font-weight:800;opacity:.8"></div>
+  </div>
+  <div class="box"><div class="list" id="res-list"></div></div>
+  <div class="box"><h3 data-t="scoreT"></h3><div class="board" id="board"></div></div>
+  <button class="go go2" onclick="nextTurn()" id="next-btn"></button>
+  <button class="pill" style="align-self:center" onclick="show('s-setup')" data-t="settings"></button>
+</section>
+
+<div class="rotate" id="rotate"><div class="e">📱</div><div data-t="rotateT"></div></div>
+
+<script>
+/* ================= WORDS ================= */
+const CATS = [
+ {id:'animals',e:'🦁',ar:'حيوانات',en:'Animals',
+  wa:'أسد نمر فيل زرافة حصان جمل غزال ذئب ثعلب أرنب قطة كلب فأر سنجاب دب قرد تمساح سلحفاة ثعبان ضفدع نسر صقر بومة ببغاء طاووس بطريق دجاجة بطة نحلة نملة فراشة عنكبوت عقرب قرش حوت دلفين أخطبوط كنغر باندا خفاش حمار_وحشي فرس_النهر وحيد_القرن قنفذ حلزون ديناصور',
+  we:'Lion Tiger Elephant Giraffe Horse Camel Wolf Fox Rabbit Cat Dog Mouse Squirrel Bear Monkey Crocodile Turtle Snake Frog Eagle Falcon Owl Parrot Peacock Penguin Chicken Duck Bee Ant Butterfly Spider Scorpion Shark Whale Dolphin Octopus Kangaroo Panda Bat Zebra Hippo Rhino Hedgehog Snail Dinosaur Gorilla Flamingo Koala'},
+ {id:'food',e:'🍕',ar:'أكل وشرب',en:'Food',
+  wa:'بيتزا برجر شاورما فلافل كبسة مندي هريس لقيمات بلاليط كنافة بقلاوة آيس_كريم شوكولاتة كعكة بسكويت فشار عصير قهوة شاي حليب خبز جبن عسل بيض أرز معكرونة شوربة سلطة بطاطس_مقلية دونات تفاح موز برتقال عنب بطيخ فراولة مانجو أناناس تمر ليمون جزر طماطم خيار بصل ذرة',
+  we:'Pizza Burger Shawarma Falafel Sushi Pasta Noodles Taco Sandwich Hot_Dog Ice_Cream Chocolate Cake Cookie Donut Popcorn Pancake Waffle Juice Coffee Tea Milk Bread Cheese Honey Egg Rice Soup Salad French_Fries Apple Banana Orange Grape Watermelon Strawberry Mango Pineapple Lemon Carrot Tomato Cucumber Onion Corn Cereal Yogurt Candy Steak'},
+ {id:'jobs',e:'👨‍⚕️',ar:'مهن',en:'Jobs',
+  wa:'طبيب معلم مهندس طيار شرطي جندي طباخ نجار حداد فلاح صياد رسام خياط ممرض قاضي محامي مدرب حلاق ميكانيكي سائق رائد_فضاء مصور ممثل مغني مذيع صحفي إطفائي ساعي_البريد بائع خباز كهربائي سباك طبيب_أسنان صيدلي مبرمج حارس مضيف_طيران عالم مزارع قبطان غواص',
+  we:'Doctor Teacher Engineer Pilot Police_Officer Soldier Chef Carpenter Farmer Fisherman Painter Tailor Nurse Judge Lawyer Coach Barber Mechanic Driver Astronaut Photographer Actor Singer Reporter Firefighter Postman Baker Electrician Plumber Dentist Pharmacist Programmer Guard Flight_Attendant Scientist Captain Diver Magician Clown Lifeguard Architect Waiter Librarian Vet Detective'},
+ {id:'things',e:'🔑',ar:'أشياء',en:'Objects',
+  wa:'مفتاح كرسي طاولة سرير مرآة ساعة مصباح شمعة سجادة وسادة ثلاجة فرن مروحة مظلة نظارة قبعة حذاء حقيبة قلم كتاب مسطرة مقص هاتف حاسوب كاميرا سماعة تلفاز ريموت شاحن فرشاة_أسنان مشط صابون منشفة مكنسة دلو مطرقة حبل سلم بالون جرس خاتم محفظة',
+  we:'Key Chair Table Bed Mirror Clock Lamp Candle Carpet Pillow Fridge Oven Fan Umbrella Glasses Hat Shoe Backpack Pen Book Ruler Scissors Phone Laptop Camera Headphones TV Remote Charger Toothbrush Comb Soap Towel Broom Bucket Hammer Rope Ladder Balloon Bell Ring Wallet Spoon Fork Cup Plate Blanket'},
+ {id:'places',e:'🌍',ar:'دول ومدن وأماكن',en:'Places',
+  wa:'دبي أبوظبي الشارقة العين رأس_الخيمة الفجيرة مكة المدينة_المنورة الرياض القاهرة بغداد دمشق عمّان بيروت تونس المغرب الجزائر الكويت قطر البحرين عُمان مصر الأردن فلسطين تركيا اليابان الصين الهند فرنسا لندن أمريكا البرازيل برج_خليفة الأهرامات برج_إيفل مطار مستشفى مدرسة سوق شاطئ صحراء حديقة_الحيوان ملعب متحف',
+  we:'Dubai Abu_Dhabi Paris London New_York Tokyo Rome Cairo Mecca Istanbul Beijing Moscow Sydney Egypt Japan China India France Brazil Canada Mexico Italy Spain Germany Burj_Khalifa Pyramids Eiffel_Tower Great_Wall Statue_of_Liberty Airport Hospital School Market Beach Desert Zoo Stadium Museum Library Cinema Mall Hotel Restaurant Farm Jungle Volcano Island North_Pole'},
+ {id:'sports',e:'⚽',ar:'رياضة',en:'Sports',
+  wa:'كرة_القدم كرة_السلة كرة_الطائرة تنس سباحة جري ملاكمة كاراتيه جودو تايكوندو جمباز تزلج غوص ركوب_الخيل سباق_الهجن صيد_بالصقور ركوب_الدراجات شطرنج بولينغ غولف كريكيت تنس_الطاولة رفع_أثقال قفز_طويل تسلق ركمجة كرة_اليد بلياردو رماية سهام هدف حكم صافرة ميدالية كأس ملعب حارس_مرمى ضربة_جزاء تسلل',
+  we:'Football Basketball Volleyball Tennis Swimming Running Boxing Karate Judo Gymnastics Skiing Diving Horse_Riding Cycling Chess Bowling Golf Cricket Ping_Pong Weightlifting Long_Jump Climbing Surfing Handball Billiards Archery Baseball Skateboarding Wrestling Rugby Hockey Marathon Goal Referee Whistle Medal Trophy Stadium Goalkeeper Penalty Olympics Yoga Darts Fencing Rowing'},
+ {id:'acts',e:'🎭',ar:'أفعال (مثّلها)',en:'Actions',
+  wa:'يسبح يطير يركض يقفز ينام يأكل يشرب يضحك يبكي يغني يرقص يرسم يكتب يقرأ يطبخ يغسل يكنس يصطاد يتسلق يقود_سيارة يركب_دراجة يعطس يتثاءب يصفق يصفّر يلعب_كرة يتصل_بالهاتف يلتقط_صورة يحلق يمشط_شعره يفرش_أسنانه يرتدي_حذاء يحمل_حقيبة يدفع_عربة يسحب_حبل يرمي_كرة يمسك_مظلة يفتح_باب يشعر_بالبرد',
+  we:'Swimming Flying Running Jumping Sleeping Eating Drinking Laughing Crying Singing Dancing Drawing Writing Reading Cooking Washing Sweeping Fishing Climbing Driving Cycling Sneezing Yawning Clapping Whistling Kicking Calling Taking_a_Selfie Brushing_Teeth Combing_Hair Tying_Shoes Pushing Pulling Throwing Catching Typing Knocking Hugging Waving Sliding Skipping Juggling Boxing Praying Shivering Hiccup'},
+ {id:'school',e:'🏫',ar:'المدرسة',en:'School',
+  wa:'معلم طالب مدير فصل سبورة طباشير دفتر كتاب قلم_رصاص ممحاة مسطرة حقيبة واجب اختبار شهادة جرس استراحة مقصف طابور_الصباح ملعب مكتبة مختبر حاسوب رياضيات علوم عربي إنجليزي تاريخ جغرافيا فن موسيقى تربية_رياضية رحلة_مدرسية زي_مدرسي حافلة_المدرسة شهادة_تقدير غياب درجة كاملة مشروع روبوت',
+  we:'Teacher Student Principal Classroom Whiteboard Marker Notebook Textbook Pencil Eraser Ruler Backpack Homework Exam Report_Card Bell Break Canteen Assembly Playground Library Lab Computer Math Science Arabic English History Geography Art Music PE Field_Trip Uniform School_Bus Certificate Absent Grade Project Robot Calculator Globe Microscope Graduation Desk Locker'},
+ {id:'tech',e:'🤖',ar:'تقنية',en:'Tech',
+  wa:'روبوت ذكاء_اصطناعي إنترنت واي_فاي بلوتوث حاسوب لابتوب تابلت هاتف_ذكي شاشة لوحة_مفاتيح فأرة طابعة كاميرا ميكروفون سماعة شاحن بطارية فلاشة برمجة تطبيق لعبة_فيديو يوتيوب بريد_إلكتروني كلمة_مرور فيروس طائرة_درون واقع_افتراضي ساعة_ذكية قمر_صناعي صاروخ ليزر طابعة_ثلاثية مايكروبت سحابة رسالة_نصية سيلفي إيموجي',
+  we:'Robot Artificial_Intelligence Internet WiFi Bluetooth Computer Laptop Tablet Smartphone Screen Keyboard Mouse Printer Camera Microphone Headphones Charger Battery USB Coding App Video_Game YouTube Email Password Virus Drone Virtual_Reality Smartwatch Satellite Rocket Laser 3D_Printer Micro:bit Cloud Text_Message Selfie Emoji Website Download Hacker Joystick Server Algorithm GPS Podcast'},
+ {id:'uae',e:'🇦🇪',ar:'تراثنا الخليجي',en:'Gulf Heritage',
+  wa:'دلة فنجان قهوة_عربية تمر خيمة بخور عود صقر هجن سدو غترة عقال كندورة عباءة برقع مسباح سفينة_شراعية غوص_اللؤلؤ برجيل خور فلج نخلة واحة كثبان مجلس حناء عيد_الاتحاد علم_الإمارات عيدية لقيمات هريس خبز_رقاق كرك شيلة يولة عيالة قلعة سوق_الذهب مركب طبل ربابة',
+  we:'Dallah Arabic_Coffee Dates Tent Bukhoor Oud Falcon Camel_Race Sadu Ghutra Agal Kandura Abaya Prayer_Beads Dhow Pearl_Diving Barjeel Creek Falaj Palm_Tree Oasis Sand_Dunes Majlis Henna National_Day UAE_Flag Eidiya Luqaimat Harees Karak Yola Ayyala Fort Gold_Souk Drum Rababa Desert_Safari Mosque Lantern Crescent Dune_Bashing Camel Sheikh_Zayed_Mosque Burj_Al_Arab Louvre_Abu_Dhabi'}
+];
+CATS.forEach(c=>{ c.ar_w=c.wa.split(/\s+/).map(w=>w.replace(/_/g,' ')); c.en_w=c.we.split(/\s+/).map(w=>w.replace(/_/g,' ')); });
+
+/* ================= I18N ================= */
+const T={
+ ar:{fs:'⛶ ملء الشاشة',title:'على الجبهة',sub:'Heads Up • خمّن الكلمة قبل انتهاء الوقت',catT:'🎯 اختر الفئات (واحدة أو أكثر)',timeT:'⏱️ مدة الجولة',
+  teamsT:'👥 الفرق / اللاعبون',addTeam:'＋ إضافة فريق',ctrlT:'🎮 طريقة التحكم',cBoth:'الإمالة + اللمس',cTilt:'الإمالة فقط',cTouch:'اللمس فقط',
+  sound:'🔊 الصوت',flip:'🔄 عكس اتجاه الإمالة',flipHint:'الإمالة للأسفل = صح ✓ • الإمالة للأعلى = تخطي ✗ • لمس يمين الشاشة = صح • لمس يسار الشاشة = تخطي',
+  start:'▶ ابدأ اللعب',putT:'ضع الهاتف على جبهتك',ready:'🚀 جاهز!',back:'↩ الإعدادات',stop:'⏹ إنهاء',
+  zOk:'✓ صح — اليد اليمنى',zPass:'تخطي — اليد اليسرى ✗',correct:'إجابات صحيحة',scoreT:'🏆 النتائج',settings:'⚙️ الإعدادات',
+  rotateT:'أدر الهاتف بالعرض',next:n=>`▶ دور ${n}`,team:n=>n,timeUp:'انتهى الوقت!',noCat:'اختر فئة واحدة على الأقل',
+  how1:'⬇️ أمِل للأسفل = صح',how2:'⬆️ أمِل للأعلى = تخطي',how3:'👉 يمين = صح',how4:'👈 يسار = تخطي',sec:'ث',getReady:'استعد',words:n=>`${n} كلمة`,defTeam:i=>`فريق ${i}`},
+ en:{fs:'⛶ Fullscreen',title:'Heads Up',sub:'Guess the word before time runs out',catT:'🎯 Pick categories (one or more)',timeT:'⏱️ Round time',
+  teamsT:'👥 Teams / players',addTeam:'＋ Add team',ctrlT:'🎮 Controls',cBoth:'Tilt + Touch',cTilt:'Tilt only',cTouch:'Touch only',
+  sound:'🔊 Sound',flip:'🔄 Reverse tilt',flipHint:'Tilt down = Correct ✓ • Tilt up = Pass ✗ • Tap right half = Correct • Tap left half = Pass',
+  start:'▶ Start',putT:'Put the phone on your forehead',ready:'🚀 Ready!',back:'↩ Settings',stop:'⏹ Stop',
+  zOk:'✓ Correct — right hand',zPass:'Pass — left hand ✗',correct:'correct answers',scoreT:'🏆 Scores',settings:'⚙️ Settings',
+  rotateT:'Rotate your phone sideways',next:n=>`▶ ${n}'s turn`,team:n=>n,timeUp:"Time's up!",noCat:'Pick at least one category',
+  how1:'⬇️ Tilt down = Correct',how2:'⬆️ Tilt up = Pass',how3:'👉 Right = Correct',how4:'👈 Left = Pass',sec:'s',getReady:'Get ready',words:n=>`${n} words`,defTeam:i=>`Team ${i}`}
+};
+
+/* ================= STATE ================= */
+let lang='ar', ctrl='both', opts={snd:true,flip:false}, roundTime=60;
+let selCats=new Set(['animals','food','things']);
+let teams=[], turnIdx=0, used=new Set();
+let R=null; // round
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][k];
+
+function setLang(l){
+  lang=l; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  $('l-ar').classList.toggle('on',l==='ar'); $('l-en').classList.toggle('on',l==='en');
+  teams=teams.map((n,i)=>/^(فريق|Team) \d+$/.test(n)?T[l].defTeam(i+1):n);
+  used.clear(); render();
+}
+function render(){
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t); if(typeof v==='string') e.textContent=v;});
+  $('cats').innerHTML=CATS.map(c=>`<button class="cat ${selCats.has(c.id)?'on':''}" onclick="togCat('${c.id}')"><span class="e">${c.e}</span>${c[lang]}<small>${t('words')(c[lang+'_w'].length)}</small></button>`).join('');
+  $('times').innerHTML=[30,60,90,120].map(s=>`<button class="${s===roundTime?'on':''}" onclick="roundTime=${s};render()">${s} ${t('sec')}</button>`).join('');
+  $('teams').innerHTML=teams.map((n,i)=>`<div class="row"><input value="${n.replace(/"/g,'&quot;')}" oninput="teams[${i}]=this.value">${teams.length>1?`<button class="rm" onclick="teams.splice(${i},1);render()">✕</button>`:''}</div>`).join('');
+}
+function togCat(id){ selCats.has(id)?selCats.delete(id):selCats.add(id); render(); }
+function addTeam(){ teams.push(t('defTeam')(teams.length+1)); render(); }
+function setCtrl(c){ ctrl=c; ['both','tilt','touch'].forEach(x=>$('c-'+x).classList.toggle('on',x===c)); }
+function toggleOpt(o){ opts[o]=!opts[o]; $(o).classList.toggle('on',opts[o]); }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id)); window.scrollTo(0,0); }
+
+/* ================= SOUND ================= */
+let AC=null;
+function beep(f,d,type='sine',v=.25){
+  if(!opts.snd) return;
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=f;
+    g.gain.setValueAtTime(v,AC.currentTime); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d);
+  }catch(e){}
+}
+const sOk=()=>{beep(660,.12,'triangle');setTimeout(()=>beep(990,.18,'triangle'),110)};
+const sPass=()=>beep(220,.25,'sawtooth',.15);
+const sTick=()=>beep(880,.08,'square',.1);
+const sEnd=()=>{beep(523,.2);setTimeout(()=>beep(392,.2),200);setTimeout(()=>beep(262,.4),400)};
+
+/* ================= FULLSCREEN / ORIENTATION ================= */
+async function goFS(){
+  const el=document.documentElement;
+  try{ if(!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen(); else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen(); }catch(e){}
+  try{ await screen.orientation.lock('landscape'); }catch(e){}
+}
+function toggleFS(){
+  if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  else goFS();
+}
+const isPortrait=()=>window.innerHeight>window.innerWidth;
+function checkRotate(){ $('rotate').style.display = (R && R.running && isPortrait()) ? 'flex':'none'; }
+window.addEventListener('resize',checkRotate);
+
+/* ================= TILT ================= */
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let tiltReady=false, neutral=true, lastAct=0;
+async function askMotion(){
+  if(ctrl==='touch') return;
+  try{
+    if(typeof DeviceMotionEvent!=='undefined' && typeof DeviceMotionEvent.requestPermission==='function'){
+      const r=await DeviceMotionEvent.requestPermission(); if(r!=='granted') return;
+    }
+    if(!tiltReady){ window.addEventListener('devicemotion',onMotion); tiltReady=true; }
+  }catch(e){}
+}
+function onMotion(e){
+  if(!R||!R.running||R.counting||ctrl==='touch') return;
+  const a=e.accelerationIncludingGravity; if(!a||a.z==null) return;
+  let z = isIOS ? -a.z : a.z;   // + = screen facing up (tilt head back), - = screen facing down (nod forward)
+  if(opts.flip) z=-z;
+  if(Math.abs(z)<4){ neutral=true; return; }
+  if(!neutral || Date.now()-lastAct<700) return;
+  if(z<-7){ neutral=false; act('ok'); }
+  else if(z>7){ neutral=false; act('pass'); }
+}
+
+/* ================= GAME ================= */
+function startGame(){
+  if(!selCats.size){ alert(t('noCat')); return; }
+  teams=teams.map(s=>s.trim()).filter(Boolean); if(!teams.length) teams=[t('defTeam')(1)];
+  R=null; turnIdx=0; scores=teams.map(()=>0); used.clear();
+  askMotion(); prepTurn();
+}
+let scores=[];
+function prepTurn(){
+  $('ready-team').textContent=t('team')(teams[turnIdx]);
+  const h=[]; if(ctrl!=='touch'){h.push(t('how1'),t('how2'));} if(ctrl!=='tilt'){h.push(t('how3'),t('how4'));}
+  $('how').innerHTML=h.map(x=>`<div>${x}</div>`).join('');
+  show('s-ready');
+}
+function pool(){
+  let all=[]; CATS.forEach(c=>{ if(selCats.has(c.id)) all.push(...c[lang+'_w']); });
+  all=[...new Set(all)]; let fresh=all.filter(w=>!used.has(w));
+  if(fresh.length<10){ all.forEach(w=>used.delete(w)); fresh=all; }
+  for(let i=fresh.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fresh[i],fresh[j]]=[fresh[j],fresh[i]];}
+  return fresh;
+}
+async function beginRound(){
+  await askMotion(); await goFS();
+  R={words:pool(),i:0,log:[],left:roundTime,running:true,counting:true,timer:null};
+  show('s-play'); checkRotate();
+  $('timer').textContent=roundTime; $('live-sc').textContent='✓ 0'; $('timebar').style.width='100%';
+  let c=3; $('word').innerHTML=`<span style="font-size:.45em;display:block;opacity:.8">${t('getReady')}</span><span class="big-count">${c}</span>`;
+  sTick();
+  const iv=setInterval(()=>{
+    c--; if(!R||!R.running){clearInterval(iv);return;}
+    if(c>0){ $('word').innerHTML=`<span style="font-size:.45em;display:block;opacity:.8">${t('getReady')}</span><span class="big-count">${c}</span>`; sTick(); }
+    else { clearInterval(iv); R.counting=false; neutral=true; showWord(); beep(1046,.25,'triangle'); startTimer(); }
+  },1000);
+}
+function startTimer(){
+  R.timer=setInterval(()=>{
+    R.left--; $('timer').textContent=R.left; $('timebar').style.width=(R.left/roundTime*100)+'%';
+    if(R.left<=5 && R.left>0) sTick();
+    if(R.left<=0) endRound(true);
+  },1000);
+}
+function showWord(){
+  if(R.i>=R.words.length){ R.words.push(...pool()); }
+  $('word').textContent=R.words[R.i];
+}
+function touchAct(kind,e){ e.preventDefault(); if(ctrl==='tilt') return; act(kind); }
+function act(kind){
+  if(!R||!R.running||R.counting) return;
+  if(Date.now()-lastAct<350) return; lastAct=Date.now();
+  const w=R.words[R.i]; used.add(w);
+  R.log.push({w,ok:kind==='ok'});
+  const el=$('s-play'); el.classList.remove('flash-ok','flash-pass'); void el.offsetWidth;
+  el.classList.add(kind==='ok'?'flash-ok':'flash-pass');
+  $('word').textContent = kind==='ok' ? (lang==='ar'?'صح! ✓':'Correct! ✓') : (lang==='ar'?'تخطي ✗':'Pass ✗');
+  kind==='ok'?sOk():sPass();
+  if(navigator.vibrate) navigator.vibrate(kind==='ok'?60:[30,40,30]);
+  $('live-sc').textContent='✓ '+R.log.filter(x=>x.ok).length;
+  R.counting=true;
+  setTimeout(()=>{ el.classList.remove('flash-ok','flash-pass'); if(!R.running) return; R.counting=false; R.i++; showWord(); },650);
+}
+function endRound(timeUp){
+  if(!R||!R.running) return;
+  R.running=false; clearInterval(R.timer); checkRotate();
+  if(timeUp){ sEnd(); if(navigator.vibrate) navigator.vibrate([300,100,300]); }
+  const finish=()=>{
+    const n=R.log.filter(x=>x.ok).length; scores[turnIdx]+=n;
+    $('res-team').textContent=(timeUp?t('timeUp')+' • ':'')+t('team')(teams[turnIdx]);
+    $('res-n').textContent=n;
+    $('res-list').innerHTML=R.log.length?R.log.map(x=>`<span class="${x.ok?'ok':'ps'}">${x.ok?'✓':'✗'} ${x.w}</span>`).join(''):'—';
+    $('board').innerHTML=teams.map((tm,i)=>({tm,s:scores[i],i})).sort((a,b)=>b.s-a.s)
+      .map(o=>`<div class="${o.i===turnIdx?'cur':''}"><span>${o.tm}</span><b>${o.s}</b></div>`).join('');
+    turnIdx=(turnIdx+1)%teams.length;
+    $('next-btn').textContent=t('next')(teams[turnIdx]);
+    try{ screen.orientation.unlock(); }catch(e){}
+    show('s-res');
+  };
+  if(timeUp){ $('word').textContent=t('timeUp'); setTimeout(finish,1200); } else finish();
+}
+function nextTurn(){ prepTurn(); }
+
+/* init */
+teams=[T.ar.defTeam(1),T.ar.defTeam(2)];
+render();
+</script>
+</body>
+</html>

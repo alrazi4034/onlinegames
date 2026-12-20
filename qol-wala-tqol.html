@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1456">
+<title>قول ولا تقول</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#150b2e;--bg2:#2a1456;--panel:#2e1a5c;--panel2:#3d2580;--text:#fff;--muted:#c4b8ea;--accent:#ff8a1f;--accent2:#ffb15c;--ok:#22c55e;--bad:#ef4444;--line:rgba(255,255,255,.14);--shadow:0 8px 24px rgba(0,0,0,.35)}
+:root[data-theme=light]{--bg:#f5f0ff;--bg2:#e6dbff;--panel:#fff;--panel2:#f0e8ff;--text:#22124a;--muted:#6b5b96;--accent:#f26b00;--accent2:#ff9a3d;--line:rgba(60,30,120,.16);--shadow:0 8px 20px rgba(80,40,160,.18)}
+html{font-size:16px}
+html[data-fs="0"]{font-size:14px}html[data-fs="2"]{font-size:18px}html[data-fs="3"]{font-size:20px}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:'Segoe UI','Tajawal','Cairo','Noto Sans Arabic',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--text);line-height:1.55;overflow-x:hidden}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+#app{max-width:980px;margin:0 auto;padding:0 14px 90px}
+.screen{display:none;padding-top:10px}
+.screen.active{display:block;animation:fadeIn .25s ease}
+body.noanim *{animation:none!important;transition:none!important}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:.3em 0}
+.muted{color:var(--muted);font-size:.92rem}
+.center{text-align:center}
+.bar{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin:6px 0 12px}
+.bar h2{text-align:center;font-size:1.35rem}
+.iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:1.3rem;box-shadow:var(--shadow)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);font-weight:800;cursor:pointer;transition:transform .12s,filter .12s;text-align:center}
+.btn:active{transform:scale(.96)}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#ff5e3a);color:#fff;border:none}
+.btn.accent{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none}
+.btn.ok{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:none}
+.btn.bad{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border:none}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:40px;padding:6px 12px;border-radius:12px;font-size:.92rem}
+.btn.xl{min-height:64px;font-size:1.25rem}
+.btn.block{width:100%}
+.inp,select.inp{width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+:root[data-theme=light] .inp{background:#fff}
+textarea.inp{resize:vertical}
+label{display:block;margin:10px 0 4px;font-weight:700}
+label.chk{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;cursor:pointer}
+label.chk input{width:22px;height:22px;accent-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:42px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme=light] .chip{background:#faf7ff}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+.tab.on{background:var(--accent);color:#fff;border:none}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.det summary{cursor:pointer;font-weight:800;padding:8px 0}
+.hero{text-align:center;padding:22px 0 8px}
+.logo{font-size:4.4rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.hero h1{font-size:2.6rem;background:linear-gradient(90deg,var(--accent2),#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .hero h1{background:linear-gradient(90deg,var(--accent),#6d28d9);-webkit-background-clip:text;background-clip:text}
+.homegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.homegrid .wide{grid-column:1/-1}
+.themebtn{position:fixed;top:10px;left:10px;z-index:5}
+.team{border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:var(--bg)}
+:root[data-theme=light] .team{background:#faf7ff}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pchip{display:inline-flex;align-items:center;gap:4px;background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:.92rem}
+.pchip button{border:none;background:none;cursor:pointer;padding:2px 4px;font-size:.95rem}
+.sticky{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%);z-index:4}
+.sticky .btn{max-width:952px;margin:0 auto;display:flex}
+.numline{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;margin:6px 0}
+.numline input{text-align:center}
+.crow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.badge{display:inline-block;background:var(--panel2);border-radius:8px;padding:1px 8px;font-size:.78rem;margin-inline-start:4px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.catitem{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 8px;cursor:pointer;text-align:center;font-weight:700;min-height:70px}
+:root[data-theme=light] .catitem{background:#faf7ff}
+.catitem.on{border-color:var(--accent);background:rgba(255,138,31,.18)}
+.catitem small{display:block;color:var(--muted);font-weight:500}
+table.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th,.tbl td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl td:first-child,.tbl th:first-child{text-align:right}
+.tbl tr.first td{color:var(--accent2);font-weight:800}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat3 b{display:block;font-size:1.6rem;color:var(--accent2)}
+/* play */
+#s-play{min-height:100vh;min-height:100dvh;flex-direction:column;padding-top:6px}
+#s-play.active{display:flex}
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.hud .tn{font-weight:900;font-size:1.15rem}
+.hud-score{text-align:left}
+.hud-score b{font-size:1.8rem;color:var(--accent2)}
+.timer{font-size:2.8rem;font-weight:900;min-width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:5px solid var(--accent);background:var(--panel);font-variant-numeric:tabular-nums}
+.timer.warn{border-color:var(--bad);color:var(--bad);animation:pulse .6s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.tbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.tbar i{display:block;height:100%;width:100%;background:var(--accent);transition:width .1s linear}
+.tbar.warn i{background:var(--bad)}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:0}
+.pmsg{min-height:34px;text-align:center;font-weight:900;font-size:1.1rem;transition:opacity .2s}
+.pmsg.bad{color:var(--bad)}.pmsg.ok{color:var(--ok)}
+.wcard{background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid var(--accent);border-radius:26px;padding:18px 14px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+:root[data-theme=light] .wcard{background:#fff}
+.wcard.enter{animation:cardIn .22s ease-out}
+@keyframes cardIn{from{opacity:0;transform:translateX(30px) scale(.97)}to{opacity:1;transform:none}}
+.wcard.okfx{animation:okfx .3s}
+@keyframes okfx{50%{transform:scale(1.04);box-shadow:0 0 40px var(--ok)}}
+.wcard.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.lbl{color:var(--muted);font-size:.85rem;font-weight:700;margin-top:6px}
+.lbl.red{color:var(--bad)}
+.word{font-size:clamp(2.2rem,11vw,4.4rem);font-weight:900;margin:4px 0 10px;line-height:1.2;word-break:break-word}
+.catline{font-weight:700;color:var(--accent2)}
+.forbs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
+.fchip{background:rgba(239,68,68,.16);border:1px solid var(--bad);color:var(--text);border-radius:12px;padding:8px 14px;font-weight:800;font-size:clamp(1rem,4.6vw,1.35rem)}
+.hint{color:var(--accent2);min-height:1.2em;font-weight:700}
+.acts{display:grid;gap:8px;padding:10px 0 calc(8px + env(safe-area-inset-bottom))}
+.row3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.overlay{position:fixed;inset:0;background:rgba(10,5,25,.93);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:20;text-align:center;padding:20px}
+.overlay.open{display:flex}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:0}
+#flash.ok{background:radial-gradient(circle,rgba(34,197,94,.45),transparent 70%);animation:fl .35s}
+#flash.bad{background:radial-gradient(circle,rgba(239,68,68,.55),transparent 70%);animation:fl .5s}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+/* modal / toast */
+#modal{position:fixed;inset:0;background:rgba(10,5,25,.7);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+#modal.open{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;max-width:480px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow);animation:fadeIn .2s}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mbtns .btn{flex:1}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:12px 20px;border-radius:14px;z-index:40;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;font-weight:700}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}
+.cf{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.trans .big{font-size:4rem}
+.sb{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--bg);margin:6px 0;font-weight:800}
+.sb.cur{outline:2px solid var(--accent)}
+.winner{font-size:1.8rem;font-weight:900;color:var(--accent2)}
+.cr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+body.family{--accent:#ff4f9a;--accent2:#ffd23f}
+body.family .btn.primary{background:linear-gradient(135deg,#ff4f9a,#ff9a3d)}
+body.family .btn,body.family .card{border-radius:26px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.homegrid{grid-template-columns:1fr}.hero h1{font-size:2.1rem}.timer{min-width:76px;height:76px;font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<button class="iconbtn themebtn" id="themeBtn" data-act="theme" aria-label="تبديل المظهر">🌓</button>
+<div id="app">
+<section id="s-home" class="screen active">
+  <div class="hero"><div class="logo">🤐</div><h1>قول ولا تقول</h1>
+  <p class="muted" style="font-size:1.05rem">اشرح الكلمة السرية لفريقك… لكن إيّاك أن تنطق الكلمات الممنوعة! 😉</p></div>
+  <div class="homegrid">
+    <button class="btn primary xl wide" data-act="newGame">🎮 ابدأ لعبة جديدة</button>
+    <button class="btn accent xl wide" data-act="go" data-to="quick">⚡ لعب سريع</button>
+    <button class="btn" data-act="go" data-to="cats">🗂️ اختيار الفئات</button>
+    <button class="btn" data-act="go" data-to="words">✍️ إدارة الكلمات</button>
+    <button class="btn" data-act="go" data-to="stats">🏆 الإحصائيات والترتيب</button>
+    <button class="btn" data-act="go" data-to="howto">📖 شرح القواعد</button>
+    <button class="btn wide" data-act="go" data-to="settings">⚙️ الإعدادات</button>
+  </div>
+  <p class="muted center" id="homeNote" style="margin-top:20px"></p>
+</section>
+<section id="s-quick" class="screen"></section>
+<section id="s-setup" class="screen"></section>
+<section id="s-cats" class="screen"></section>
+<section id="s-words" class="screen"></section>
+<section id="s-stats" class="screen"></section>
+<section id="s-settings" class="screen"></section>
+<section id="s-howto" class="screen"></section>
+<section id="s-transition" class="screen"></section>
+<section id="s-play" class="screen">
+  <div class="hud">
+    <div><div class="tn" id="pTeam"></div><div class="muted" id="pSpk"></div></div>
+    <div class="timer" id="pTimer">60</div>
+    <div class="hud-score"><div class="muted">النقاط</div><b id="pScore">0</b></div>
+  </div>
+  <div class="tbar" id="pBarWrap"><i id="pBar"></i></div>
+  <div class="stage">
+    <div class="pmsg" id="pMsg"></div>
+    <div class="wcard" id="wcard">
+      <div class="catline" id="pCat"></div>
+      <div class="lbl">الكلمة المطلوب شرحها</div>
+      <div class="word" id="pWord">—</div>
+      <div class="lbl red">🚫 الكلمات الممنوعة</div>
+      <div class="forbs" id="pForb"></div>
+      <button class="btn sm ghost" id="pHint" hidden>💡 تلميح</button>
+      <div class="hint" id="pHintTxt"></div>
+    </div>
+    <div class="muted center" id="pStat" style="margin-top:8px"></div>
+  </div>
+  <div class="acts">
+    <button class="btn ok xl" id="bOk">✅ تم التخمين الصحيح</button>
+    <div class="row3"><button class="btn bad" id="bBad">🚫 الكلمة ممنوعة – مخالفة</button><button class="btn" id="bSkip">⏭️ تخطي البطاقة</button></div>
+    <div class="row3"><button class="btn" id="bPass">🔁 تمرير للاعب آخر</button><button class="btn" id="bPause">⏸️ إيقاف مؤقت</button><button class="btn" id="bEnd">🏁 إنهاء الجولة</button></div>
+  </div>
+  <div class="overlay" id="pauseOv"><h2>⏸️ اللعبة متوقفة مؤقتًا</h2><p class="muted">أُخفيت البطاقة حتى لا يراها أحد.</p>
+    <button class="btn primary xl" id="bResume">▶ متابعة</button><button class="btn" id="bEnd2">🏁 إنهاء الجولة</button></div>
+  <div class="overlay" id="forbOv"><h2 style="color:var(--bad)">🚫 مخالفة!</h2><p id="forbTxt"></p><button class="btn primary xl" id="bForbNext">التالي ▶</button></div>
+  <div id="flash"></div>
+</section>
+<section id="s-summary" class="screen"></section>
+<section id="s-results" class="screen"></section>
+</div>
+<div id="modal"></div><div id="toast"></div><div id="confetti"></div>
+
+<script>
+'use strict';
+/* ================= أدوات عامة ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\u0660-\u0669a-zA-Z0-9\s]/g,' ').toLowerCase().replace(/\s+/g,' ').trim().split(' ').map(w=>w.replace(/^ال(?=.{2})/,'')).join(' ')}
+function getP(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
+function setP(o,p,v){const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v}
+function merge(d,s){if(!s||typeof s!=='object')return d;for(const k in d){if(k in s){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))d[k]=merge(d[k],s[k]);else d[k]=s[k]}}return d}
+
+/* ================= التخزين ================= */
+const mem={};let storageOK=true,warned=false;
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);if(v===null)return (k in mem)?mem[k]:d;return JSON.parse(v)}catch(e){storageOK=false;return (k in mem)?mem[k]:d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storageOK=false;if(!warned){warned=true;setTimeout(()=>toast('⚠️ تعذر الحفظ على هذا الجهاز؛ ستعمل اللعبة لكن لن تُحفظ البيانات'),50)}return false}},
+  del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+};
+
+/* ================= الفئات وقاعدة البطاقات ================= */
+const CATS=[[1,'الطعام والمأكولات','🍕'],[2,'الفواكه والخضراوات','🍎'],[3,'الحيوانات والطيور','🦁'],[4,'الدول والمدن والمعالم','🗼'],[5,'المهن والوظائف','👨‍⚕️'],[6,'الرياضة','⚽'],[7,'الأفلام والمسلسلات','🎬'],[8,'الشخصيات الكرتونية','🧸'],[9,'المشاهير والشخصيات العامة','🌟'],[10,'التكنولوجيا والأجهزة الإلكترونية','📱'],[11,'المدرسة والتعليم','🎒'],[12,'المنزل والأثاث','🛋️'],[13,'السيارات ووسائل النقل','🚗'],[14,'الطبيعة والبيئة','🌿'],[15,'السفر والسياحة','✈️'],[16,'جسم الإنسان والحواس','👁️'],[17,'العلوم والاختراعات','🔬'],[18,'الألعاب الإلكترونية','🎮'],[19,'الأدوات والأشياء اليومية','🔧'],[20,'المشاعر والصفات الشخصية','😊'],[21,'الأمثال والتعبيرات العربية','💬'],[22,'الثقافة الإماراتية','🇦🇪'],[23,'الثقافة الفلسطينية','🇵🇸'],[24,'الثقافة الجزائرية','🇩🇿'],[25,'الثقافة الخليجية','🕌'],[26,'الثقافة العربية العامة','🌍'],[27,'المواقف الاجتماعية','🤝'],[28,'العائلة والأصدقاء','👨‍👩‍👧'],[29,'الضحك والمواقف المحرجة الخفيفة','😅'],[30,'الكلمات الصعبة والمجردة','🧠'],[31,'التقنية والذكاء الاصطناعي','🤖']];
+const CATMAP={};CATS.forEach(c=>CATMAP[c[0]]=c);
+const LVL={1:'سهل',2:'متوسط',3:'صعب',4:'خبير'};
+const TEAM_NAMES=['فريق الصقور','فريق النمور','فريق الذئاب','فريق الأسود'];
+
+/* صيغة السطر: الفئة|الصعوبة|للأطفال(1/0)|الكلمة|الممنوعة مفصولة بـ ،|تلميح اختياري */
+const RAW=`
+1|1|1|بيتزا|جبنة،إيطالية،عجينة،فرن،شرائح|دائرية وتأتي بقطع
+1|1|1|برجر|لحم،خبز،ساندويتش،وجبة سريعة،شريحة
+1|1|1|شاورما|دجاج،لحم،مشوي،لفة،مطعم
+1|1|1|كبسة|أرز،دجاج،خليجي،لحم،بهارات
+1|2|1|فلافل|حمص،مقلي،قرص،طعمية،ساندويتش
+1|2|1|كنافة|جبن،حلوى،قطر،نابلسية،رمضان
+1|2|1|هريس|قمح،لحم،خليجي،رمضان،ناعم
+1|3|1|سوشي|ياباني،سمك،أرز،عيدان،لفائف
+1|2|1|مندي|لحم،أرز،تنور،اليمن،مدخن
+1|2|1|بسبوسة|سميد،حلوى،قطر،لوز،فرن
+2|1|1|موز|أصفر،قشرة،قرد،فاكهة،مستطيل
+2|1|1|تفاح|أحمر،شجرة،قشر،آدم،فاكهة
+2|1|1|بطيخ|أخضر،صيف،أحمر،بذور،كبير
+2|1|1|برتقال|عصير،لون،حمضيات،قشر،فيتامين
+2|1|1|طماطم|صلصة،أحمر،سلطة،خضار،كاتشب
+2|1|1|جزر|أرنب،برتقالي،خضار،جذر،سلطة
+2|2|1|رمان|حبوب،أحمر،عصير،شجرة،حبات
+2|2|1|تمر|نخلة،رطب،صائم،إفطار،حلو
+2|2|1|بصل|دموع،طبخ،بكاء،قشر،طعم
+2|3|1|أفوكادو|أخضر،دهون،نواة،صحي،توست
+3|1|1|أسد|غابة،ملك،زئير،مفترس،شعر
+3|1|1|فيل|خرطوم،كبير،أفريقيا،ضخم،عاج
+3|1|1|زرافة|رقبة،طويلة،بقع،أشجار،أفريقيا
+3|1|1|بطريق|ثلج،قطب،يمشي،طائر،أبيض
+3|1|1|قطة|مواء،حيوان أليف،فأر،شوارب،لبن
+3|2|1|جمل|صحراء،سنام،عربي،سفينة،عطش
+3|2|1|صقر|طائر،قنص،جارح،خليجي،عين
+3|2|1|دلفين|بحر،ذكي،قفز،ثديي،سمك
+3|3|1|حرباء|لون،تتغير،لسان،زواحف،تتلون
+3|2|1|نحلة|عسل،لسع،خلية،زهور،طنين
+4|1|1|برج إيفل|باريس،فرنسا،حديد،أوروبا،معلم
+4|1|1|الأهرامات|مصر،فراعنة،قبر،الجيزة،صحراء
+4|2|1|برج خليفة|دبي،أطول،ناطحة،الإمارات،مبنى
+4|2|1|سور الصين|عظيم،بكين،طويل،حائط،آسيا
+4|2|1|تمثال الحرية|نيويورك،أمريكا،مشعل،هدية،أخضر
+4|3|1|اليابان|طوكيو،ساكورا،آسيا،سوشي،شمس
+4|2|1|مصر|نيل،أهرامات،القاهرة،فرعون،عربية
+4|3|1|البندقية|إيطاليا،قنوات،جندول،مياه،مدينة
+4|3|1|البتراء|الأردن،وردية،نبطية،صخر،أثرية
+4|2|1|لندن|إنجلترا،بيج بن،عاصمة،ضباب،بريطانيا
+5|1|1|طبيب|مستشفى،مريض،علاج،دواء،سماعة
+5|1|1|معلم|مدرسة،طالب،صف،سبورة،شرح
+5|1|1|شرطي|قانون،لص،زي،أمن،مخالفة
+5|1|1|طيار|طائرة،مطار،سماء،قيادة،قمرة
+5|1|1|طباخ|مطبخ،أكل،شيف،طبخ،وصفة
+5|2|1|مهندس|بناء،مشروع،تصميم،خرائط،شركة
+5|2|1|حلاق|شعر،مقص،صالون،ذقن،قص
+5|2|1|ممرض|مستشفى،مريض،حقنة،طبيب،رعاية
+5|2|1|رجل إطفاء|نار،حريق،خرطوم،سيارة،إنقاذ
+5|3|1|محاسب|أرقام،أموال،ميزانية،حسابات،شركة
+6|1|1|كرة القدم|هدف،ملعب،لاعب،حارس،مباراة
+6|1|1|سباحة|ماء،مسبح،بحر،غطس،سباق
+6|1|1|كرة السلة|سلة،قفز،أمريكا،تسديد،برتقالية
+6|2|1|تنس|مضرب،شبكة،كرة،ملعب،ويمبلدون
+6|2|1|ملاكمة|قفازات،حلبة،لكمة،بطل،نزال
+6|2|1|جري|سباق،ركض،ماراثون،سرعة،حذاء
+6|2|1|ركلة جزاء|حارس،هدف،تسديدة،مخالفة،قدم
+6|3|1|رفع الأثقال|حديد،عضلات،بطل،وزن،نادي
+6|2|1|فروسية|خيل،سباق،ركوب،قفز،فارس
+6|3|1|ماراثون|جري،42،كيلومتر،سباق،تحمل
+7|1|1|سينما|فيلم،شاشة،فشار،تذكرة،قاعة
+7|1|1|ممثل|فيلم،دور،تمثيل،مسلسل،كاميرا
+7|2|1|مسلسل|حلقات،تلفزيون،رمضان،قصة،ممثلين
+7|2|1|مخرج|فيلم،كاميرا،أكشن،توجيه،تصوير
+7|2|1|فيلم رعب|خوف،مخيف،صراخ،شبح،مظلم
+7|2|1|فشار|سينما،ذرة،مالح،كيس،فيلم
+7|3|1|كوميديا|ضحك،فيلم،مضحك،نكتة،تمثيلية
+7|3|1|وثائقي|حقيقة،فيلم،معلومات،طبيعة،تلفزيون
+7|2|1|تايتانيك|سفينة،جاك،روز،غرق،فيلم
+7|2|1|الأسد الملك|سيمبا،غابة،ديزني،فيلم،رسوم
+7|3|1|سيناريو|كاتب،حوار،فيلم،نص،قصة
+8|1|1|توم وجيري|قط،فأر،مطاردة،كرتون،جبن
+8|1|1|سبونج بوب|إسفنجة،بحر،أصفر،بيكيني،كرتون
+8|1|1|ميكي ماوس|فأر،ديزني،أذنان،كرتون،ميني
+8|1|1|سوبرمان|بطل،يطير،خارق،كريبتون،رداء
+8|1|1|سندريلا|حذاء،أميرة،قصر،منتصف الليل،عربة
+8|2|1|بوكيمون|بيكاتشو،كرات،تدريب،مخلوقات،ياباني
+8|2|1|علاء الدين|مصباح،جني،سجادة،ياسمين،أميرة
+8|2|1|نيمو|سمكة،محيط،برتقالي،أبي،رسوم
+8|2|1|ماوكلي|غابة،ولد،ذئاب،دب،كتاب
+8|3|1|هايدي|جبال،جد،سويسرا،فتاة،ماعز
+9|1|1|ميسي|كرة،أرجنتين،لاعب،هدف،برشلونة
+9|1|1|رونالدو|كرة،برتغالي،هداف،مدريد،لاعب
+9|2|1|أينشتاين|نظرية،نسبية،عالم،فيزياء،شعر
+9|2|1|محمد صلاح|ليفربول،مصري،كرة،فرعون،هداف
+9|3|1|فيروز|مطربة،لبنان،صباح،أغنية،سيدة
+9|3|1|أم كلثوم|مطربة،مصر،كوكب الشرق،أغنية،حفلة
+9|3|1|ليوناردو دافنشي|موناليزا،رسام،إيطالي،عالم،لوحة
+9|3|1|محمد علي كلاي|ملاكمة،أمريكي،بطل،حلبة،لكمة
+9|3|1|الشيخ زايد|الإمارات،مؤسس،قائد،أبوظبي،اتحاد
+9|3|1|نيلسون مانديلا|سجن،رئيس،أفريقيا،حرية،مناضل
+10|1|1|هاتف|اتصال،جوال،شاشة،رقم،رسالة
+10|1|1|حاسوب|شاشة،لوحة مفاتيح،ماوس،برنامج،لابتوب
+10|1|1|تلفزيون|شاشة،قناة،مشاهدة،ريموت،برنامج
+10|1|1|سماعة|أذن،موسيقى،صوت،بلوتوث،أغاني
+10|2|1|كاميرا|صورة،تصوير،عدسة،فيديو،لقطة
+10|2|1|شاحن|بطارية،كهرباء،سلك،هاتف،تعبئة
+10|2|1|راوتر|إنترنت،واي فاي،شبكة،إشارة،اتصال
+10|2|1|طابعة|ورق،حبر،طباعة،مستند،نسخ
+10|3|1|بلوتوث|لاسلكي،سماعة،اتصال،أزرق،اقتران
+10|3|1|طائرة مسيّرة|درون،تصوير،تطير،جهاز،تحكم
+11|1|1|مدرسة|طالب،معلم،صف،دراسة،امتحان
+11|1|1|حقيبة مدرسية|كتب،ظهر،دفاتر،طالب،أقلام
+11|1|1|سبورة|معلم،طباشير،كتابة،صف،قلم
+11|1|1|قلم|كتابة،حبر،رصاص،ورقة،دفتر
+11|2|1|امتحان|أسئلة،نجاح،درجات،رسوب،دراسة
+11|2|1|إجازة|مدرسة،عطلة،صيف،راحة،سفر
+11|2|1|طابور|صباح،علم،مدرسة،صف،نشيد
+11|2|1|واجب|منزل،معلم،حل،دفتر،مدرسة
+11|3|1|جامعة|كلية،شهادة،تخرج،طلاب،دكتور
+11|3|1|تخرج|شهادة،قبعة،حفل،جامعة،نجاح
+12|1|1|ثلاجة|مطبخ،بارد،طعام،تبريد،باب
+12|1|1|سرير|نوم،وسادة،غرفة،مرتبة،نائم
+12|1|1|كنبة|جلوس،صالون،مريحة،أريكة،تلفزيون
+12|1|1|مروحة|هواء،صيف،تبريد،تدور،كهرباء
+12|2|1|مكيف|تبريد،هواء،صيف،بارد،جهاز
+12|2|1|مرآة|وجه،انعكاس،زجاج،صورة،نظر
+12|2|1|ستارة|نافذة،قماش،شمس،غرفة،تغطية
+12|2|1|غسالة|ملابس،غسيل،ماء،مسحوق،تدور
+12|2|1|سجادة|أرض،صلاة،قماش،غرفة،منسوجة
+12|3|1|مكنسة|غبار،تنظيف،أرضية،كهربائية،شفط
+13|1|1|سيارة|عجلات،قيادة،طريق،سائق،بنزين
+13|1|1|طائرة|مطار،سماء،طيار،سفر،تحلق
+13|1|1|قطار|سكة،محطة،ركاب،عربات،حديد
+13|1|1|دراجة هوائية|عجلتين،بدالات،ركوب،طفل،خوذة
+13|2|1|سفينة|بحر،ميناء،قبطان،ركاب،تبحر
+13|2|1|حافلة|ركاب،محطة،مدرسة،أجرة،سائق
+13|2|1|مترو|نفق،قطار،مدينة،محطة،تحت
+13|2|1|إشارة مرور|أحمر،أخضر،سيارات،تقاطع،وقوف
+13|3|1|هليكوبتر|مروحة،تحلق،طائرة،سقف،مدرج
+13|3|1|دراجة نارية|محرك،عجلتين،خوذة،سرعة،ركوب
+14|1|1|مطر|سماء،غيم،مظلة،ماء،شتاء
+14|1|1|شجرة|أوراق،جذع،غابة،ثمار،ظل
+14|1|1|بحر|ماء،شاطئ،أمواج،سباحة،رمل
+14|1|1|صحراء|رمل،جمل،حر،كثبان،قاحلة
+14|2|1|قوس قزح|ألوان،مطر،سماء،سبعة،شمس
+14|2|1|بركان|حمم،ثوران،جبل،نار،رماد
+14|2|1|جبل|قمة،تسلق،ثلج،مرتفع،صخور
+14|2|1|ثلج|بارد،أبيض،شتاء،تزلج،رجل
+14|3|1|إعادة التدوير|نفايات،بيئة،بلاستيك،ورق،حاويات
+14|3|1|الاحتباس الحراري|حرارة،مناخ،أرض،كوكب،غازات
+15|1|1|مطار|طائرة،حقائب،تذكرة،جواز،إقلاع
+15|1|1|حقيبة سفر|ملابس،مطار،عجلات،رحلة،أمتعة
+15|1|1|فندق|غرفة،إقامة،حجز،نزيل،استقبال
+15|2|1|جواز سفر|مطار،بلد،ختم،هوية،أوراق
+15|2|1|تأشيرة|فيزا،سفارة،دخول،سفر،ختم
+15|2|1|خيمة|تخييم،صحراء،مبيت،رحلة،نار
+15|2|1|شاطئ|رمل،بحر،سباحة،مظلة،صيف
+15|2|1|خريطة|اتجاهات،طريق،بلد،ورق،موقع
+15|3|1|سائح|رحلة،سفر،معالم،فندق،كاميرا
+15|3|1|رحلة بحرية|سفينة،بحر،ركاب،كروز،ميناء
+16|1|1|عين|رؤية،نظر،رمش،بصر،دمع
+16|1|1|أذن|سمع،صوت،قرط،سماعة،رأس
+16|1|1|يد|أصابع،كف،مصافحة،معصم،ذراع
+16|1|1|أنف|شم،رائحة،عطس،وجه،رئة
+16|2|1|قلب|نبض،دم،حب،صدر،مشاعر
+16|2|1|لسان|فم،طعم،كلام،ذوق،أسنان
+16|2|1|أسنان|فم،مضغ،فرشاة،طبيب،معجون
+16|2|1|عضلات|قوة،رياضة،جسم،بطل،حديد
+16|3|1|دماغ|تفكير،رأس،عقل،ذاكرة،مخ
+16|3|1|بصمة|إصبع،هوية،أثر،شرطة،فريدة
+17|1|1|مصباح|ضوء،كهرباء،إديسون،نور،غرفة
+17|2|1|ميكروسكوب|عدسة،صغير،مختبر،خلايا،تكبير
+17|2|1|جاذبية|نيوتن،تفاحة،سقوط،أرض،وزن
+17|2|1|ثقب أسود|فضاء،مظلم،جاذبية،نجم،يبتلع
+17|2|1|تلسكوب|نجوم،سماء،مراقبة،فضاء،عدسة
+17|2|1|مغناطيس|حديد،يجذب،قطب،قوة،يلتصق
+17|3|1|كهرباء|تيار،سلك،صعقة،طاقة،مصباح
+17|3|1|صاروخ|فضاء،إطلاق،قمر،رواد،وقود
+17|3|1|نظام شمسي|كواكب،شمس،مجرة،فضاء،أرض
+17|3|1|بوصلة|اتجاه،شمال،إبرة،تائه،مغناطيس
+18|1|1|ماريو|سباك،فطر،نينتندو،قفز،أحمر
+18|1|1|بلاي ستيشن|سوني،جهاز،يد تحكم،ألعاب،شاشة
+18|2|1|ماين كرافت|مكعبات،بناء،تعدين،كريبر،عالم
+18|2|1|فورتنايت|باتل،رويال،بناء،جزيرة،رقص
+18|2|1|ببجي|رصاصة،باتل،جوال،بقاء،فريق
+18|2|1|فيفا|كرة قدم،لعبة،فريق،أولتميت،شاشة
+18|2|1|يد التحكم|أزرار،جهاز،لعب،ألعاب،أصابع
+18|3|1|لعبة الأفعى|شاشة،تأكل،تكبر،قديمة،نوكيا
+18|3|1|شطرنج|ملك،رقعة،حصان،لعبة،قطع
+18|3|1|بينج بونج|طاولة،مضرب،كرة،شبكة،لعبة
+19|1|1|مفتاح|قفل،باب،سلسلة،فتح،حديد
+19|1|1|ساعة|وقت،عقارب،يد،منبه،تدق
+19|1|1|مظلة|مطر،شمس،تحمي،رأس،مفتوحة
+19|1|1|نظارة|عين،زجاج،شمس،نظر،رؤية
+19|2|1|مقص|قص،ورق،شفرتان،خياطة،حاد
+19|2|1|منبه|نوم،صباح،رنين،استيقاظ،ساعة
+19|2|1|مطرقة|مسمار،نجار،خشب،ضرب،حديد
+19|2|1|مظروف|رسالة،بريد،ورق،طابع،ملصق
+19|3|1|شمعة|نار،ضوء،كعكة،ذوب،عيد ميلاد
+19|3|1|دبوس|إبرة،حاد،ورق،تثبيت،صغير
+20|1|1|فرح|سعادة،ضحك،ابتسامة،حزن،مرح
+20|1|1|حزن|بكاء،دموع،ألم،فرح،كآبة
+20|1|1|غضب|صراخ،عصبية،أحمر،هدوء،انفعال
+20|2|1|خوف|رعب،فزع،ظلام،شجاعة،رعشة
+20|2|1|خجل|وجه،احمرار،حياء،جرأة،كلام
+20|2|1|كرم|عطاء،ضيافة،بخل،مال،سخاء
+20|2|1|شجاعة|خوف،بطل،جرأة،مواجهة،قوة
+20|3|1|غيرة|حب،حسد،شريك،قلب،منافسة
+20|3|1|صبر|انتظار،تحمل،هدوء،عجلة،جميل
+20|3|1|حنين|ذكريات،شوق،الماضي،وطن،غربة
+21|2|1|الصديق وقت الضيق|صديق،شدة،مساعدة،وقوف،حاجة
+21|2|1|القناعة كنز لا يفنى|رضا،مال،كنز،قليل،سعادة
+21|2|1|العجلة من الشيطان|سرعة،تأن،صبر،استعجال،خطأ
+21|2|1|اطرق الحديد وهو ساخن|فرصة،حداد،وقت،نار،استغل
+21|3|1|من جد وجد|اجتهاد،نجاح،عمل،تعب،ثمرة
+21|3|1|الوقت كالسيف|قطع،ساعة،ثانية،ضائع،حاد
+21|3|1|في التأني السلامة|عجلة،صبر،هدوء،خطأ،أمان
+21|3|1|يد واحدة لا تصفق|تعاون،جماعة،تصفيق،وحدة،فريق
+21|3|1|الجار قبل الدار|سكن،بيت،جيران،اختيار،منزل
+21|2|1|الطيور على أشكالها تقع|تشابه،أصدقاء،أصحاب،جماعة،أقران
+21|3|1|لا تؤجل عمل اليوم إلى الغد|تأخير،مهمة،كسل،الآن،وقت
+22|1|1|دبي|برج خليفة،مدينة،الإمارات،سياحة،مول
+22|1|1|أبوظبي|عاصمة،الإمارات،جامع الشيخ زايد،كورنيش،مدينة
+22|1|1|الغترة|رأس،إماراتي،أبيض،رجل،عقال
+22|2|1|العقال|رأس،غترة،أسود،رجل،خليجي
+22|2|1|لقيمات|حلوى،دبس،مقلية،كرات،إماراتية
+22|2|1|شاي كرك|حليب،هيل،شاي،بهارات،كوب
+22|2|1|العيالة|رقص،رجال،عصا،شعبي،فن
+22|2|1|اليوم الوطني|ديسمبر،علم،احتفال،الإمارات،اتحاد
+22|3|1|الغوص على اللؤلؤ|بحر،محار،قديمة،غواص،صيد
+22|3|1|لوفر أبوظبي|قبة،فن،متحف،باريس،جزيرة
+22|2|1|المجلس|جلوس،قهوة،ضيوف،رجال،خليجي
+23|1|1|زيتون|شجرة،زيت،أخضر،فلسطين،حصاد
+23|1|1|كوفية|رأس،شماغ،أبيض وأسود،فلسطينية،عرب
+23|2|1|مقلوبة|أرز،باذنجان،قلب،قدر،فلسطينية
+23|2|1|مسخن|دجاج،بصل،سماق،خبز،طابون
+23|2|1|دبكة|رقص،أقدام،صف،شعبي،زفاف
+23|3|1|التطريز|ثوب،خيط،إبرة،فلاحي،نقش
+23|2|1|القدس|مدينة،عاصمة،أقصى،قبة،قديمة
+23|3|1|صابون نابلسي|زيت،غار،مكعب،حمام،نظافة
+23|2|1|طابون|خبز،فرن،طين،بلدي،فلسطيني
+23|3|1|كعك القدس|سمسم،خبز،طويل،فطور،حلقة
+24|1|1|كسكسي|سميد،بخار،خضار،طبق،مغاربي
+24|2|1|الجزائر|عاصمة،المغرب العربي،بلد،صحراء،مدينة
+24|3|1|شخشوخة|خبز،مرق،رقاق،طبق،جزائري
+24|2|1|القبائل|منطقة،جبال،زيتون،أمازيغ،تيزي وزو|منطقة جبلية في شمال الجزائر
+24|2|1|الراي|موسيقى،وهران،خالد،غناء،شعبي
+24|3|1|المقروط|حلوى،تمر،سميد،عسل،عيد
+24|3|1|الحايك|لباس،أبيض،نساء،قماش،تقليدي
+24|3|1|القصبة|حي،قديم،عاصمة،أزقة،أثري
+24|3|1|الصحراء الكبرى|رمال،جنوب،جمال،كثبان،واسعة
+24|2|1|بوراك|رمضان،مقرمش،حشو،عجين،شوربة
+25|1|1|مجبوس|أرز،سمك،لحم،بهارات،خليجي
+25|1|1|الشماغ|رأس،رجل،أحمر،خليجي،غطاء
+25|2|1|قهوة عربية|دلة،هيل،فنجان،ضيافة،مرة
+25|2|1|دلة|قهوة،إبريق،معدن،ضيافة،ذهبية
+25|2|1|العود|بخور،رائحة،عطر،خشب،مبخرة
+25|2|1|لؤلؤ|محار،بحر،غوص،عقد،أبيض
+25|2|1|الديوانية|جلوس،رجال،قهوة،الكويت،لقاء
+25|3|1|المبخرة|بخور،فحم،دخان،عود،رائحة
+25|3|1|السدو|نسيج،خيمة،صوف،بدو،ألوان
+25|3|1|الصقارة|صقر،قنص،بدو،رياضة،تراث
+26|1|1|رمضان|صيام،إفطار،شهر،فانوس،سحور
+26|1|1|عيد|فرحة،عيدية،ملابس جديدة،أطفال،زيارة
+26|1|1|فانوس|رمضان،ضوء،مصر،أطفال،شمعة
+26|2|1|الشاي|كوب،سكر،ساخن،نعناع،أخضر
+26|2|1|حمص|طحينة،حبوب،مطحون،فول،طبق
+26|2|1|الفول|إفطار،مصري،فاصولياء،زيت،طبق
+26|2|1|اللغة العربية|حروف،قاعدة،كلام،نحو،أبجدية
+26|3|1|الخط العربي|حروف،فن،قلم،جمال،لوحات
+26|3|1|الجامعة العربية|دول،اجتماع،القاهرة،قمة،وزراء
+26|2|1|الشعر|قصيدة،شاعر،أبيات،قافية،وزن
+26|3|1|الأندلس|إسبانيا،تاريخ،غرناطة،حضارة،قرطبة
+26|2|1|عيدية|عيد،نقود،أطفال،هدية،فرحة
+27|1|0|عزومة|ضيوف،طعام،دعوة،بيت،مائدة
+27|1|0|زفاف|عروس،عريس،حفل،فرح،فستان
+27|2|0|مقابلة عمل|وظيفة،سيرة ذاتية،مدير،أسئلة،شركة
+27|2|0|زحمة|سيارات،طريق،سير،تأخير،شارع
+27|2|0|طابور انتظار|انتظار،دور،صف،بنك،وقوف
+27|2|0|مكالمة خاطئة|هاتف،رقم،اتصال،اعتذار،غلط
+27|2|0|مجاملة|مدح،كلام،لطيف،ثناء،حلو
+27|3|0|اعتذار|آسف،خطأ،سامحني،عفو،ندم
+27|3|0|مفاجأة|هدية،سر،عيد ميلاد،دهشة،حفلة
+27|3|0|تأخير|موعد،وقت،متأخر،وصول،انتظار
+28|1|1|أم|ماما،حنان،طبخ،أولاد،بيت
+28|1|1|أب|بابا،أسرة،عمل،راتب،بيت
+28|1|1|جدة|عجوز،حكايات،أم،حفيد،حنان
+28|1|1|أخ|أخت،أبي،أمي،شقيق،عائلة
+28|1|1|صديق|رفيق،مقرب،لعب،مدرسة،وفاء
+28|2|1|عمة|أب،أخت،قريبة،بنت،عائلة
+28|2|1|جار|بيت،سكن،مجاور،باب،شارع
+28|2|1|توأم|شبيه،اثنان،ولادة،أخ،متطابق
+28|2|1|عائلة|أب،أم،أولاد،بيت،أسرة
+28|3|1|صداقة|أصدقاء،وفاء،رفاق،ثقة،علاقة
+28|2|1|حفيد|جد،ابن،أحفاد،صغير،جدة
+29|1|0|شخير|نوم،صوت،ليل،أنف،غرفة
+29|1|0|عطس|أنف،زكام،صوت،مناديل،حساسية
+29|2|0|تعثر|سقوط،أرض،رجل،خجل،يقع
+29|2|0|نسيان|ذاكرة،مفتاح،تذكر،سهو،تنسى
+29|2|0|دغدغة|ضحك،أصابع،قدم،خصر،حساسية
+29|2|0|سلفي|صورة،هاتف،وجه،كاميرا،تصوير
+29|3|0|نكتة|ضحك،مضحك،قصة،كوميدي،طرفة
+29|3|0|حرج|خجل،موقف،احمرار،وجه،ضيق
+29|3|0|تثاؤب|نعاس،فم،نوم،تعب،ملل
+29|3|0|مقلب|مزحة،خدعة،صديق،ضحك،كذبة
+30|3|0|حرية|قيد،سجن،استقلال،عبودية،تحرر
+30|3|0|عدالة|قاضي،ميزان،حق،محكمة،ظلم
+30|3|0|أمل|تفاؤل،غد،يأس،انتظار،حلم
+30|4|0|ذكاء|عقل،غباء،تفكير،مدرسة،فهم
+30|4|0|وقت|ساعة،دقيقة،ثانية،يوم،زمن
+30|4|0|تاريخ|ماضي،قديم،أحداث،كتاب،سنة
+30|4|0|ثقافة|معرفة،تراث،شعب،عادات،علم
+30|4|0|حضارة|قديمة،شعب،تاريخ،بناء،مدنية
+30|4|0|مسؤولية|واجب،التزام،حمل،تحمل،عمل
+30|4|0|إبداع|فن،ابتكار،خيال،جديد،موهبة
+31|2|1|ذكاء اصطناعي|آلة،تعلم،حاسوب،شات،روبوت
+31|2|1|روبوت|آلة،معدن،إنسان آلي،تحكم،مصنع
+31|2|1|إنترنت|شبكة،موقع،اتصال،واي فاي،تصفح
+31|2|1|برنامج|حاسوب،تطبيق،كود،تثبيت،نظام
+31|3|1|تطبيق|هاتف،تحميل،متجر،برنامج،أيقونة
+31|3|1|شات بوت|محادثة،رد،ذكاء،أسئلة،آلة
+31|3|1|مبرمج|كود،حاسوب،برنامج،لغة،تطوير
+31|3|1|كلمة مرور|سر،حساب،دخول،أرقام،حماية
+31|4|0|خوارزمية|خطوات،حاسوب،كود،حل،برمجة
+31|4|0|سحابة|تخزين،بيانات،إنترنت،ملفات،خوادم
+31|3|1|بصمة الوجه|فتح،هاتف،كاميرا،قفل،مسح
+`;
+const BUILTIN=RAW.trim().split('\n').map((l,i)=>{const p=l.split('|');return{id:'b'+i,cat:+p[0],lvl:+p[1],kid:p[2]==='1',word:p[3].trim(),forbid:p[4].split('،').map(x=>x.trim()).filter(Boolean),hint:(p[5]||'').trim(),builtin:true}});
+
+/* ================= الحالة ================= */
+const DEF_S={theme:'dark',sound:true,vol:0.6,anim:true,fontSize:1};
+function defaultCfg(){return{teamCount:2,teams:[0,1,2,3].map(i=>({name:TEAM_NAMES[i],players:[],leader:-1})),time:60,endMode:'rounds',rounds:5,target:20,difficulty:2,cats:[],audience:'adult',firstTeam:'random',tourneyTotal:3,
+ pts:{correct:1,forbid:1,skip:1,streakBonus:1,streakEvery:5,timePenalty:5},
+ rules:{allowSkip:true,skipCost:false,forbidPenalty:true,countAccidental:true,timePenalty:false,allowPass:false,soundOk:true,soundBad:true,summary:true,tournament:false,hints:false,showCat:true,streak:false,confirmForbid:false}}}
+let S=merge(clone(DEF_S),store.get('fw_settings',null));
+let cfg=loadCfg();
+let custom=store.get('fw_cards',[]);if(!Array.isArray(custom))custom=[];
+let stats=store.get('fw_stats',null);
+if(!stats||!Array.isArray(stats.matches))stats={matches:[],teams:{},totals:{matches:0,correct:0,forbid:0,skip:0}};
+let tourney=store.get('fw_tourney',null);
+let G=null,nav=[];
+function loadCfg(){const d=defaultCfg();const s=store.get('fw_cfg',null);if(s){if(Array.isArray(s.teams))s.teams=s.teams.map((t,i)=>Object.assign(d.teams[i]||{name:'فريق',players:[],leader:-1},t,{players:Array.isArray(t.players)?t.players:[]}));merge(d,s);if(Array.isArray(s.teams)){d.teams=s.teams;while(d.teams.length<4)d.teams.push({name:TEAM_NAMES[d.teams.length],players:[],leader:-1})}if(!Array.isArray(d.cats))d.cats=[]}return d}
+const saveCfg=()=>{store.set('fw_cfg',cfg);applyTheme()};
+const saveSettings=()=>{store.set('fw_settings',S);applyTheme()};
+function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.fs=String(S.fontSize);document.body.classList.toggle('noanim',!S.anim);document.body.classList.toggle('family',cfg.audience==='family')}
+function allCards(){return BUILTIN.concat(custom)}
+
+/* ================= واجهة مساعدة ================= */
+let toastT=null;
+function toast(m,ms=2400){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+let modalTok=0;
+function modal({title,body='',btns=[]}){modalTok++;const m=$('#modal');m.innerHTML=`<div class="mbox"><h3>${title}</h3><div class="mbody">${body}</div><div class="mbtns"></div></div>`;btns.forEach(b=>{const x=document.createElement('button');x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=()=>{const tok=modalTok;let r;try{r=b.fn&&b.fn()}catch(e){console.error(e)}if(modalTok===tok&&r!==false)closeModal()};$('.mbtns',m).appendChild(x)});m.classList.add('open');const f=$('input,textarea',m);if(f&&f.type!=='checkbox')setTimeout(()=>f.focus(),50)}
+function closeModal(){const m=$('#modal');m.classList.remove('open');m.innerHTML=''}
+function confirmBox(msg,onYes,o={}){modal({title:o.title||'تأكيد',body:`<p>${esc(msg)}</p>`,btns:[{t:o.yes||'تأكيد',cls:o.danger?'bad':'primary',fn:onYes},{t:'إلغاء',cls:'ghost',fn:o.onNo}]})}
+function hdr(t){return `<div class="bar"><button class="iconbtn" data-act="back" aria-label="رجوع">→</button><h2>${t}</h2><span></span></div>`}
+function chips(key,opts){return `<div class="chips">${opts.map(([v,t])=>`<button class="chip" data-act="chip" data-ck="${key}" data-v="${v}">${t}</button>`).join('')}</div>`}
+function refreshChips(){$$('.chip[data-ck]').forEach(b=>b.classList.toggle('on',String(getP(cfg,b.dataset.ck))===b.dataset.v))}
+function syncInputs(){$$('[data-k]').forEach(el=>{if(document.activeElement===el)return;const v=getP(cfg,el.dataset.k);if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
+function updateVis(){$$('[data-vis]').forEach(el=>{const[k,v]=el.dataset.vis.split('=');el.hidden=String(getP(cfg,k))!==v})}
+function bindForm(root){$$('[data-k],[data-s]',root).forEach(el=>{const isS=el.dataset.s!==undefined;const obj=isS?S:cfg;const k=isS?el.dataset.s:el.dataset.k;const v=getP(obj,k);if(el.type==='checkbox')el.checked=!!v;else el.value=v;
+ el.addEventListener('change',()=>{let nv;if(el.type==='checkbox')nv=el.checked;else if(el.type==='number'||el.type==='range'||el.dataset.t==='n'){nv=Number(el.value);if(!isFinite(nv)||el.value==='')nv=getP(obj,k);if(el.min!==''&&nv<Number(el.min))nv=Number(el.min);if(el.max!==''&&nv>Number(el.max))nv=Number(el.max);if(el.type==='number')el.value=nv}else if(el.dataset.t==='auto')nv=el.value==='random'?'random':Number(el.value);else nv=el.value;
+  setP(obj,k,nv);if(isS)saveSettings();else saveCfg();refreshChips();updateVis()});
+ if(el.type==='range')el.addEventListener('input',()=>{S[k]=Number(el.value)})})}
+
+/* ================= الأصوات والمؤثرات ================= */
+let ac=null;
+function beep(freqs,dur,type='sine'){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;const st=t+i*dur;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.3*S.vol),st+.02);g.gain.exponentialRampToValueAtTime(.0001,st+dur);o.connect(g);g.connect(ac.destination);o.start(st);o.stop(st+dur+.03)})}catch(e){}}
+const SND={ok(){G&&G.rules.soundOk&&beep([660,880],.1)},bad(){G&&G.rules.soundBad&&beep([240,170],.16,'sawtooth')},tick(){beep([900],.05,'square')},end(){beep([523,659,784,1046],.13)},win(){beep([523,659,784,659,784,1046],.13)}};
+function flash(kind){if(!S.anim)return;const f=$('#flash');f.className='';void f.offsetWidth;f.className=kind}
+function confetti(){if(!S.anim)return;const box=$('#confetti');const cols=['#ff8a1f','#8b5cf6','#22c55e','#fff','#ffd23f','#ff4f9a'];for(let i=0;i<70;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=cols[i%cols.length];d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=Math.random()*.8+'s';box.appendChild(d)}setTimeout(()=>box.innerHTML='',5500)}
+
+/* ================= التنقل ================= */
+const R={};
+function show(id,push=true){const cur=$('.screen.active');const cid=cur?cur.id.slice(2):'';if(push&&cid&&cid!==id&&cid!=='play'&&cid!=='summary')nav.push(cid);
+ if(R[id])R[id]();$$('.screen').forEach(s=>s.classList.remove('active'));$('#s-'+id).classList.add('active');window.scrollTo(0,0);
+ $('#themeBtn').style.display=(id==='play')?'none':''}
+function goBack(){const p=nav.pop()||'home';show(p,false)}
+R.home=function(){$('#homeNote').innerHTML=`📚 ${allCards().length} بطاقة متاحة (منها ${custom.length} مخصصة) • تعمل بدون إنترنت<br>${storageOK?'💾 البيانات تُحفظ على جهازك فقط':'⚠️ التخزين المحلي غير متاح حاليًا'}`};
+
+/* ================= التحقق ================= */
+function validateSettings(c){const e=[];const t=c.time;if(!Number.isInteger(t)||t<10||t>600)e.push('مدة الدور يجب أن تكون عددًا صحيحًا بين 10 و600 ثانية.');
+ if(c.endMode==='rounds'){if(!Number.isInteger(c.rounds)||c.rounds<1||c.rounds>100)e.push('عدد الجولات يجب أن يكون بين 1 و100.')}else if(!Number.isInteger(c.target)||c.target<1||c.target>1000)e.push('هدف النقاط يجب أن يكون بين 1 و1000.');
+ const ts=c.teams.slice(0,c.teamCount);const seen=new Set();let total=0;
+ ts.forEach((tm,i)=>{const n=(tm.name||'').trim();if(!n)e.push(`اسم الفريق ${i+1} فارغ.`);else{if(n.length>30)e.push(`اسم الفريق ${i+1} طويل جدًا.`);const k=norm(n);if(seen.has(k))e.push(`اسم الفريق «${n}» مكرر.`);seen.add(k)}total+=tm.players.length});
+ if(total>20)e.push('الحد الأقصى 20 لاعبًا.');if(total>0&&total<2)e.push('أضف لاعبين على الأقل (أو اترك الأسماء فارغة لاستخدام الأسماء الافتراضية).');
+ [['correct','نقاط الإجابة الصحيحة'],['forbid','خصم المخالفة'],['skip','خصم التخطي'],['streakBonus','مكافأة التتابع']].forEach(([k,n])=>{const v=c.pts[k];if(!Number.isFinite(v)||v<0||v>100)e.push(n+' يجب أن تكون بين 0 و100.')});
+ if(!Number.isFinite(c.pts.timePenalty)||c.pts.timePenalty<0||c.pts.timePenalty>60)e.push('العقوبة الزمنية يجب أن تكون بين 0 و60 ثانية.');
+ return e}
+let lastRelaxed=false;
+function buildPool(c){c=c||cfg;lastRelaxed=false;let cs=allCards();if(c.audience==='family')cs=cs.filter(x=>x.kid);if(c.cats&&c.cats.length)cs=cs.filter(x=>c.cats.includes(x.cat));
+ if(c.difficulty){const l=cs.filter(x=>x.lvl===c.difficulty);if(l.length>=8||l.length===cs.length)return l;if(cs.length){lastRelaxed=true;return cs}return l}return cs}
+
+/* ================= الفرق والإعداد ================= */
+function createTeams(c){return c.teams.slice(0,c.teamCount).map(t=>{const pl=t.players.slice();if(t.leader>0&&t.leader<pl.length){pl.unshift(pl.splice(t.leader,1)[0])}return{name:t.name.trim(),players:pl,played:0}})}
+function resizeTeams(){while(cfg.teams.length<4)cfg.teams.push({name:TEAM_NAMES[cfg.teams.length],players:[],leader:-1});if(cfg.firstTeam!=='random'&&cfg.firstTeam>=cfg.teamCount)cfg.firstTeam='random';saveCfg()}
+function totalPlayers(){return cfg.teams.slice(0,cfg.teamCount).reduce((a,t)=>a+t.players.length,0)}
+function rulesForm(){const L=[['allowSkip','السماح بتخطي البطاقات'],['skipCost','احتساب تخطي البطاقة كخصم نقطة'],['forbidPenalty','خصم نقاط عند المخالفة (النقاط السلبية)'],['countAccidental','احتساب النطق غير المقصود للكلمة الممنوعة مخالفة'],['timePenalty','إضافة عقوبة زمنية عند المخالفة'],['confirmForbid','انتظار تأكيد بعد كل مخالفة'],['allowPass','السماح بتمرير البطاقة إلى لاعب آخر'],['hints','تفعيل التلميحات'],['showCat','إظهار اسم الفئة على البطاقة'],['soundOk','صوت عند الإجابة الصحيحة'],['soundBad','صوت عند المخالفة'],['summary','إظهار ملخص النتائج بعد كل دور'],['streak','مكافأة الإجابات الصحيحة المتتالية']];
+ return L.map(([k,t])=>`<label class="chk"><input type="checkbox" data-k="rules.${k}"> ${t}</label>`).join('')}
+function scoreForm(){const N=(k,t,max)=>`<div class="numline"><span>${t}</span><input class="inp" type="number" min="0" max="${max}" step="1" data-k="pts.${k}"></div>`;
+ return N('correct','نقاط الإجابة الصحيحة',100)+N('forbid','خصم المخالفة (نقاط)',100)+N('skip','خصم التخطي (نقاط)',100)+N('timePenalty','العقوبة الزمنية عند المخالفة (ثوانٍ)',60)+N('streakBonus','مكافأة التتابع (نقاط)',100)+N('streakEvery','عدد الإجابات المتتالية للمكافأة',20)}
+function catSummary(){const n=cfg.cats.length;return n?`${n} فئة محددة`:'كل الفئات (عشوائي)'}
+
+R.setup=function(){
+ $('#s-setup').innerHTML=`${hdr('إعداد اللعبة')}
+ <div class="card"><h3>👥 الفرق واللاعبون</h3><div class="muted">اللعب بفريقين هو الافتراضي. اترك اللاعبين فارغين لاستخدام أسماء افتراضية، أو أضف من 2 إلى 20 لاعبًا.</div>
+ ${chips('teamCount',[[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق']])}<div id="teamsBox"></div>
+ <details class="det"><summary>🎲 توزيع تلقائي ومتوازن للاعبين</summary><textarea id="allNames" class="inp" rows="5" placeholder="اكتب اسم كل لاعب في سطر (من 2 إلى 20)"></textarea>
+ <div class="row" style="margin-top:8px"><button class="btn" data-act="autoSplit">⚖️ وزّع تلقائيًا</button><button class="btn ghost" data-act="clearPlayers">استخدام أسماء افتراضية</button></div></details>
+ <div id="firstBox"></div></div>
+ <div class="card"><h3>⏱️ مدة الدور</h3>${chips('time',[[30,'30 ث'],[45,'45 ث'],[60,'60 ث'],[90,'90 ث'],[120,'120 ث']])}
+ <div class="numline"><span>وقت مخصص (10–600 ثانية)</span><input class="inp" type="number" min="10" max="600" data-k="time"></div></div>
+ <div class="card"><h3>🔁 عدد الجولات</h3><label>نظام إنهاء المباراة</label><select class="inp" data-k="endMode"><option value="rounds">عدد محدد من الجولات (يلعب كل فريق دورًا في كل جولة)</option><option value="points">اللعب حتى الوصول إلى عدد من النقاط</option></select>
+ <div data-vis="endMode=rounds">${chips('rounds',[[1,'جولة واحدة'],[5,'5 جولات'],[10,'10 جولات']])}<div class="numline"><span>عدد مخصص</span><input class="inp" type="number" min="1" max="100" data-k="rounds"></div></div>
+ <div data-vis="endMode=points"><div class="numline"><span>الهدف (نقاط)</span><input class="inp" type="number" min="1" max="1000" data-k="target"></div></div></div>
+ <div class="card"><h3>🎚️ الصعوبة والفئات</h3>${chips('difficulty',[[1,'سهل'],[2,'متوسط'],[3,'صعب'],[4,'خبير'],[0,'عشوائي']])}
+ <div class="row" style="justify-content:space-between"><span>الفئات: <b>${catSummary()}</b></span><button class="btn sm" data-act="go" data-to="cats">🗂️ اختيار الفئات</button></div>
+ <label>وضع المحتوى</label><select class="inp" data-k="audience"><option value="adult">وضع الكبار (كل البطاقات بما فيها المواقف الاجتماعية)</option><option value="family">وضع العائلة (بطاقات مناسبة لجميع الأعمار)</option></select></div>
+ <div class="card"><h3>📜 القواعد</h3>${rulesForm()}</div>
+ <div class="card"><h3>🧮 النقاط والعقوبات</h3>${scoreForm()}</div>
+ <div class="card" data-vis="rules.tournament=true"><h3>🏆 البطولة</h3><div class="numline"><span>عدد المباريات</span><input class="inp" type="number" min="1" max="30" data-k="tourneyTotal"></div><div id="tState" class="muted"></div></div>
+ <div class="sticky"><button class="btn primary xl block" data-act="startGame">🚀 ابدأ المباراة</button></div>`;
+ bindForm($('#s-setup'));renderTeams();refreshChips();updateVis();tState()};
+function tState(){const el=$('#tState');if(!el)return;el.innerHTML=tourney&&!tourney.done?`بطولة جارية: ${tourney.played}/${tourney.total} مباراة. <button class="btn sm" data-act="newTourney">بطولة جديدة</button>`:'ستبدأ بطولة جديدة عند أول مباراة. تُحفظ النتائج بين المباريات على جهازك.'}
+function renderTeams(){const box=$('#teamsBox');if(!box)return;
+ box.innerHTML=cfg.teams.slice(0,cfg.teamCount).map((t,i)=>`<div class="team"><input class="inp tname" data-i="${i}" maxlength="30" value="${esc(t.name)}" placeholder="اسم الفريق ${i+1}">
+ <div class="pchips">${t.players.map((p,j)=>`<span class="pchip">${t.leader===j?'⭐':''}${esc(p)}<button data-act="editp" data-i="${i}" data-j="${j}" title="تعديل">✎</button><button data-act="lead" data-i="${i}" data-j="${j}" title="قائد">☆</button><button data-act="delp" data-i="${i}" data-j="${j}" title="حذف">✕</button></span>`).join('')||'<span class="muted">لا لاعبين — ستُستخدم أسماء افتراضية</span>'}</div>
+ <div class="row"><input class="inp pin" data-i="${i}" maxlength="30" placeholder="اسم لاعب" style="flex:1"><button class="btn sm" data-act="addp" data-i="${i}">➕ إضافة</button></div></div>`).join('');
+ const fb=$('#firstBox');fb.innerHTML=`<label>الفريق الذي يبدأ أولًا</label><select class="inp" data-k="firstTeam" data-t="auto"><option value="random">عشوائي</option>${cfg.teams.slice(0,cfg.teamCount).map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select>`;bindForm(fb);refreshChips()}
+function startFromSetup(){startNewGame(clone(cfg))}
+
+/* ================= اللعب السريع ================= */
+R.quick=function(){const t=cfg.teams;$('#s-quick').innerHTML=`${hdr('⚡ لعب سريع')}<div class="card"><p>فريقان • 60 ثانية • 5 جولات • فئات عشوائية • صعوبة متوسطة • نقطة لكل إجابة صحيحة.</p>
+ <label>الفريق الأول</label><input id="qA" class="inp" maxlength="30" value="${esc(t[0].name)}"><label>الفريق الثاني</label><input id="qB" class="inp" maxlength="30" value="${esc(t[1].name)}"></div>
+ <button class="btn primary xl block" data-act="quickStart">🚀 ابدأ فورًا</button>`};
+function quickStart(){const a=$('#qA').value.trim(),b=$('#qB').value.trim();cfg.teams[0].name=a;cfg.teams[1].name=b;saveCfg();const q=defaultCfg();q.teams[0].name=a;q.teams[1].name=b;q.teams[0].players=cfg.teams[0].players.slice();q.teams[1].players=cfg.teams[1].players.slice();q.audience=cfg.audience;q.rules.tournament=false;startNewGame(q)}
+
+/* ================= الفئات ================= */
+R.cats=function(){const cnt=buildPool().length;
+ $('#s-cats').innerHTML=`${hdr('🗂️ اختيار الفئات')}<div class="card"><h3>مستوى الصعوبة</h3>${chips('difficulty',[[1,'سهل'],[2,'متوسط'],[3,'صعب'],[4,'خبير'],[0,'عشوائي']])}
+ <label>وضع المحتوى</label><select class="inp" data-k="audience"><option value="adult">وضع الكبار</option><option value="family">وضع العائلة</option></select></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3>الفئات</h3><div class="row"><button class="btn sm" data-act="catsAll">🎲 الكل</button><button class="btn sm" data-act="catsNone">إلغاء التحديد</button></div></div>
+ <div class="muted">اضغط لتحديد فئة أو أكثر. بدون تحديد = كل الفئات.</div><div class="catgrid" style="margin-top:10px">${CATS.map(c=>{const n=allCards().filter(x=>x.cat===c[0]&&(cfg.audience!=='family'||x.kid)).length;return `<div class="catitem ${cfg.cats.includes(c[0])?'on':''}" data-act="catToggle" data-c="${c[0]}">${c[2]} ${c[1]}<small>${n} بطاقة</small></div>`}).join('')}
+ <div class="catitem ${cfg.cats.length?'':'on'}" data-act="catsAll">🎲 عشوائي — كل الفئات<small>${allCards().length} بطاقة</small></div></div></div>
+ <div class="card center"><b id="catCount">البطاقات المتاحة بالإعدادات الحالية: ${cnt}</b>${cnt===0?'<div class="err">لا توجد بطاقات مطابقة. غيّر الفئات أو الصعوبة.</div>':''}</div>
+ <button class="btn primary xl block" data-act="back">✔ تم</button>`;bindForm($('#s-cats'));refreshChips()};
+
+/* ================= إدارة الكلمات ================= */
+const W={tab:'add',edit:null,q:'',cat:0,lvl:0,src:'custom',lim:40};
+R.words=function(){$('#s-words').innerHTML=`${hdr('✍️ إدارة الكلمات')}<div class="tabs">${[['add','➕ أنشئ بطاقتك'],['list','📚 البطاقات'],['io','💾 استيراد وتصدير']].map(([k,t])=>`<button class="tab ${W.tab===k?'on':''}" data-act="wtab" data-t="${k}">${t}</button>`).join('')}</div><div id="wBody"></div>`;renderWBody()};
+function catOpts(sel){return CATS.map(c=>`<option value="${c[0]}" ${sel===c[0]?'selected':''}>${c[2]} ${c[1]}</option>`).join('')}
+function renderWBody(){const b=$('#wBody');if(!b)return;
+ if(W.tab==='add'){const e=W.edit?custom.find(x=>x.id===W.edit):null;
+  b.innerHTML=`<div class="card"><h3>${e?'✏️ تعديل البطاقة':'بطاقة جديدة'}</h3><label>الكلمة المطلوب شرحها</label><input id="fWord" class="inp" maxlength="40" value="${e?esc(e.word):''}">
+  <label>الكلمات الممنوعة (من 3 إلى 10 — كل كلمة في سطر أو مفصولة بفاصلة)</label><textarea id="fForb" class="inp" rows="4">${e?esc(e.forbid.join('\n')):''}</textarea>
+  <div class="grid2"><div><label>الفئة</label><select id="fCat" class="inp">${catOpts(e?e.cat:26)}</select></div><div><label>الصعوبة</label><select id="fLvl" class="inp">${[1,2,3,4].map(l=>`<option value="${l}" ${(e?e.lvl:2)===l?'selected':''}>${LVL[l]}</option>`).join('')}</select></div></div>
+  <label>تلميح اختياري</label><input id="fHint" class="inp" maxlength="80" value="${e?esc(e.hint||''):''}">
+  <label class="chk"><input type="checkbox" id="fKid" ${(!e||e.kid)?'checked':''}> 👶 مناسبة للأطفال</label><div class="err" id="fErr"></div>
+  <div class="row"><button class="btn primary" data-act="saveCard">💾 ${e?'حفظ التعديل':'حفظ البطاقة'}</button>${e?'<button class="btn ghost" data-act="cancelEdit">إلغاء التعديل</button>':''}</div></div>`}
+ else if(W.tab==='list'){b.innerHTML=`<div class="card"><input id="wQ" class="inp" placeholder="🔍 ابحث في الكلمات…" value="${esc(W.q)}"><div class="grid3" style="margin-top:8px"><select id="wSrc" class="inp"><option value="custom">بطاقاتي</option><option value="builtin">المدمجة</option><option value="all">الكل</option></select><select id="wCat" class="inp"><option value="0">كل الفئات</option>${catOpts(W.cat)}</select><select id="wLvl" class="inp"><option value="0">كل المستويات</option>${[1,2,3,4].map(l=>`<option value="${l}">${LVL[l]}</option>`).join('')}</select></div></div><div class="card" id="wList"></div>`;
+  $('#wSrc').value=W.src;$('#wCat').value=String(W.cat);$('#wLvl').value=String(W.lvl);renderWList()}
+ else b.innerHTML=`<div class="card"><h3>البطاقات المخصصة (JSON)</h3><div class="row"><button class="btn" data-act="exportCards">⬇️ تصدير بطاقاتي</button></div>
+  <label>استيراد بطاقات من ملف</label><input type="file" id="impFile" accept=".json,application/json" class="inp"><label>أو الصق JSON هنا</label><textarea id="impTxt" class="inp" rows="4" placeholder='[{"word":"كلمة","forbid":["أ","ب","ج"],"cat":26,"lvl":2}]'></textarea>
+  <button class="btn primary" data-act="importCards" style="margin-top:8px">⬆️ استيراد البطاقات</button></div>
+  <div class="card"><h3>نسخة احتياطية كاملة</h3><p class="muted">تشمل الإعدادات والبطاقات المخصصة والإحصائيات والبطولة.</p><div class="row"><button class="btn" data-act="exportBackup">⬇️ تصدير نسخة احتياطية</button><button class="btn" data-act="pickBackup">⬆️ استعادة نسخة</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden><div class="err" id="ioMsg"></div></div>`}
+function renderWList(){const el=$('#wList');if(!el)return;const q=norm(W.q);let L=W.src==='custom'?custom:W.src==='builtin'?BUILTIN:allCards();
+ L=L.filter(c=>(!W.cat||c.cat===W.cat)&&(!W.lvl||c.lvl===W.lvl)&&(!q||norm(c.word).includes(q)||c.forbid.some(f=>norm(f).includes(q))));
+ const part=L.slice(0,W.lim);el.innerHTML=`<div class="muted">${L.length} بطاقة</div>`+(part.map(c=>`<div class="crow"><div><b>${esc(c.word)}</b> ${c.kid?'👶':''}<span class="badge">${CATMAP[c.cat]?CATMAP[c.cat][1]:''}</span><span class="badge">${LVL[c.lvl]}</span><div class="muted">${esc(c.forbid.join('، '))}</div></div>${c.builtin?'':`<div class="row"><button class="btn sm" data-act="editCard" data-id="${c.id}">✏️</button><button class="btn sm bad" data-act="delCard" data-id="${c.id}">🗑️</button></div>`}</div>`).join('')||'<p class="muted center">لا توجد بطاقات.</p>')+(L.length>W.lim?'<button class="btn block" data-act="moreCards" style="margin-top:8px">عرض المزيد</button>':'')}
+function parseForb(t){const seen=new Set(),out=[];String(t).split(/[\n,،;؛]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=norm(x);if(k&&!seen.has(k)){seen.add(k);out.push(x)}});return out}
+function validateCard(word,forbid){word=(word||'').trim();if(!word)return 'الكلمة المطلوب شرحها فارغة.';if(!norm(word))return 'الكلمة غير صالحة.';if(word.length>40)return 'الكلمة طويلة جدًا.';
+ if(!Array.isArray(forbid)||forbid.length<3||forbid.length>10)return 'يجب أن تحتوي البطاقة على 3 إلى 10 كلمات ممنوعة.';const nw=norm(word);
+ if(forbid.some(f=>norm(f)===nw))return 'الكلمة المطلوبة لا يمكن أن تكون ضمن الكلمات الممنوعة.';return ''}
+function addCustomCard(c){const err=validateCard(c.word,c.forbid);if(err)return err;const key=norm(c.word)+'|'+c.forbid.map(norm).sort().join(',');
+ if(custom.some(x=>norm(x.word)+'|'+x.forbid.map(norm).sort().join(',')===key))return 'هذه البطاقة موجودة مسبقًا.';custom.push({id:'c'+uid(),word:c.word.trim(),forbid:c.forbid,cat:c.cat,lvl:c.lvl,kid:!!c.kid,hint:(c.hint||'').trim()});return persistCards()}
+function editCustomCard(id,c){const err=validateCard(c.word,c.forbid);if(err)return err;const i=custom.findIndex(x=>x.id===id);if(i<0)return 'البطاقة غير موجودة.';custom[i]=Object.assign(custom[i],{word:c.word.trim(),forbid:c.forbid,cat:c.cat,lvl:c.lvl,kid:!!c.kid,hint:(c.hint||'').trim()});return persistCards()}
+function deleteCustomCard(id){custom=custom.filter(x=>x.id!==id);persistCards()}
+function persistCards(){store.set('fw_cards',custom);return ''}
+function exportCards(){download('forbidden-word-cards.json',{app:'forbidden-word',type:'cards',v:1,cards:custom.map(({id,...r})=>r)});toast('تم تجهيز ملف البطاقات')}
+function importCards(text){let j;try{j=JSON.parse(text)}catch(e){return 'الملف تالف أو ليس JSON صالحًا.'}const arr=Array.isArray(j)?j:(j&&Array.isArray(j.cards)?j.cards:null);if(!arr)return 'تنسيق غير مدعوم: يجب أن يكون مصفوفة بطاقات أو كائنًا فيه cards.';
+ let ok=0,bad=0,dup=0;arr.forEach(r=>{if(!r||typeof r!=='object'){bad++;return}const forbid=Array.isArray(r.forbid)?parseForb(r.forbid.join('\n')):parseForb(r.forbid||'');const cat=CATMAP[+r.cat]?+r.cat:26;const lvl=[1,2,3,4].includes(+r.lvl)?+r.lvl:2;const res=addCustomCard({word:String(r.word||''),forbid,cat,lvl,kid:!!r.kid,hint:String(r.hint||'')});if(res==='')ok++;else if(res.includes('موجودة'))dup++;else bad++});
+ return `تم استيراد ${ok} بطاقة${dup?` • مكررة: ${dup}`:''}${bad?` • مرفوضة: ${bad}`:''}`}
+function download(name,obj){try{const b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){modal({title:'نسخ المحتوى يدويًا',body:`<textarea class="inp" rows="8" readonly>${esc(JSON.stringify(obj))}</textarea>`,btns:[{t:'إغلاق'}]})}}
+function exportBackup(){download('forbidden-word-backup.json',{app:'forbidden-word',type:'backup',v:1,date:new Date().toISOString(),settings:S,cfg,cards:custom,stats,tourney});toast('تم تجهيز النسخة الاحتياطية')}
+function restoreBackup(text){let j;try{j=JSON.parse(text)}catch(e){return toast('ملف النسخة الاحتياطية تالف.')}if(!j||j.app!=='forbidden-word'||j.type!=='backup')return toast('هذا ليس ملف نسخة احتياطية لهذه اللعبة.');
+ confirmBox('سيتم استبدال بياناتك الحالية بمحتوى النسخة الاحتياطية. هل تريد المتابعة؟',()=>{try{S=merge(clone(DEF_S),j.settings);cfg=merge(defaultCfg(),j.cfg||{});if(j.cfg&&Array.isArray(j.cfg.teams)){cfg.teams=j.cfg.teams;while(cfg.teams.length<4)cfg.teams.push({name:TEAM_NAMES[cfg.teams.length],players:[],leader:-1})}if(!Array.isArray(cfg.cats))cfg.cats=[];
+  custom=[];(Array.isArray(j.cards)?j.cards:[]).forEach(c=>{const f=Array.isArray(c.forbid)?c.forbid:[];if(!validateCard(c.word,f))custom.push({id:'c'+uid(),word:String(c.word),forbid:f.map(String),cat:CATMAP[+c.cat]?+c.cat:26,lvl:[1,2,3,4].includes(+c.lvl)?+c.lvl:2,kid:!!c.kid,hint:String(c.hint||'')})});
+  stats=(j.stats&&Array.isArray(j.stats.matches))?j.stats:{matches:[],teams:{},totals:{matches:0,correct:0,forbid:0,skip:0}};tourney=j.tourney&&j.tourney.names?j.tourney:null;
+  store.set('fw_settings',S);store.set('fw_cfg',cfg);store.set('fw_cards',custom);store.set('fw_stats',stats);tourney?store.set('fw_tourney',tourney):store.del('fw_tourney');applyTheme();toast('تمت استعادة النسخة الاحتياطية ✅');show('home',false)}catch(e){toast('تعذرت الاستعادة.')}},{yes:'استعادة',danger:true})}
+
+/* ================= الإحصائيات والبطولة ================= */
+function tourneyTable(t){const rows=Object.entries(t.table).sort((a,b)=>b[1].w-a[1].w||b[1].pts-a[1].pts);let best=null;rows.forEach(([n,r])=>{if(!best||r.best>best.v)best={n,v:r.best}});
+ return `<table class="tbl"><tr><th>الفريق</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr>${rows.map(([n,r],i)=>`<tr class="${i===0?'first':''}"><td>${esc(n)}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.pts}</td></tr>`).join('')}</table>${best&&best.v>0?`<p class="muted">⭐ أفضل أداء في مباراة: ${esc(best.n)} (${best.v} نقطة)</p>`:''}`}
+R.stats=function(){const T=stats.totals;const lb=Object.entries(stats.teams).sort((a,b)=>b[1].wins-a[1].wins||b[1].pts-a[1].pts).slice(0,12);
+ $('#s-stats').innerHTML=`${hdr('🏆 الإحصائيات والترتيب')}<div class="card"><div class="stat3"><div><b>${T.matches}</b>مباراة</div><div><b>${T.correct}</b>إجابة صحيحة</div><div><b>${T.forbid}</b>مخالفة</div></div></div>
+ <div class="card"><h3>🥇 ترتيب الفرق</h3>${lb.length?`<table class="tbl"><tr><th>الفريق</th><th>مباريات</th><th>فوز</th><th>نقاط</th></tr>${lb.map(([n,r],i)=>`<tr class="${i===0?'first':''}"><td>${i+1}. ${esc(n)}</td><td>${r.games}</td><td>${r.wins}</td><td>${r.pts}</td></tr>`).join('')}</table>`:'<p class="muted">لا توجد مباريات بعد. ابدأ اللعب!</p>'}</div>
+ <div class="card"><h3>🏟️ البطولة</h3>${tourney?`<p>${tourney.done?'🏆 انتهت البطولة':`جارية: ${tourney.played}/${tourney.total} مباراة`}</p>${tourneyTable(tourney)}<button class="btn sm" data-act="newTourney">بطولة جديدة</button>`:'<p class="muted">فعّل «وضع البطولة» من شاشة الإعداد لبدء بطولة.</p>'}</div>
+ <div class="card"><h3>🕘 آخر المباريات</h3>${stats.matches.slice(0,8).map(m=>`<div class="cr"><span>${new Date(m.date).toLocaleDateString('ar')}</span><span>${m.teams.map(t=>`${esc(t.name)} ${t.score}`).join(' × ')}</span></div>`).join('')||'<p class="muted">—</p>'}</div>
+ <button class="btn bad block" data-act="resetStats">🗑️ إعادة ضبط الإحصائيات</button>`};
+
+/* ================= الإعدادات ================= */
+R.settings=function(){$('#s-settings').innerHTML=`${hdr('⚙️ الإعدادات')}${G&&!G.finished?'<div class="card muted">ℹ️ لن تؤثر تغييرات القواعد على المباراة الجارية، لكن المظهر والصوت يتغيران فورًا.</div>':''}
+ <div class="card"><h3>🎨 المظهر</h3><label>الوضع</label><select class="inp" data-s="theme"><option value="dark">داكن</option><option value="light">فاتح</option></select>
+ <label>حجم النص</label><select class="inp" data-s="fontSize" data-t="n"><option value="0">صغير</option><option value="1">متوسط</option><option value="2">كبير</option><option value="3">كبير جدًا</option></select>
+ <label class="chk"><input type="checkbox" data-s="anim"> تفعيل الحركات والمؤثرات البصرية</label></div>
+ <div class="card"><h3>🔊 الصوت</h3><label class="chk"><input type="checkbox" data-s="sound"> تفعيل المؤثرات الصوتية</label><label>مستوى الصوت</label><input type="range" min="0" max="1" step="0.05" data-s="vol" style="width:100%"><button class="btn sm" data-act="testSound">🔈 تجربة الصوت</button></div>
+ <div class="card"><h3>🎮 اللعب الافتراضي</h3><div class="numline"><span>مدة الدور (ثانية)</span><input class="inp" type="number" min="10" max="600" data-k="time"></div><div class="numline"><span>عدد الجولات</span><input class="inp" type="number" min="1" max="100" data-k="rounds"></div>
+ <label>وضع المحتوى</label><select class="inp" data-k="audience"><option value="adult">وضع الكبار</option><option value="family">وضع العائلة</option></select></div>
+ <div class="card"><h3>🧮 نظام النقاط والعقوبات</h3>${scoreForm()}</div><div class="card"><h3>📜 القواعد</h3>${rulesForm()}</div>
+ <div class="card"><h3>💾 البيانات</h3><p class="muted">تُحفظ البيانات محليًا على هذا الجهاز وهذا المتصفح فقط، ولا تُرسل إلى أي خادم. حذف بيانات الموقع أو استخدام متصفح آخر قد يفقدك إياها — لذا يُنصح بتصدير نسخة احتياطية.</p>
+ <div class="row"><button class="btn" data-act="exportBackup">⬇️ تصدير نسخة احتياطية</button><button class="btn" data-act="pickBackup">⬆️ استعادة نسخة</button></div><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+ <div class="card"><h3>⚠️ منطقة الحذف</h3><div class="row"><button class="btn bad" data-act="resetStats">إعادة ضبط الإحصائيات</button><button class="btn bad" data-act="delCustom">حذف البطاقات المخصصة</button><button class="btn bad" data-act="resetAll">إعادة الإعدادات الافتراضية</button></div></div>`;bindForm($('#s-settings'))};
+
+R.howto=function(){$('#s-howto').innerHTML=`${hdr('📖 شرح القواعد')}<div class="card"><h3>🎯 الفكرة</h3><p>يشرح لاعب «الكلمة المطلوبة» لفريقه دون أن ينطقها أو ينطق أي كلمة من الكلمات الممنوعة المكتوبة تحتها.</p><p><b>مثال:</b> الكلمة «مدرسة» — الممنوع: طالب، معلم، صف، دراسة، امتحان.</p></div>
+ <div class="card"><h3>🔄 سير اللعب</h3><ol><li>كل فريق يلعب دورًا بمدة محددة، ويتناوب الشارحون داخل الفريق.</li><li>إذا خمّن الفريق الكلمة اضغط «تم التخمين الصحيح» (+1).</li><li>إذا نطق الشارح كلمة ممنوعة يضغط الحكم من الفريق الآخر «مخالفة» (−1 افتراضيًا).</li><li>يمكن تخطي البطاقة إن كان ذلك مسموحًا.</li><li>ينتهي الدور عند انتهاء الوقت وينتقل الدور للفريق التالي.</li></ol></div>
+ <div class="card"><h3>🏁 النهاية</h3><p>بعد عدد الجولات المحدد (أو بلوغ هدف النقاط) يفوز الفريق الأعلى نقاطًا. عند التعادل يمكنكم لعب جولة فاصلة.</p></div>
+ <div class="card"><h3>💡 نصائح</h3><ul><li>لا تستخدم أشكالًا من الكلمة نفسها أو لغة إشارة أو أصواتًا تقليدية.</li><li>«وضع العائلة» يحذف البطاقات غير المناسبة للأطفال.</li><li>أنشئ بطاقاتك الخاصة من «إدارة الكلمات».</li></ul></div>`};
+
+/* ================= حالة اللعبة ================= */
+function ensureTourney(c,teams){const names=teams.map(t=>t.name);if(!tourney||tourney.done||tourney.names.join('|')!==names.join('|')){tourney={id:uid(),names,total:Math.max(1,c.tourneyTotal||3),played:0,table:{},log:[],done:false};names.forEach(n=>tourney.table[n]={w:0,d:0,l:0,pts:0,best:0,correct:0});store.set('fw_tourney',tourney)}}
+function startNewGame(c){c=c||cfg;const errs=validateSettings(c);
+ if(errs.length){modal({title:'تعذر بدء اللعبة',body:'<ul>'+errs.map(e=>`<li>${esc(e)}</li>`).join('')+'</ul>',btns:[{t:'حسنًا',cls:'primary'}]});return}
+ const pool=buildPool(c);if(!pool.length){modal({title:'لا توجد بطاقات',body:'<p>لا توجد بطاقات في الفئات المختارة. اختر فئات أخرى أو غيّر مستوى الصعوبة.</p>',btns:[{t:'اختيار الفئات',cls:'primary',fn:()=>{show('cats')}},{t:'إغلاق',cls:'ghost'}]});return}
+ const relaxed=lastRelaxed;stopTimer();const cc=clone(c);const teams=createTeams(cc);const T=teams.length;
+ const first=cc.firstTeam==='random'?Math.floor(Math.random()*T):Math.min(Number(cc.firstTeam),T-1);const order=[...Array(T).keys()].map(i=>(i+first)%T);
+ G={id:uid(),cfg:cc,teams,T,order,time:cc.time,endMode:cc.endMode,rounds:cc.rounds,target:cc.target,pts:cc.pts,rules:cc.rules,turns:[],ti:0,ts:teams.map(()=>({score:0,correct:0,forbid:0,skip:0,turns:0,best:null,bestCorrect:0})),history:[],saved:false,tourney:false,acceptTie:false,finished:false};
+ const nr=cc.endMode==='rounds'?cc.rounds:1;for(let r=0;r<nr;r++)order.forEach(t=>G.turns.push({team:t,round:r}));
+ if(cc.rules.tournament){ensureTourney(cc,teams);G.tourney=true}
+ G.pool=shuffle(pool);G.pi=0;nav=[];showTransition();if(relaxed)toast('عدد بطاقات هذا المستوى قليل، تم تضمين مستويات أخرى');}
+function snapG(){const{pool,card,cur,running,paused,turnEnded,lastAct,...rest}=G;return rest}
+function speakerName(i,shift=0){const t=G.teams[i];return t.players.length?t.players[(t.played+shift)%t.players.length]:null}
+function roundLabel(t){if(t.tb)return '⚔️ جولة فاصلة';return G.endMode==='rounds'?`الجولة ${t.round+1} من ${G.rounds}`:`الجولة ${t.round+1} • الهدف ${G.target} نقطة`}
+function scoreboardHTML(cur){return G.teams.map((t,i)=>`<div class="sb ${i===cur?'cur':''}"><span>${esc(t.name)}</span><span>${G.ts[i].score}</span></div>`).join('')}
+function showTransition(){if(!G)return;stopTimer();closeModal();const t=G.turns[G.ti];if(!t){showResults();return}
+ store.set('fw_game',{v:1,g:snapG()});nav=[];show('transition',false)}
+R.transition=function(){if(!G||!G.turns[G.ti])return;const t=G.turns[G.ti];const team=G.teams[t.team];const first=G.history.length===0;const prev=G.history.length?G.teams[G.history[G.history.length-1].team]:null;const sp=speakerName(t.team);
+ let nextStarter='';for(let j=G.ti+1;j<G.turns.length;j++){if(G.turns[j].round>t.round){nextStarter=G.teams[G.turns[j].team].name;break}}
+ $('#s-transition').innerHTML=`<div class="card trans center"><div class="big">${first?'🎯':'⏱️'}</div>
+ ${first?`<h2>ابدأوا يا ${esc(team.name)}!</h2>`:`<h2>انتهى دور ${esc(prev.name)}!</h2><h2 style="color:var(--accent2)">استعدوا يا ${esc(team.name)}!</h2>`}
+ <p class="muted">${roundLabel(t)}</p><p>🎤 الشارح: <b>${sp?esc(sp):'أحد لاعبي الفريق'}</b></p></div>
+ <div class="card"><h3>📊 النتيجة الحالية</h3>${scoreboardHTML(t.team)}${nextStarter?`<p class="muted">الفريق الذي سيبدأ الجولة التالية: <b>${esc(nextStarter)}</b></p>`:''}</div>
+ <button class="btn primary xl block" data-act="goTurn">▶ ابدأ دور ${esc(team.name)}</button>
+ <div class="row" style="margin-top:10px"><button class="btn" data-act="editNames" style="flex:1">✎ تعديل الأسماء</button><button class="btn" data-act="go" data-to="settings" style="flex:1">⚙️ الإعدادات</button><button class="btn bad" data-act="endMatch" style="flex:1">🏁 إنهاء المباراة</button></div>`};
+function editNames(){const t=G.turns[G.ti];modal({title:'تعديل الأسماء',body:G.teams.map((tm,i)=>`<label>اسم الفريق ${i+1}</label><input class="inp enm" data-i="${i}" maxlength="30" value="${esc(tm.name)}">`).join('')+(G.teams[t.team].players.length?`<label>لاعبو ${esc(G.teams[t.team].name)}</label>`+G.teams[t.team].players.map((p,j)=>`<input class="inp epl" data-j="${j}" maxlength="30" value="${esc(p)}" style="margin-bottom:6px">`).join(''):''),
+ btns:[{t:'حفظ',cls:'primary',fn:()=>{const names=$$('.enm').map(x=>x.value.trim());const ks=names.map(norm);if(names.some(n=>!n)||new Set(ks).size!==ks.length){toast('الأسماء يجب ألا تكون فارغة أو مكررة');return false}const pls=$$('.epl').map(x=>x.value.trim());if(pls.some(p=>!p)){toast('اسم اللاعب فارغ');return false}
+  G.teams.forEach((tm,i)=>tm.name=names[i]);pls.forEach((p,j)=>G.teams[t.team].players[j]=p);store.set('fw_game',{v:1,g:snapG()});R.transition()}},{t:'إلغاء',cls:'ghost'}]})}
+
+/* ================= المؤقت ================= */
+let tick=null,endAt=0;
+function stopTimer(){clearInterval(tick);tick=null;if(G)G.running=false}
+function startTimer(){stopTimer();if(!G||G.turnEnded)return;G.running=true;endAt=Date.now()+G.remaining*1000;tick=setInterval(onTick,100);onTick()}
+function onTick(){if(!G||!G.running)return;const prev=Math.ceil(G.remaining);G.remaining=Math.max(0,(endAt-Date.now())/1000);renderTimer();const c=Math.ceil(G.remaining);if(c!==prev&&c<=5&&c>0)SND.tick();if(G.remaining<=0)finishTurn('time')}
+function pauseTimer(){if(!G||!G.running)return;G.remaining=Math.max(0,(endAt-Date.now())/1000);stopTimer()}
+function resumeTimer(){if(!G||G.running||G.turnEnded)return;startTimer()}
+function penalize(sec){if(!G||!sec)return;if(G.running)endAt-=sec*1000;else G.remaining=Math.max(0,G.remaining-sec);if(G.running)onTick();else renderTimer()}
+function renderTimer(){const r=G.remaining,tot=G.time;const el=$('#pTimer');el.textContent=Math.ceil(r);const warn=r<=10||r<=tot*.2;el.classList.toggle('warn',warn&&r>0);$('#pBarWrap').classList.toggle('warn',warn);$('#pBar').style.width=(r/tot*100)+'%'}
+
+/* ================= الدور ================= */
+function startTurn(){if(!G)return;const t=G.turns[G.ti];if(!t)return;closeModal();G.turnEnded=false;G.paused=false;G.lastAct=0;
+ G.cur={team:t.team,turn:t,shift:0,log:[],correct:0,forbid:0,skip:0,pts:0,streak:0};G.remaining=G.time;G.card=null;
+ $('#pauseOv').classList.remove('open');$('#forbOv').classList.remove('open');$('#pHintTxt').textContent='';
+ $('#bSkip').hidden=!G.rules.allowSkip;$('#bPass').hidden=!(G.rules.allowPass&&G.teams[t.team].players.length>1);
+ $('#pTeam').textContent=G.teams[t.team].name;updateHUD();show('play',false);loadNextCard();startTimer()}
+function updateHUD(){if(!G||!G.cur)return;const c=G.cur;const sp=speakerName(c.team,c.shift);$('#pTeam').textContent=G.teams[c.team].name;$('#pSpk').textContent='🎤 '+(sp||'أحد لاعبي الفريق');$('#pScore').textContent=G.ts[c.team].score;$('#pStat').textContent=`✅ ${c.correct}   🚫 ${c.forbid}   ⏭️ ${c.skip}`}
+function loadNextCard(){if(!G||G.turnEnded)return;if(G.pi>=G.pool.length){const last=G.card&&G.card.id;G.pool=shuffle(buildPool(G.cfg));G.pi=0;if(G.pool.length>1&&G.pool[0].id===last)G.pool.push(G.pool.shift());toast('انتهت البطاقات المتاحة — أعدنا خلطها 🔄')}
+ const c=G.pool[G.pi++];if(!c){toast('لا توجد بطاقات متاحة');finishTurn('manual');return}
+ G.card={...c,done:false};const w=$('#wcard');$('#pWord').textContent=c.word;$('#pForb').innerHTML=c.forbid.map(f=>`<span class="fchip">🚫 ${esc(f)}</span>`).join('');
+ $('#pCat').textContent=G.rules.showCat&&CATMAP[c.cat]?`${CATMAP[c.cat][2]} ${CATMAP[c.cat][1]}`:'';$('#pHint').hidden=!(G.rules.hints&&c.hint);$('#pHintTxt').textContent='';
+ w.classList.remove('enter','okfx','shake');void w.offsetWidth;w.classList.add('enter')}
+function canAct(){return G&&G.cur&&G.card&&!G.card.done&&G.running&&!G.turnEnded&&Date.now()-G.lastAct>300}
+function flashMsg(t,k){const m=$('#pMsg');m.textContent=t;m.className='pmsg '+k;clearTimeout(flashMsg.t);flashMsg.t=setTimeout(()=>{m.textContent='';m.className='pmsg'},1300)}
+function markCorrectAnswer(){if(!canAct())return;G.lastAct=Date.now();G.card.done=true;const c=G.cur,ts=G.ts[c.team];let gain=G.pts.correct;c.correct++;c.streak++;ts.correct++;
+ let msg=`+${gain}`;if(G.rules.streak&&G.pts.streakEvery>0&&c.streak%G.pts.streakEvery===0){gain+=G.pts.streakBonus;msg+=` 🔥 مكافأة +${G.pts.streakBonus}`}
+ ts.score+=gain;c.pts+=gain;c.log.push({w:G.card.word,r:'ok'});flashMsg('✅ '+msg,'ok');flash('ok');const w=$('#wcard');if(S.anim){w.classList.remove('okfx');void w.offsetWidth;w.classList.add('okfx')}SND.ok();updateHUD();setTimeout(()=>{if(G&&!G.turnEnded&&G.running)loadNextCard()},S.anim?120:0)}
+function markForbiddenWord(){if(!canAct())return;G.lastAct=Date.now();
+ if(!G.rules.countAccidental){pauseTimer();modal({title:'هل النطق مقصود؟',body:'<p>الإعداد الحالي لا يحتسب النطق غير المقصود مخالفة.</p>',btns:[{t:'🚫 مقصود — مخالفة',cls:'bad',fn:()=>{G.lastAct=0;resumeTimer();applyForbid()}},{t:'🙂 غير مقصود — تجاهل',cls:'',fn:()=>{G.lastAct=Date.now();resumeTimer()}}]});return}
+ applyForbid()}
+function applyForbid(){if(!G||!G.card||G.card.done||G.turnEnded)return;G.card.done=true;G.lastAct=Date.now();const c=G.cur,ts=G.ts[c.team];c.forbid++;c.streak=0;ts.forbid++;let msg='🚫 مخالفة!';
+ if(G.rules.forbidPenalty&&G.pts.forbid>0){ts.score-=G.pts.forbid;c.pts-=G.pts.forbid;msg+=` −${G.pts.forbid}`}
+ if(G.rules.timePenalty&&G.pts.timePenalty>0){msg+=` • −${G.pts.timePenalty} ثانية`;penalize(G.pts.timePenalty)}
+ c.log.push({w:G.card.word,r:'bad'});flash('bad');SND.bad();if(S.anim&&navigator.vibrate)try{navigator.vibrate(150)}catch(e){}const w=$('#wcard');if(S.anim){w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')}updateHUD();
+ if(!G||G.turnEnded)return;
+ if(G.rules.confirmForbid){pauseTimer();G.paused=true;$('#forbTxt').textContent=`ارتكب ${G.teams[c.team].name} مخالفة — ${msg}`;$('#forbOv').classList.add('open')}
+ else{flashMsg(msg,'bad');setTimeout(()=>{if(G&&!G.turnEnded&&G.running)loadNextCard()},S.anim?350:0)}}
+function forbNext(){if(!G||!G.paused)return;G.paused=false;$('#forbOv').classList.remove('open');if(G.remaining<=0){finishTurn('time');return}loadNextCard();resumeTimer()}
+function skipCard(){if(!G||!G.rules.allowSkip||!canAct())return;G.lastAct=Date.now();G.card.done=true;const c=G.cur,ts=G.ts[c.team];c.skip++;c.streak=0;ts.skip++;let msg='⏭️ تخطي';
+ if(G.rules.skipCost&&G.pts.skip>0){ts.score-=G.pts.skip;c.pts-=G.pts.skip;msg+=` −${G.pts.skip}`}c.log.push({w:G.card.word,r:'skip'});flashMsg(msg,'');updateHUD();loadNextCard()}
+function passCard(){if(!G||!G.cur||G.turnEnded||!G.running)return;const t=G.teams[G.cur.team];if(t.players.length<2)return;G.cur.shift++;updateHUD();flashMsg('🔁 انتقل الدور إلى '+speakerName(G.cur.team,G.cur.shift),'ok')}
+function pauseGame(){if(!G||!G.running||G.turnEnded)return;pauseTimer();G.paused=true;$('#pauseOv').classList.add('open')}
+function resumeGame(){if(!G||!G.paused)return;G.paused=false;$('#pauseOv').classList.remove('open');if(G.remaining<=0){finishTurn('time');return}resumeTimer()}
+function askEndTurn(){if(!G||G.turnEnded)return;const was=G.running;if(was)pauseTimer();$('#pauseOv').classList.remove('open');confirmBox('هل تريد إنهاء هذه الجولة الآن؟',()=>{G.paused=false;finishTurn('manual')},{yes:'إنهاء',danger:true,onNo:()=>{if(G&&!G.turnEnded){if(G.paused)$('#pauseOv').classList.add('open');else resumeTimer()}}});if(was)G.paused=true}
+function finishTurn(reason){if(!G||G.turnEnded||!G.cur)return;G.turnEnded=true;stopTimer();closeModal();$('#pauseOv').classList.remove('open');$('#forbOv').classList.remove('open');G.paused=false;if(G.card)G.card.done=true;
+ const c=G.cur,ts=G.ts[c.team];ts.turns++;if(ts.best===null||c.pts>ts.best)ts.best=c.pts;if(c.correct>ts.bestCorrect)ts.bestCorrect=c.correct;G.teams[c.team].played++;
+ G.lastTurn={team:c.team,turn:c.turn,log:c.log,correct:c.correct,forbid:c.forbid,skip:c.skip,pts:c.pts,reason};G.history.push({team:c.team,round:c.turn.round,pts:c.pts,correct:c.correct});
+ if(reason==='time')SND.end();
+ if(G.rules.summary){show('summary',false)}else advance()}
+R.summary=function(){const L=G.lastTurn;const team=G.teams[L.team];
+ $('#s-summary').innerHTML=`<div class="card center"><div style="font-size:3rem">${L.reason==='time'?'⏰':'🏁'}</div><h2>${L.reason==='time'?'انتهى الوقت!':'تم إنهاء الدور'}</h2><h3>${esc(team.name)}</h3><div class="stat3"><div><b>${L.correct}</b>صحيحة</div><div><b>${L.forbid}</b>مخالفات</div><div><b>${L.skip}</b>متخطاة</div></div><p class="winner">${L.pts>=0?'+':''}${L.pts} نقطة في هذا الدور</p></div>
+ <div class="card"><h3>البطاقات</h3>${L.log.map(x=>`<div class="cr"><span>${esc(x.w)}</span><span>${x.r==='ok'?'✅':x.r==='bad'?'🚫':'⏭️'}</span></div>`).join('')||'<p class="muted">لم تُعرض بطاقات.</p>'}</div>
+ <div class="card"><h3>📊 النتيجة</h3>${scoreboardHTML(-1)}</div><button class="btn primary xl block" data-act="afterSummary">التالي ▶</button>`};
+function advance(){if(!G)return;G.ti++;if(G.ti<G.turns.length){showTransition();return}
+ const lastR=G.turns[G.turns.length-1].round;
+ if(G.endMode==='points'){const sc=G.ts.map(t=>t.score),top=Math.max(...sc);
+  if(top<G.target){G.order.forEach(t=>G.turns.push({team:t,round:lastR+1}));showTransition();return}
+  const tied=sc.map((s,i)=>s===top?i:-1).filter(i=>i>=0);if(tied.length>1&&!G.acceptTie){tied.forEach(t=>G.turns.push({team:t,round:lastR+1,tb:true}));showTransition();return}}
+ showResults()}
+
+/* ================= النتائج ================= */
+function ranking(){return G.teams.map((t,i)=>{const s=G.ts[i];return{i,name:t.name,score:s.score,correct:s.correct,forbid:s.forbid,skip:s.skip,turns:s.turns,avg:s.turns?(s.correct/s.turns):0,best:s.best===null?0:s.best,bestCorrect:s.bestCorrect}}).sort((a,b)=>b.score-a.score||b.correct-a.correct)}
+function tieInfo(){const rk=ranking();const top=rk[0].score;const tied=rk.filter(r=>r.score===top);return{rk,tied,tie:tied.length>1}}
+function saveMatch(){if(!G||G.saved)return;G.saved=true;const{rk,tied,tie}=tieInfo();const winner=tie?null:rk[0];
+ stats.matches.unshift({id:G.id,date:Date.now(),winner:winner?winner.name:null,teams:G.teams.map((t,i)=>({name:t.name,score:G.ts[i].score,correct:G.ts[i].correct,forbid:G.ts[i].forbid,skip:G.ts[i].skip}))});stats.matches=stats.matches.slice(0,100);stats.totals.matches++;
+ G.teams.forEach((t,i)=>{const s=G.ts[i];stats.totals.correct+=s.correct;stats.totals.forbid+=s.forbid;stats.totals.skip+=s.skip;const r=stats.teams[t.name]||(stats.teams[t.name]={games:0,wins:0,pts:0,correct:0});r.games++;r.pts+=s.score;r.correct+=s.correct;if(winner&&winner.i===i)r.wins++});
+ store.set('fw_stats',stats);
+ if(G.tourney&&tourney&&!tourney.done){tourney.played++;G.teams.forEach((t,i)=>{const r=tourney.table[t.name]||(tourney.table[t.name]={w:0,d:0,l:0,pts:0,best:0,correct:0});const s=G.ts[i];r.pts+=s.score;r.correct+=s.correct;r.best=Math.max(r.best,s.score);if(tie&&tied.some(x=>x.i===i))r.d++;else if(!tie&&winner.i===i)r.w++;else r.l++});
+  tourney.log.push({n:tourney.played,scores:G.ts.map(s=>s.score)});if(tourney.played>=tourney.total){tourney.done=true;const rows=Object.entries(tourney.table).sort((a,b)=>b[1].w-a[1].w||b[1].pts-a[1].pts);tourney.champion=rows[0][0]}store.set('fw_tourney',tourney)}
+ store.del('fw_game')}
+function showResults(){if(!G)return;stopTimer();G.finished=true;store.del('fw_game');const{tie}=tieInfo();if(!tie||G.acceptTie)saveMatch();nav=[];show('results',false);const{rk}=tieInfo();if(!tie||G.acceptTie){SND.win();confetti()}}
+R.results=function(){if(!G)return;const{rk,tied,tie}=tieInfo();const open=tie&&!G.acceptTie;const w=rk[0];
+ const tHTML=(G.tourney&&tourney&&G.saved)?`<div class="card"><h3>🏟️ البطولة ${tourney.done?'— انتهت':`(${tourney.played}/${tourney.total})`}</h3>${tourney.done?`<p class="winner">🏆 بطل البطولة: ${esc(tourney.champion)}</p>`:''}${tourneyTable(tourney)}</div>`:'';
+ $('#s-results').innerHTML=`<div class="card center"><div style="font-size:3.4rem">${tie?'🤝':'🏆'}</div>${tie?`<h2 class="winner">تعادل!</h2><p>${tied.map(t=>esc(t.name)).join(' و ')} — ${w.score} نقطة</p>`:`<div class="muted">الفريق الفائز</div><h1 class="winner">${esc(w.name)}</h1>`}</div>
+ <div class="card"><h3>📊 الترتيب</h3><table class="tbl"><tr><th>الفريق</th><th>النقاط</th><th>صحيحة</th><th>مخالفات</th><th>تخطي</th></tr>${rk.map((r,i)=>`<tr class="${(!tie&&i===0)?'first':''}"><td>${i+1}. ${esc(r.name)}</td><td>${r.score}</td><td>${r.correct}</td><td>${r.forbid}</td><td>${r.skip}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3>📈 تفاصيل الفرق</h3><table class="tbl"><tr><th>الفريق</th><th>الأدوار</th><th>متوسط صحيحة/دور</th><th>أفضل دور</th></tr>${rk.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.turns}</td><td>${r.avg.toFixed(1)}</td><td>${r.best} (${r.bestCorrect} صحيحة)</td></tr>`).join('')}</table></div>${tHTML}
+ ${open?`<div class="card center"><h3>هل تريدون جولة فاصلة؟</h3><div class="row" style="justify-content:center"><button class="btn primary" data-act="tiebreak">⚔️ جولة فاصلة</button><button class="btn" data-act="acceptTie">🤝 إنهاء بالتعادل</button></div></div>`:''}
+ <div class="grid2">${(G.tourney&&tourney&&G.saved)?(tourney.done?`<button class="btn primary xl" data-act="newTourneyGo">🏆 بطولة جديدة</button>`:`<button class="btn primary xl" data-act="rematch">▶ المباراة التالية (${tourney.played+1}/${tourney.total})</button>`):`<button class="btn primary xl" data-act="rematch">🔁 إعادة المباراة بنفس الإعدادات</button>`}
+ <button class="btn xl" data-act="newMatch">🆕 بدء مباراة جديدة</button><button class="btn" data-act="editTeams">👥 تعديل الفرق</button><button class="btn" data-act="goHome">🏠 العودة للرئيسية</button></div>`};
+
+/* ================= الإجراءات ================= */
+const ACT={
+ go(el){show(el.dataset.to)},back(){goBack()},theme(){S.theme=S.theme==='dark'?'light':'dark';saveSettings()},
+ newGame(){show('setup')},startGame(){startFromSetup()},quickStart(){quickStart()},
+ chip(el){const k=el.dataset.ck;const v=isNaN(+el.dataset.v)?el.dataset.v:+el.dataset.v;setP(cfg,k,v);saveCfg();if(k==='teamCount'){resizeTeams();renderTeams()}if(k==='difficulty'&&$('#catCount'))R.cats();syncInputs();refreshChips()},
+ addp(el){const i=+el.dataset.i;const inp=$(`.pin[data-i="${i}"]`);const n=inp.value.trim();if(!n)return;if(totalPlayers()>=20)return toast('الحد الأقصى 20 لاعبًا');cfg.teams[i].players.push(n);saveCfg();renderTeams();const f=$(`.pin[data-i="${i}"]`);f&&f.focus()},
+ delp(el){const i=+el.dataset.i,j=+el.dataset.j;const t=cfg.teams[i];t.players.splice(j,1);if(t.leader===j)t.leader=-1;else if(t.leader>j)t.leader--;saveCfg();renderTeams()},
+ lead(el){const t=cfg.teams[+el.dataset.i],j=+el.dataset.j;t.leader=t.leader===j?-1:j;saveCfg();renderTeams()},
+ editp(el){const i=+el.dataset.i,j=+el.dataset.j;modal({title:'تعديل اسم اللاعب',body:`<input id="askIn" class="inp" maxlength="30" value="${esc(cfg.teams[i].players[j])}">`,btns:[{t:'حفظ',cls:'primary',fn:()=>{const v=$('#askIn').value.trim();if(!v){toast('الاسم فارغ');return false}cfg.teams[i].players[j]=v;saveCfg();renderTeams()}},{t:'إلغاء',cls:'ghost'}]})},
+ autoSplit(){const names=[...new Set($('#allNames').value.split('\n').map(x=>x.trim()).filter(Boolean))];if(names.length<2)return toast('أدخل لاعبين على الأقل');if(names.length>20)return toast('الحد الأقصى 20 لاعبًا');const s=shuffle(names);cfg.teams.forEach(t=>{t.players=[];t.leader=-1});s.forEach((n,k)=>cfg.teams[k%cfg.teamCount].players.push(n));saveCfg();renderTeams();toast('تم التوزيع بشكل متوازن ✅')},
+ clearPlayers(){cfg.teams.forEach(t=>{t.players=[];t.leader=-1});saveCfg();renderTeams();toast('سيتم استخدام أسماء افتراضية')},
+ newTourney(){confirmBox('سيتم حذف نتائج البطولة الحالية وبدء بطولة جديدة. متأكد؟',()=>{tourney=null;store.del('fw_tourney');toast('بدأت بطولة جديدة');const a=$('.screen.active');if(a&&a.id==='s-stats')R.stats();tState()},{danger:true})},
+ newTourneyGo(){tourney=null;store.del('fw_tourney');startNewGame(clone(G.cfg))},
+ catToggle(el){const c=+el.dataset.c;const i=cfg.cats.indexOf(c);if(i>=0)cfg.cats.splice(i,1);else cfg.cats.push(c);saveCfg();R.cats()},
+ catsAll(){cfg.cats=[];saveCfg();R.cats()},catsNone(){cfg.cats=[];saveCfg();R.cats()},
+ wtab(el){W.tab=el.dataset.t;R.words()},moreCards(){W.lim+=40;renderWList()},
+ saveCard(){const forbid=parseForb($('#fForb').value);const data={word:$('#fWord').value,forbid,cat:+$('#fCat').value,lvl:+$('#fLvl').value,kid:$('#fKid').checked,hint:$('#fHint').value};
+  const err=W.edit?editCustomCard(W.edit,data):addCustomCard(data);if(err){$('#fErr').textContent=err;return}toast(W.edit?'تم حفظ التعديل ✅':'تم حفظ البطاقة ✅');W.edit=null;renderWBody()},
+ cancelEdit(){W.edit=null;renderWBody()},editCard(el){W.edit=el.dataset.id;W.tab='add';R.words()},
+ delCard(el){const id=el.dataset.id;confirmBox('حذف هذه البطاقة نهائيًا؟',()=>{deleteCustomCard(id);renderWList()},{danger:true,yes:'حذف'})},
+ exportCards(){exportCards()},exportBackup(){exportBackup()},
+ importCards(){const f=$('#impFile'),t=$('#impTxt');const done=m=>{$('#ioMsg')&&($('#ioMsg').textContent='');toast(m,4000)};const run=txt=>{const r=importCards(txt);done(r)};
+  if(f&&f.files&&f.files[0]){const rd=new FileReader();rd.onload=()=>run(String(rd.result));rd.onerror=()=>toast('تعذرت قراءة الملف');rd.readAsText(f.files[0])}else if(t&&t.value.trim())run(t.value);else toast('اختر ملفًا أو الصق JSON أولًا')},
+ pickBackup(){const f=$('#bkFile');f.value='';f.onchange=()=>{if(!f.files[0])return;const rd=new FileReader();rd.onload=()=>restoreBackup(String(rd.result));rd.onerror=()=>toast('تعذرت قراءة الملف');rd.readAsText(f.files[0])};f.click()},
+ resetStats(){confirmBox('سيتم حذف كل الإحصائيات والبطولة نهائيًا. متأكد؟',()=>{stats={matches:[],teams:{},totals:{matches:0,correct:0,forbid:0,skip:0}};tourney=null;store.set('fw_stats',stats);store.del('fw_tourney');toast('تمت إعادة ضبط الإحصائيات');const a=$('.screen.active');if(a&&a.id==='s-stats')R.stats()},{danger:true,yes:'نعم، احذف'})},
+ delCustom(){confirmBox(`سيتم حذف جميع البطاقات المخصصة (${custom.length}) نهائيًا. متأكد؟`,()=>{custom=[];persistCards();toast('تم حذف البطاقات المخصصة')},{danger:true,yes:'نعم، احذف'})},
+ resetAll(){confirmBox('ستعود كل الإعدادات (والفرق) إلى الوضع الافتراضي. لن تُحذف البطاقات والإحصائيات. متابعة؟',()=>{S=clone(DEF_S);cfg=defaultCfg();store.set('fw_settings',S);store.set('fw_cfg',cfg);applyTheme();R.settings();toast('تمت إعادة الإعدادات الافتراضية')},{danger:true})},
+ testSound(){beep([660,880],.1)},
+ goTurn(){startTurn()},editNames(){editNames()},
+ endMatch(){confirmBox('إنهاء المباراة الآن وعرض النتائج بالنقاط الحالية؟',()=>{showResults()},{danger:true,yes:'إنهاء'})},
+ afterSummary(){advance()},
+ tiebreak(){const{tied}=tieInfo();const lastR=G.turns.reduce((m,t)=>Math.max(m,t.round),0);tied.forEach(t=>G.turns.push({team:t.i,round:lastR+1,tb:true}));G.ti++;if(G.ti>=G.turns.length)G.ti=G.turns.length-1;G.finished=false;showTransition()},
+ acceptTie(){G.acceptTie=true;showResults()},
+ rematch(){saveMatch();startNewGame(clone(G.cfg))},
+ newMatch(){saveMatch();cfg=merge(defaultCfg(),clone(cfg));show('setup',false);nav=['home']},
+ editTeams(){saveMatch();cfg=clone(G.cfg);if(!Array.isArray(cfg.cats))cfg.cats=[];saveCfg();show('setup',false);nav=['home']},
+ goHome(){saveMatch();nav=[];show('home',false)}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){try{f(el,e)}catch(err){console.error(err);toast('حدث خطأ بسيط وتم تجاوزه')}}});
+document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('tname')){cfg.teams[+el.dataset.i].name=el.value;saveCfg()}
+ if(el.id==='wQ'){W.q=el.value;W.lim=40;renderWList()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.classList&&el.classList.contains('tname')){const fb=$('#firstBox');if(fb){const keep=cfg.firstTeam;fb.innerHTML=`<label>الفريق الذي يبدأ أولًا</label><select class="inp" data-k="firstTeam" data-t="auto"><option value="random">عشوائي</option>${cfg.teams.slice(0,cfg.teamCount).map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('')}</select>`;bindForm(fb);cfg.firstTeam=keep}}
+ if(el.id==='wSrc'){W.src=el.value;renderWList()}if(el.id==='wCat'){W.cat=+el.value;renderWList()}if(el.id==='wLvl'){W.lvl=+el.value;renderWList()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pin')){e.preventDefault();ACT.addp({dataset:{i:e.target.dataset.i}})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.running&&!G.turnEnded)pauseGame()});
+window.addEventListener('error',()=>{try{toast('حدث خطأ بسيط وتم تجاوزه')}catch(e){}});
+
+/* ================= التهيئة ================= */
+function initApp(){applyTheme();
+ $('#bOk').onclick=markCorrectAnswer;$('#bBad').onclick=markForbiddenWord;$('#bSkip').onclick=skipCard;$('#bPass').onclick=passCard;$('#bPause').onclick=pauseGame;$('#bEnd').onclick=askEndTurn;$('#bEnd2').onclick=askEndTurn;$('#bResume').onclick=resumeGame;$('#bForbNext').onclick=forbNext;
+ $('#pHint').onclick=()=>{if(G&&G.card)$('#pHintTxt').textContent='💡 '+(G.card.hint||'')};
+ R.home();show('home',false);
+ const saved=store.get('fw_game',null);
+ if(saved&&saved.g&&Array.isArray(saved.g.turns)&&saved.g.turns[saved.g.ti]){const g=saved.g;
+  modal({title:'🎮 مباراة غير مكتملة',body:`<p>وجدنا مباراة لم تنتهِ (${g.teams.map(t=>esc(t.name)).join(' × ')}).</p><p class="muted">عند الاستعادة ستعود النتائج إلى بداية الدور الأخير، ولا يمكن استعادة الوقت المتبقي ولا البطاقات التي ظهرت أثناء الدور الذي كان قيد اللعب.</p>`,
+  btns:[{t:'♻️ استعادة المباراة',cls:'primary',fn:()=>{try{G=g;G.pool=shuffle(buildPool(G.cfg));if(!G.pool.length)throw new Error('empty');G.pi=0;G.running=false;showTransition()}catch(e){G=null;store.del('fw_game');toast('تعذرت استعادة المباراة')}}},{t:'🆕 مباراة جديدة',cls:'',fn:()=>{store.del('fw_game')}}]})}}
+initApp();
+</script>
+</body>
+</html>

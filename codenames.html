@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ece4d0">
+<title>كود نيمز | Codenames</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Reem+Kufi:wght@600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ece4d0;--paper2:#e2d8bf;--ink:#1d1a16;--ink2:#5d554a;
+  --red:#c1272d;--red-d:#8e1a1f;--blue:#1f4e9c;--blue-d:#143670;
+  --neu:#cdbf9c;--neu-d:#a6966f;--ass:#1d1a16;--card:#fbf8f0;--gold:#d9a400;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:4px 4px}
+body{display:flex;flex-direction:column;min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:2.5px solid var(--ink);border-radius:6px;padding:11px 16px;font-size:16px;font-weight:900;
+  background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.screen{display:none;flex:1;flex-direction:column;padding:14px;gap:12px;max-width:880px;width:100%;margin:0 auto}
+.screen.active{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{padding:7px 11px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.title{font-family:"Reem Kufi","Cairo",sans-serif;font-size:44px;line-height:1;margin:8px 0 0;text-align:center;letter-spacing:1px}
+html[lang=en] .title{font-family:"Special Elite",monospace;letter-spacing:3px;text-transform:uppercase}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;padding:2px 12px;transform:rotate(-4deg);
+  font-size:14px;letter-spacing:2px;border-radius:4px;opacity:.85}
+.tag{text-align:center}
+.folder{background:var(--card);border:2.5px solid var(--ink);border-radius:4px 14px 4px 4px;padding:14px;position:relative;box-shadow:5px 5px 0 rgba(0,0,0,.18)}
+.folder h3{margin:0 0 8px;font-size:14px;letter-spacing:1px;color:var(--ink2)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label{font-size:13px;font-weight:700;color:var(--ink2)}
+input,select{width:100%;padding:10px;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);font-size:16px;font-family:inherit;font-weight:700}
+.two{display:flex;gap:10px}.two>*{flex:1}
+.team-in{border-inline-start:8px solid}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 4px;font-size:15px;box-shadow:2px 2px 0 var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.go{background:var(--ink);color:var(--paper);font-size:21px;padding:16px;box-shadow:4px 4px 0 var(--red)}
+.rules{font-size:14px;line-height:1.8}
+.rules b{color:var(--red)}
+/* pass */
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.envelope{width:170px;height:115px;background:var(--neu);border:3px solid var(--ink);position:relative;border-radius:4px;box-shadow:6px 6px 0 rgba(0,0,0,.2)}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,var(--ink) 49.5%,var(--ink) 50.5%,transparent 51%),linear-gradient(to bottom left,transparent 49%,var(--ink) 49.5%,var(--ink) 50.5%,transparent 51%);background-size:100% 60%;background-repeat:no-repeat}
+.envelope span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) rotate(-6deg);background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;letter-spacing:2px;white-space:nowrap}
+.center h2{font-family:"Reem Kufi","Cairo";font-size:28px;margin:0}
+.center p{margin:0;color:var(--ink2);font-weight:700}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.card{aspect-ratio:1.35/1;border:2px solid var(--ink);border-radius:5px;background:var(--card);position:relative;display:flex;align-items:flex-end;
+  padding:4px;user-select:none;box-shadow:2px 3px 0 rgba(0,0,0,.25);transition:transform .12s;overflow:hidden}
+.card:before{content:"";position:absolute;top:5px;inset-inline-start:5px;width:28%;height:32%;border:1.5px dashed var(--neu-d);border-radius:3px;opacity:.7}
+.card span{position:relative;z-index:1;display:block;width:100%;text-align:center;background:#fff;border:1.5px solid var(--ink);border-radius:3px;padding:2px 1px;
+  font-weight:900;font-size:clamp(9px,3.1vw,19px);line-height:1.2;word-break:break-word}
+.card.sel{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 0 0 4px var(--gold),3px 6px 0 rgba(0,0,0,.3)}
+.card.c-red{background:var(--red);border-color:var(--red-d)}
+.card.c-blue{background:var(--blue);border-color:var(--blue-d)}
+.card.c-neutral{background:var(--neu);border-color:var(--neu-d)}
+.card.c-assassin{background:var(--ass)}
+.card.c-red:before,.card.c-blue:before,.card.c-neutral:before,.card.c-assassin:before{border:none;content:attr(data-i);font-size:clamp(11px,3.4vw,24px);opacity:.85;width:auto;height:auto;top:2px}
+.card.open span{background:transparent;border-color:transparent;color:#fff;text-decoration:line-through;opacity:.8}
+.card.open.c-neutral span{color:var(--ink)}
+.keyg .card span{background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none;opacity:1;border-color:var(--ink)}
+.keyg .card.c-assassin span{background:#000;color:#fff;border-color:#fff}
+/* board header */
+.score{display:flex;gap:8px;align-items:stretch}
+.sc{flex:1;border:2.5px solid var(--ink);border-radius:6px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:900;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+.sc.r{background:var(--red)}.sc.b{background:var(--blue)}
+.sc b{font-size:28px;font-family:"Special Elite",monospace}
+.sc small{font-size:12px;opacity:.85;display:block}
+.sc.dim{opacity:.45;transform:scale(.96)}
+.turn{text-align:center;font-family:"Reem Kufi","Cairo";font-size:20px;padding:4px}
+.turn i{font-style:normal;font-size:15px;color:var(--ink2);font-family:"Cairo"}
+.clue{display:flex;gap:6px}
+.clue input{flex:3}.clue select{flex:1;min-width:58px}.clue button{flex:1.4;padding:8px 4px;font-size:15px}
+.cluebox{display:none;text-align:center;border:2.5px dashed var(--ink);border-radius:6px;padding:7px;font-weight:900;font-size:19px;background:#fff}
+.hint{text-align:center;color:var(--ink2);font-size:13px;margin:0;font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar button{flex:1;min-width:220px}
+.lists{display:flex;gap:8px}
+.lists>div{flex:1;border:2px solid var(--ink);border-radius:6px;padding:8px;background:#fff}
+.lists h4{margin:0 0 6px;font-size:14px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.chip{padding:3px 8px;border-radius:3px;font-weight:900;font-size:14px;color:#fff}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:700}
+.legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:middle;margin-inline-end:4px}
+.share{background:var(--gold)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(29,26,22,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.on{display:flex}
+.modal .folder{max-width:400px;width:100%;display:flex;flex-direction:column;gap:10px;text-align:center}
+.modal h2{font-family:"Reem Kufi","Cairo";margin:0;font-size:26px}
+.big-ico{font-size:58px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:6px;font-weight:700;display:none;z-index:60}
+@media (orientation:landscape) and (max-height:520px){.card{aspect-ratio:2.4/1}.card:before{display:none}.title{font-size:30px}}
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<section class="screen active" id="s-setup">
+  <div class="top">
+    <button class="mini" onclick="toggleFS()" data-t="fs"></button>
+    <div class="seg" style="width:140px">
+      <button id="lang-ar" class="on" onclick="setLang('ar')">عربي</button>
+      <button id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+  <h1 class="title" data-t="title"></h1>
+  <div class="tag"><span class="stamp" data-t="secret"></span></div>
+  <div class="folder">
+    <h3 data-t="setup"></h3>
+    <div class="two field">
+      <div><label data-t="t1"></label><input id="n-red" class="team-in" style="border-inline-start-color:var(--red)"></div>
+      <div><label data-t="t2"></label><input id="n-blue" class="team-in" style="border-inline-start-color:var(--blue)"></div>
+    </div>
+    <div class="field"><label data-t="wlang"></label>
+      <div class="seg">
+        <button id="w-ar" class="on" onclick="setWLang('ar')">العربية</button>
+        <button id="w-en" onclick="setWLang('en')">English</button>
+        <button id="w-mix" onclick="setWLang('mix')" data-t="mix"></button>
+      </div>
+    </div>
+    <div class="field"><label data-t="starter"></label>
+      <div class="seg">
+        <button id="st-rand" class="on" onclick="setStarter('rand')" data-t="rand"></button>
+        <button id="st-red" onclick="setStarter('red')" data-t="red"></button>
+        <button id="st-blue" onclick="setStarter('blue')" data-t="blue"></button>
+      </div>
+    </div>
+    <p class="hint" id="wcount"></p>
+  </div>
+  <button class="go" onclick="newGame()" data-t="start"></button>
+  <div class="folder rules"><h3 data-t="howTitle"></h3><div data-t="rules" data-html="1"></div></div>
+</section>
+
+<!-- PASS -->
+<section class="screen" id="s-pass">
+  <div class="center">
+    <div class="envelope"><span data-t="topSecret"></span></div>
+    <h2 id="pass-title"></h2>
+    <p id="pass-msg"></p>
+    <button class="go" id="pass-btn"></button>
+  </div>
+</section>
+
+<!-- KEY -->
+<section class="screen" id="s-key">
+  <div class="top">
+    <button class="mini" onclick="toggleFS()" data-t="fs"></button>
+    <span class="stamp" data-t="topSecret"></span>
+  </div>
+  <div class="turn" data-t="keyTitle"></div>
+  <div class="grid keyg" id="key-grid"></div>
+  <div class="legend" id="legend"></div>
+  <div class="lists">
+    <div><h4 id="lr-title" style="color:var(--red)"></h4><div class="chips" id="lr"></div></div>
+    <div><h4 id="lb-title" style="color:var(--blue)"></h4><div class="chips" id="lb"></div></div>
+  </div>
+  <div class="bar">
+    <button class="share" onclick="shareKey(true)" data-t="share"></button>
+    <button onclick="shareKey(false)" data-t="sharePlain"></button>
+  </div>
+  <button class="go" id="key-done"></button>
+</section>
+
+<!-- BOARD -->
+<section class="screen" id="s-board">
+  <div class="top">
+    <button class="mini" onclick="toggleFS()" data-t="fs"></button>
+    <button class="mini" onclick="$('m-menu').classList.add('on')" data-t="menu"></button>
+  </div>
+  <div class="score">
+    <div class="sc r" id="sc-red"></div>
+    <div class="sc b" id="sc-blue"></div>
+  </div>
+  <div class="turn" id="turnbar"></div>
+  <div class="clue" id="clue-form">
+    <input id="clue-word" data-ph="clueph">
+    <select id="clue-num"></select>
+    <button onclick="setClue()" data-t="ok"></button>
+  </div>
+  <div class="cluebox" id="cluebox"></div>
+  <div class="grid" id="board"></div>
+  <p class="hint" data-t="tapHint"></p>
+  <div class="bar"><button class="go" onclick="endTurn()" data-t="endTurn"></button></div>
+</section>
+
+<!-- MODALS -->
+<div class="modal" id="m-menu">
+  <div class="folder">
+    <h2 data-t="menu"></h2>
+    <button onclick="askKey()" data-t="showKeyAgain"></button>
+    <button onclick="closeM('m-menu');shareKey(false)" data-t="sharePlain"></button>
+    <button onclick="closeM('m-menu');newGame()" data-t="newGame"></button>
+    <button onclick="closeM('m-menu');show('s-setup')" data-t="settings"></button>
+    <button onclick="closeM('m-menu')" data-t="close"></button>
+  </div>
+</div>
+<div class="modal" id="m-end">
+  <div class="folder">
+    <div class="big-ico" id="end-icon"></div>
+    <h2 id="end-title"></h2>
+    <p id="end-msg" style="margin:0;font-weight:700;color:var(--ink2)"></p>
+    <button onclick="closeM('m-end');revealAll()" data-t="showAll"></button>
+    <button class="go" onclick="closeM('m-end');newGame()" data-t="again"></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= WORD BANKS ================= */
+const AR = `أسد نمر فيل زرافة حصان جمل غزال ذئب ثعلب أرنب قطة كلب فأر سنجاب دب قرد تمساح سلحفاة ثعبان ضفدع
+نسر صقر حمامة بومة ببغاء طاووس بطريق دجاجة ديك بطة نحلة نملة فراشة عنكبوت عقرب سمكة قرش حوت دلفين أخطبوط
+تفاح موز برتقال عنب بطيخ فراولة رمان تمر ليمون مانجو أناناس جزر بطاطس طماطم خيار بصل ثوم فلفل ذرة أرز
+خبز جبن عسل حليب زيت ملح سكر شاي قهوة بيض لحم كعكة بيتزا شوربة حلوى شوكولاتة فطيرة ماء عصير مثلجات
+شمس قمر نجمة كوكب سماء سحابة مطر ثلج رعد برق ريح عاصفة قوس_قزح جبل بركان صحراء بحر نهر بحيرة شلال
+غابة شجرة وردة عشب جزيرة شاطئ رمل صخرة كهف وادي واحة نخلة بئر موجة جليد نار دخان ضباب فجر ليل
+بيت قصر برج جسر مسجد مدرسة مستشفى مطار ميناء سوق مكتبة مطعم فندق ملعب حديقة متحف مصنع سجن بنك مزرعة
+باب نافذة جدار سقف درج مفتاح قفل كرسي طاولة سرير مرآة ساعة مصباح شمعة سجادة وسادة خزانة ثلاجة فرن مروحة
+سيارة طائرة قطار سفينة دراجة حافلة صاروخ غواصة قارب مظلة عجلة محرك إشارة طريق نفق خريطة بوصلة تذكرة حقيبة جواز
+قلم كتاب دفتر مسطرة ممحاة سبورة طباشير لوحة رسالة ظرف طابع جريدة مجلة قاموس قصة شعر لغز سؤال جواب صفحة
+هاتف حاسوب شاشة كاميرا روبوت قمر_صناعي إنترنت بطارية سماعة ميكروفون طابعة شبكة برنامج لعبة ذاكرة كهرباء مغناطيس ليزر رقاقة شاحن
+طبيب معلم مهندس طيار شرطي جندي طباخ نجار حداد فلاح صياد رسام خياط ممرض قاضي محامي لاعب مدرب ملك أمير
+ملكة فارس قرصان ساحر جاسوس بطل وحش عملاق قزم شبح تنين حورية مارد كنز سيف درع رمح سهم تاج عرش
+كرة هدف مرمى سباق ميدالية كأس صافرة حلبة مضرب دراجة_نارية غوص سباحة جري قفز شطرنج نرد ورقة مقص حجر فريق
+قلب عين يد رأس قدم أنف أذن فم سن ظهر إصبع ركبة دم عظم صوت ظل حلم ضحكة دمعة لسان
+أحمر أزرق أخضر أصفر أسود أبيض ذهب فضة حديد نحاس ماس لؤلؤ زجاج خشب قماش حرير صوف بلاستيك مطاط فولاذ
+عيد عرس حفلة هدية بالون رمضان فانوس هلال صلاة دعاء سلام حب صداقة وطن علم نشيد تاريخ مستقبل ذكرى جائزة
+موسيقى طبل عود ناي كمان بيانو أغنية رقصة مسرح سينما فيلم صورة ألوان فرشاة تمثال قناع دمية طائرة_ورقية أرجوحة سيرك
+وقت يوم أسبوع شهر سنة صباح مساء صيف شتاء ربيع خريف دقيقة ثانية تقويم موعد بداية نهاية منتصف دائرة مربع
+مدينة قرية عاصمة شارع حي دولة قارة حدود دبي أبوظبي الشارقة العين مكة القاهرة بغداد دمشق تونس عمّان الرياض باريس
+خيمة بخور دلة صقارة هجن سدو غترة عقال كندورة عباءة مسباح سفينة_شراعية برجيل خور كرك حناء مجلس فنجان لقيمات هريس
+حبل سلم مسمار مطرقة منشار مفك دلو مكنسة إبرة خيط زر جيب حزام قبعة حذاء جورب نظارة خاتم عقد مظلة_مطر
+فيروس دواء ضمادة مختبر تجربة ذرة_علمية خلية جاذبية طاقة ضوء صدى مجهر تلسكوب فضاء رائد_فضاء نيزك مذنب مجرة ثقب_أسود كائن_فضائي`;
+
+const EN = `Lion Tiger Elephant Giraffe Horse Camel Wolf Fox Rabbit Cat Dog Mouse Bear Monkey Crocodile Turtle Snake Frog Eagle Falcon
+Owl Parrot Penguin Chicken Duck Bee Ant Butterfly Spider Scorpion Fish Shark Whale Dolphin Octopus Bat Dragon Unicorn Dinosaur Mammoth
+Apple Banana Orange Grape Melon Lemon Mango Carrot Potato Tomato Onion Corn Rice Bread Cheese Honey Milk Salt Sugar Tea
+Coffee Egg Cake Pizza Soup Candy Chocolate Pie Water Juice Cookie Pepper Nut Burger Sandwich Popcorn Jam Butter Olive Date
+Sun Moon Star Planet Sky Cloud Rain Snow Thunder Lightning Wind Storm Rainbow Mountain Volcano Desert Sea River Lake Waterfall
+Forest Tree Rose Grass Island Beach Sand Rock Cave Valley Oasis Palm Well Wave Ice Fire Smoke Fog Dawn Night
+House Palace Tower Bridge Mosque School Hospital Airport Port Market Library Restaurant Hotel Stadium Garden Museum Factory Prison Bank Farm
+Door Window Wall Roof Stairs Key Lock Chair Table Bed Mirror Clock Lamp Candle Carpet Pillow Fridge Oven Fan Bell
+Car Plane Train Ship Bicycle Bus Rocket Submarine Boat Parachute Wheel Engine Road Tunnel Map Compass Ticket Bag Passport Anchor
+Pen Book Notebook Ruler Eraser Board Chalk Letter Envelope Stamp Newspaper Magazine Dictionary Story Poem Puzzle Question Answer Page Ink
+Phone Computer Screen Keyboard Camera Robot Satellite Internet Battery Headphones Microphone Printer Network Code Game Memory Electricity Magnet Laser Chip
+Doctor Teacher Engineer Pilot Police Soldier Chef Carpenter Farmer Fisherman Painter Tailor Nurse Judge Lawyer Player Coach King Prince Queen
+Knight Pirate Wizard Spy Hero Monster Giant Dwarf Ghost Mermaid Genie Treasure Sword Shield Spear Bow Crown Throne Castle Ninja
+Ball Goal Net Race Medal Cup Whistle Ring Racket Diving Swimming Running Jump Chess Dice Card Scissors Stone Paper Team
+Heart Eye Hand Head Foot Nose Ear Mouth Tooth Hair Back Finger Knee Blood Bone Voice Shadow Dream Laugh Tear
+Red Blue Green Yellow Black White Gold Silver Iron Copper Diamond Pearl Glass Wood Cloth Silk Wool Plastic Rubber Steel
+Holiday Wedding Party Gift Balloon Birthday Lantern Crescent Peace Love Friend Flag Anthem History Future Time Day Week Month Year
+Music Drum Guitar Flute Violin Piano Song Dance Theater Cinema Film Picture Brush Statue Mask Doll Kite Swing Circus Clown
+Morning Evening Summer Winter Spring Autumn Minute Second Calendar Start End Middle Length Center Corner Circle Square Triangle Line Point
+City Village Capital Street Country Continent Border Dubai Paris London Tokyo Egypt Rome China India Africa Amazon Everest Nile Arctic
+Tent Rope Ladder Nail Hammer Saw Screwdriver Bucket Broom Needle Thread Button Pocket Belt Hat Shoe Sock Glasses Umbrella Mouse
+Virus Medicine Bandage Lab Experiment Atom Cell Gravity Energy Light Echo Microscope Telescope Space Astronaut Meteor Comet Galaxy Hole Alien
+Bomb Bark Pitch Plate Pool Post Scale Seal Server Shot Spell Stick Trip Watch Pipe Jet Fly Bolt Match Ghost`;
+
+const parse = s => [...new Set(s.split(/\s+/).filter(Boolean).map(w=>w.replace(/_/g,' ')))];
+const BANK = { ar: parse(AR), en: parse(EN) };
+
+/* ================= I18N ================= */
+const T = {
+ ar:{fs:"⛶ ملء الشاشة",title:"كود نيمز",secret:"سرّي للغاية",setup:"📁 إعدادات المهمة",t1:"الفريق الأحمر",t2:"الفريق الأزرق",
+  wlang:"لغة الكلمات",mix:"مختلط",starter:"من يبدأ؟",rand:"عشوائي",red:"الأحمر",blue:"الأزرق",start:"🕵️ ابدأ المهمة",howTitle:"📄 طريقة اللعب",
+  rules:`• لكل فريق <b>قائد</b>، والقائدان يشاهدان المفتاح السري معاً مرة واحدة ويصورانه أو يرسلانه لهاتفيهما.<br>• يقول القائد <b>كلمة واحدة ورقماً</b> (مثال: «بحر 2») ويخمّن فريقه.<br>• كلمة فريقك ← استمر • محايدة أو للخصم ← ينتهي الدور.<br>• <b>☠️ الكلمة السوداء = خسارة فورية.</b><br>• يفوز أول فريق يكشف كل كلماته.`,
+  topSecret:"سري",keyTitle:"🔑 المفتاح السري للقائدين",share:"📤 مشاركة المفتاح الملوّن (للقائد)",sharePlain:"📋 مشاركة الكلمات بدون ألوان (للفريق)",imgPlain:"كلمات اللعبة — كود نيمز",menu:"☰ القائمة",clueph:"التلميح (اختياري)",ok:"تأكيد",
+  tapHint:"اضغط البطاقة مرة لتحديدها، ومرة ثانية لكشفها",endTurn:"⏭ إنهاء الدور",newGame:"🔄 لعبة جديدة",settings:"⚙️ الإعدادات",close:"إغلاق",
+  showAll:"👁 كشف كل البطاقات",again:"🔄 العب مرة أخرى",showKeyAgain:"🔑 عرض المفتاح للقائدين",
+  passTitle:"مرّر الهاتف للقائدين", passMsg:"على باقي اللاعبين ألا ينظروا إلى الشاشة", showKey:"👁 عرض المفتاح",
+  hideStart:"✅ إخفاء المفتاح وبدء اللعب", hideBack:"✅ إخفاء والعودة للعبة",
+  words:(c,w)=>`كلمات ${c} (${w})`, left:"متبقٍ", turnOf:n=>`دور فريق ${n}`, guesses:g=>`محاولات متبقية: ${g}`,
+  win:n=>`فاز فريق ${n}!`, winAll:"كشفوا جميع كلماتهم", winAss:n=>`فريق ${n} كشف الكلمة السوداء`,
+  confirmKey:"هل أنتما القائدان؟ تأكدا أن لا أحد غيركما يرى الشاشة.",
+  lgNeu:"محايد", lgAss:"قاتل", count:n=>`بنك الكلمات: ${n} كلمة`, starts:"يبدأ",
+  imgTitle:"المفتاح السري — كود نيمز", shared:"تم حفظ الصورة", team:n=>`فريق ${n}`
+ },
+ en:{fs:"⛶ Fullscreen",title:"Codenames",secret:"TOP SECRET",setup:"📁 Mission setup",t1:"Red team",t2:"Blue team",
+  wlang:"Word language",mix:"Mixed",starter:"Who starts?",rand:"Random",red:"Red",blue:"Blue",start:"🕵️ Start mission",howTitle:"📄 How to play",
+  rules:`• Each team has a <b>spymaster</b>. Both spymasters view the secret key together once and screenshot it or send it to their phones.<br>• A spymaster says <b>one word + a number</b> (e.g. "Sea 2"); the team guesses.<br>• Your word → keep going • Neutral or opponent → turn ends.<br>• <b>☠️ The black word = instant loss.</b><br>• First team to reveal all its words wins.`,
+  topSecret:"SECRET",keyTitle:"🔑 Spymasters' secret key",share:"📤 Share colored key (spymaster)",sharePlain:"📋 Share words, no colors (team)",imgPlain:"Game words — Codenames",menu:"☰ Menu",clueph:"Clue (optional)",ok:"Set",
+  tapHint:"Tap a card once to select, again to reveal",endTurn:"⏭ End turn",newGame:"🔄 New game",settings:"⚙️ Settings",close:"Close",
+  showAll:"👁 Reveal all cards",again:"🔄 Play again",showKeyAgain:"🔑 Show key to spymasters",
+  passTitle:"Pass the phone to both spymasters", passMsg:"Other players must not look at the screen", showKey:"👁 Show key",
+  hideStart:"✅ Hide key & start playing", hideBack:"✅ Hide & return to game",
+  words:(c,w)=>`${c} words (${w})`, left:"left", turnOf:n=>`${n} team's turn`, guesses:g=>`Guesses left: ${g}`,
+  win:n=>`${n} wins!`, winAll:"They revealed all their words", winAss:n=>`${n} revealed the black word`,
+  confirmKey:"Are you the spymasters? Make sure nobody else can see the screen.",
+  lgNeu:"Neutral", lgAss:"Assassin", count:n=>`Word bank: ${n} words`, starts:"starts",
+  imgTitle:"SECRET KEY — Codenames", shared:"Image saved", team:n=>`${n} team`
+ }
+};
+
+/* ================= STATE ================= */
+let lang='ar', wlang='ar', starterPref='rand', G=null, selected=-1;
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][k];
+const tn=c=> ($('n-'+c).value.trim() || t(c));
+const other=c=>c==='red'?'blue':'red';
+
+function setLang(l){
+  const oldR=$('n-red').value, oldB=$('n-blue').value;
+  lang=l; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  $('lang-ar').classList.toggle('on',l==='ar'); $('lang-en').classList.toggle('on',l==='en');
+  if(!oldR||['الأحمر','Red'].includes(oldR)) $('n-red').value=T[l].red;
+  if(!oldB||['الأزرق','Blue'].includes(oldB)) $('n-blue').value=T[l].blue;
+  if(wlang!=='mix') setWLang(l);
+  applyI18n();
+}
+function applyI18n(){
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t); if(typeof v==='string'){ e.dataset.html?e.innerHTML=v:e.textContent=v; }});
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  const n = wlang==='mix' ? BANK.ar.length+BANK.en.length : BANK[wlang].length;
+  $('wcount').textContent=t('count')(n);
+  if(G) renderBoard();
+}
+function setWLang(w){ wlang=w; ['ar','en','mix'].forEach(x=>$('w-'+x).classList.toggle('on',x===w)); applyI18n(); }
+function setStarter(s){ starterPref=s; ['rand','red','blue'].forEach(x=>$('st-'+x).classList.toggle('on',x===s)); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ================= GAME ================= */
+function newGame(){
+  let pool = wlang==='mix' ? [...shuffle([...BANK.ar]).slice(0,13), ...shuffle([...BANK.en]).slice(0,12)] : shuffle([...BANK[wlang]]).slice(0,25);
+  pool = shuffle(pool);
+  const first = starterPref==='rand' ? (Math.random()<.5?'red':'blue') : starterPref;
+  const roles = shuffle([...Array(9).fill(first), ...Array(8).fill(other(first)), ...Array(7).fill('neutral'), 'assassin']);
+  G = { words:pool, roles, revealed:Array(25).fill(false), first, turn:first, over:false, clue:null, guesses:null };
+  selected=-1;
+  show('s-pass');
+  $('pass-title').textContent=t('passTitle');
+  $('pass-msg').textContent=t('passMsg');
+  $('pass-btn').textContent=t('showKey');
+  $('pass-btn').onclick=()=>showKey(false);
+}
+
+const ICON={red:'🕵️',blue:'🕵️',neutral:'🚶',assassin:'☠️'};
+
+function showKey(back){
+  show('s-key');
+  const g=$('key-grid'); g.innerHTML='';
+  G.words.forEach((w,i)=>{
+    const d=document.createElement('div'); const r=G.roles[i];
+    d.className='card c-'+r; d.dataset.i=ICON[r];
+    d.innerHTML=`<span>${w}</span>`; if(G.revealed[i]) d.style.opacity=.35;
+    g.appendChild(d);
+  });
+  $('legend').innerHTML=`<span><i style="background:var(--red)"></i>${tn('red')}${G.first==='red'?' ('+t('starts')+')':''}</span>
+    <span><i style="background:var(--blue)"></i>${tn('blue')}${G.first==='blue'?' ('+t('starts')+')':''}</span>
+    <span><i style="background:var(--neu)"></i>${t('lgNeu')}</span><span><i style="background:var(--ass)"></i>${t('lgAss')}</span>`;
+  ['red','blue'].forEach(c=>{
+    const ws=G.words.map((w,i)=>[w,i]).filter(([w,i])=>G.roles[i]===c);
+    $('l'+c[0]+'-title').textContent=t('words')(tn(c),ws.length);
+    $('l'+c[0]).innerHTML=ws.map(([w,i])=>`<span class="chip" style="background:var(--${c});${G.revealed[i]?'opacity:.35;text-decoration:line-through':''}">${w}</span>`).join('');
+  });
+  const b=$('key-done');
+  b.textContent = back ? t('hideBack') : t('hideStart');
+  b.onclick=()=>{show('s-board');renderBoard();};
+}
+
+function left(c){ return G.roles.filter((r,i)=>r===c && !G.revealed[i]).length; }
+
+function renderBoard(){
+  if(!G) return;
+  const b=$('board'); b.innerHTML='';
+  G.words.forEach((w,i)=>{
+    const d=document.createElement('div'), r=G.roles[i];
+    d.className='card'+(G.revealed[i]?' open c-'+r:'')+(selected===i?' sel':'');
+    if(G.revealed[i]) d.dataset.i=ICON[r];
+    d.innerHTML=`<span>${w}</span>`;
+    d.onclick=()=>tap(i);
+    b.appendChild(d);
+  });
+  ['red','blue'].forEach(c=>{
+    const e=$('sc-'+c);
+    e.innerHTML=`<div>${tn(c)}<small>${G.first===c?'★ '+t('starts'):''}</small></div><div style="text-align:center"><b>${left(c)}</b><small>${t('left')}</small></div>`;
+    e.classList.toggle('dim', G.turn!==c && !G.over);
+  });
+  $('turnbar').innerHTML = `<span style="color:var(--${G.turn})">● ${t('turnOf')(tn(G.turn))}</span>` + (G.guesses!=null?`<br><i>${t('guesses')(G.guesses)}</i>`:'');
+  const cb=$('cluebox');
+  if(G.clue){ cb.style.display='block'; cb.textContent=`💡 ${G.clue.w} — ${G.clue.n}`; $('clue-form').style.display='none'; }
+  else { cb.style.display='none'; $('clue-form').style.display='flex'; }
+}
+
+function setClue(){
+  const w=$('clue-word').value.trim(), n=$('clue-num').value;
+  if(!w) return;
+  G.clue={w,n}; G.guesses = n==='∞' ? null : (+n)+1;
+  $('clue-word').value=''; renderBoard();
+}
+
+function tap(i){
+  if(G.over || G.revealed[i]) return;
+  if(selected!==i){ selected=i; renderBoard(); return; }
+  selected=-1; G.revealed[i]=true;
+  const r=G.roles[i], team=G.turn;
+  if(navigator.vibrate) navigator.vibrate(r==='assassin'?[200,100,200]:40);
+  if(r==='assassin') return finish(other(team), t('winAss')(tn(team)), '☠️');
+  if(left('red')===0) return finish('red', t('winAll'));
+  if(left('blue')===0) return finish('blue', t('winAll'));
+  if(r===team){
+    if(G.guesses!=null){ G.guesses--; if(G.guesses<=0) return endTurn(); }
+    renderBoard();
+  } else endTurn();
+}
+function endTurn(){ if(G.over) return; G.turn=other(G.turn); G.clue=null; G.guesses=null; selected=-1; renderBoard(); }
+function finish(w, why, ico){
+  G.over=true; renderBoard();
+  $('end-icon').textContent=ico||'🏆';
+  $('end-title').textContent=t('win')(tn(w)); $('end-title').style.color=`var(--${w})`;
+  $('end-msg').textContent=why;
+  setTimeout(()=>$('m-end').classList.add('on'),350);
+}
+function revealAll(){ G.revealed=G.revealed.map(()=>true); renderBoard(); }
+function closeM(id){ $(id).classList.remove('on'); }
+function askKey(){ closeM('m-menu'); if(confirm(t('confirmKey'))) showKey(true); }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id)); window.scrollTo(0,0); }
+function toast(m){ const e=$('toast'); e.textContent=m; e.style.display='block'; setTimeout(()=>e.style.display='none',2000); }
+
+function toggleFS(){
+  const d=document, el=d.documentElement;
+  if(!d.fullscreenElement && !d.webkitFullscreenElement) (el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el);
+  else (d.exitFullscreen||d.webkitExitFullscreen||(()=>{})).call(d);
+}
+
+/* ================= SHARE KEY IMAGE ================= */
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrapText(c,text,maxW){
+  const words=text.split(' '); const lines=[]; let cur='';
+  words.forEach(w=>{const tst=cur?cur+' '+w:w; if(c.measureText(tst).width>maxW && cur){lines.push(cur);cur=w;} else cur=tst;});
+  lines.push(cur); return lines;
+}
+function buildKeyCanvas(colored=true){
+  const W=1200, pad=40, gap=14, cols=5, cw=(W-pad*2-gap*4)/cols, ch=cw*0.62;
+  const H= 150 + ch*5 + gap*4 + (colored?120:20) + pad;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d'); const rtl=lang==='ar';
+  c.fillStyle='#ece4d0'; c.fillRect(0,0,W,H);
+  c.direction=rtl?'rtl':'ltr'; c.textAlign='center'; c.textBaseline='middle';
+  c.fillStyle='#1d1a16'; c.font='900 46px Cairo, Tahoma, sans-serif';
+  c.fillText(colored?t('imgTitle'):t('imgPlain'), W/2, 60);
+  if(colored){ c.save(); c.translate(W-130,55); c.rotate(-0.08); c.strokeStyle='#c1272d'; c.lineWidth=4; c.strokeRect(-80,-24,160,48);
+  c.fillStyle='#c1272d'; c.font='900 26px Cairo, Tahoma, sans-serif'; c.fillText(t('topSecret'),0,2); c.restore(); }
+  c.font='700 26px Cairo, Tahoma, sans-serif'; c.fillStyle=`#${G.first==='red'?'c1272d':'1f4e9c'}`;
+  c.fillText(`★ ${tn(G.first)} ${t('starts')}`, W/2, 112);
+  const colors={red:['#c1272d','#fff'],blue:['#1f4e9c','#fff'],neutral:['#cdbf9c','#1d1a16'],assassin:['#1d1a16','#fff'],plain:['#fbf8f0','#1d1a16']};
+  G.words.forEach((w,i)=>{
+    let col=i%cols, row=Math.floor(i/cols);
+    if(rtl) col=cols-1-col;
+    const x=pad+col*(cw+gap), y=150+row*(ch+gap), r=colored?G.roles[i]:'plain';
+    roundRect(c,x,y,cw,ch,10); c.fillStyle=colors[r][0]; c.fill();
+    c.lineWidth=3; c.strokeStyle='#1d1a16'; c.stroke();
+    if(colored && G.revealed[i]){ c.globalAlpha=.4; }
+    c.fillStyle=colors[r][1];
+    let fs=34; c.font=`900 ${fs}px Cairo, Tahoma, sans-serif`;
+    const lab=(r==='assassin'?'☠ ':'')+w; let lines=wrapText(c,lab,cw-16);
+    while((lines.length>2 || lines.some(l=>c.measureText(l).width>cw-16)) && fs>16){ fs-=2; c.font=`900 ${fs}px Cairo, Tahoma, sans-serif`; lines=wrapText(c,lab,cw-16); }
+    lines.forEach((l,k)=>c.fillText(l, x+cw/2, y+ch/2 + (k-(lines.length-1)/2)*fs*1.15));
+    c.globalAlpha=1;
+  });
+  if(!colored) return cv;
+  const ly=150+ch*5+gap*4+60;
+  const items=[['#c1272d',`${tn('red')} (${G.roles.filter(r=>r==='red').length})`],['#1f4e9c',`${tn('blue')} (${G.roles.filter(r=>r==='blue').length})`],['#cdbf9c',t('lgNeu')],['#1d1a16',t('lgAss')]];
+  c.font='700 26px Cairo, Tahoma, sans-serif';
+  const seg=(W-pad*2)/4;
+  items.forEach(([col,txt],k)=>{
+    const cx = rtl ? W-pad-seg*k-seg/2 : pad+seg*k+seg/2;
+    const tw=c.measureText(txt).width, sx = rtl ? cx+tw/2-4 : cx-tw/2-24;
+    const tx = rtl ? cx-16 : cx+16;
+    c.fillStyle=col; c.fillRect(sx,ly-14,28,28); c.strokeStyle='#1d1a16'; c.lineWidth=2; c.strokeRect(sx,ly-14,28,28);
+    c.fillStyle='#1d1a16'; c.fillText(txt,tx,ly);
+  });
+  return cv;
+}
+async function shareKey(colored=true){
+  try{ if(document.fonts) await document.fonts.ready; }catch(e){}
+  const cv=buildKeyCanvas(colored);
+  cv.toBlob(async blob=>{
+    const fname=colored?'codenames-key.png':'codenames-words.png';
+    const file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:colored?t('imgTitle'):t('imgPlain')}); return; }catch(e){ if(e.name==='AbortError') return; }
+    }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname;
+    document.body.appendChild(a); a.click(); a.remove(); toast(t('shared'));
+  },'image/png');
+}
+
+/* init */
+(function(){
+  const s=$('clue-num'); ['1','2','3','4','5','6','7','8','9','∞'].forEach(v=>{const o=document.createElement('option');o.value=o.textContent=v;s.appendChild(o);});
+  $('n-red').value=T.ar.red; $('n-blue').value=T.ar.blue;
+  applyI18n();
+})();
+</script>
+</body>
+</html>

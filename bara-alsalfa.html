@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-t="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برا السالفة</title>
+<style>
+:root{--bg:#1c1233;--bg2:#2d1b52;--cd:#3a2468;--tx:#fff;--mu:#c9bde6;--ac:#ff8a2b;--ac2:#27d3c3;--ok:#3ddc84;--er:#ff5d6c;--bd:#ffffff22}
+[data-t=light]{--bg:#f6f1ff;--bg2:#e8defb;--cd:#fff;--tx:#25134a;--mu:#5d4c86;--ac:#e8630a;--ac2:#0b9c90;--bd:#25134a22}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--tx);background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg) 60%) fixed;min-height:100vh}
+#app{max-width:560px;margin:auto;padding:16px 16px 40px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:3rem;margin:.3em 0 0;text-align:center;color:var(--ac);text-shadow:3px 3px 0 var(--ac2)}
+h2{margin:.2em 0}.c{text-align:center}.mu{color:var(--mu)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 18px #0003}
+.b{font:inherit;font-weight:700;font-size:1.05rem;color:var(--tx);background:var(--cd);border:2px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;width:100%;margin:5px 0;min-height:50px}
+.b.p{background:var(--ac);color:#fff;border-color:var(--ac);font-size:1.25rem}
+.b.s{background:var(--ac2);color:#032;border-color:var(--ac2)}
+.b.d{border-color:var(--er);color:var(--er)}
+.b:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+input,select,textarea{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0}
+.chip{display:inline-block;padding:9px 14px;margin:4px;border-radius:99px;border:2px solid var(--bd);cursor:pointer;background:none;color:var(--tx);font:inherit}
+.chip.on{background:var(--ac2);color:#032;border-color:var(--ac2);font-weight:700}
+.chip.on:before{content:"✓ "}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.tg input{width:26px;height:26px;margin:0}
+.rc{height:240px;border-radius:24px;display:grid;place-items:center;font-size:2rem;font-weight:800;text-align:center;padding:16px;background:linear-gradient(135deg,var(--ac),#8a3ffc);color:#fff;margin:14px 0;animation:fl .5s}
+.rc.sh{background:var(--cd);color:var(--tx);border:3px dashed var(--ac2)}
+@keyframes fl{from{transform:rotateY(90deg)}}
+.pg{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ac2);transition:width .3s}
+.mo{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9;padding:16px}
+.bx{background:var(--cd);border-radius:20px;padding:20px;max-width:380px;width:100%;border:1px solid var(--bd)}
+.tm{font-size:3.2rem;font-weight:800;text-align:center;color:var(--ac2);font-variant-numeric:tabular-nums}
+.bar{height:22px;border-radius:99px;background:var(--ac);margin:4px 0;min-width:6px;transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:center}
+.ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:20;font-weight:700}
+.cf{position:fixed;top:-30px;font-size:1.6rem;animation:fa 3s linear forwards;pointer-events:none}
+@keyframes fa{to{transform:translateY(110vh) rotate(360deg)}}
+.hd{display:flex;align-items:center;gap:10px}.hd .b{width:auto;padding:8px 14px;min-height:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== البيانات ===== */
+const D={
+'الطعام':'بيتزا،برجر،شاورما،كبسة،مندي،سوشي،مكرونة،فلافل،حمص،كنافة،بقلاوة،شكشوكة،كسكس،بسبوسة،سمبوسة،دجاج مقلي',
+'الفواكه والخضار':'تفاح،موز،برتقال،بطيخ،مانجو،عنب،فراولة،تمر،طماطم،خيار،بصل،جزر،بطاطس،باذنجان،رمان،أناناس',
+'الحيوانات':'أسد،جمل،فيل،زرافة،قطة،كلب،صقر،حصان،دلفين،بطريق،ثعلب،نمر،حمار،نحلة،تمساح،ببغاء',
+'الدول والمدن':'دبي،القاهرة،باريس،طوكيو،لندن،مكة،الجزائر،القدس،إسطنبول،نيويورك،الرياض،روما،مراكش،أبوظبي،بيروت،سنغافورة',
+'المهن':'طبيب،معلم،مهندس،طيار،شرطي،طباخ،نجار،محامي،صيدلي،حلاق،مزارع،رسام،صحفي،سائق،ممرض،مبرمج',
+'الرياضة':'كرة القدم،السباحة،التنس،كرة السلة،الملاكمة،الجري،الشطرنج،الجودو،الغولف،الفروسية،البلياردو،كرة الطائرة،سباق الهجن،الرماية،ركوب الدراجات،التزلج',
+'التقنية':'هاتف،لابتوب،سماعة،كاميرا،راوتر،طابعة،ساعة ذكية،شاحن،تلفاز،ريموت،فأرة،لوحة مفاتيح،روبوت،درون،واي فاي،بلوتوث',
+'المنزل':'ثلاجة،سرير،كنبة،مروحة،مكيف،مرآة،سجادة،ستارة،مطبخ،غسالة،مكنسة،باب،نافذة،خزانة،مصباح،طاولة',
+'المواصلات':'سيارة،طائرة،قطار،مترو،سفينة،دراجة،حافلة،تاكسي،قارب،هليكوبتر،شاحنة،دراجة نارية،تلفريك،عبرة،سكوتر،إسعاف',
+'الطبيعة':'جبل،بحر،صحراء،نهر،غابة،شلال،بركان،جزيرة،مطر،ثلج،رعد،قوس قزح،واحة،كثيب،قمر،شمس',
+'الثقافة الإماراتية':'برج خليفة،الهجن،الصقور،القهوة العربية،الغترة،العيالة،الحبارى،لقيمات،الشيشة،الخنجر،نخلة،سباق الهجن،المجلس،العود،البرقع،الغوص',
+'الثقافة الفلسطينية':'الزيتون،الكوفية،المسخن،القدس،الدبكة،المفتول،التطريز،الكنافة النابلسية،الفلافل،يافا،المقلوبة،الخليل،الصبر،البرتقال اليافاوي،حيفا،الزعتر',
+'الثقافة الجزائرية':'الكسكسي،الشخشوخة،القصبة،الراي،الجزائر العاصمة،وهران،قسنطينة،الحراشي،المحاجب،قهوة،الشاي بالنعناع،الصحراء الكبرى،التمر،الجبة القبائلية،الشاوية،الطاسيلي',
+'كلمات من الخليج':'يالله،وايد،شخبارك،الفريج،دانة،حبيبي،مرة،السوق،الكرك،الدوام،المطعم،الفزعة،الكشتة،عيدية،الغرشة،المجلس',
+'الأشياء اليومية':'مفتاح،محفظة،نظارة،فرشاة أسنان،مظلة،حقيبة،ساعة،مقص،قلم،شنطة،كوب،صابون،مشط،عطر،وسادة،حذاء'
+};
+const P='شاي|قهوة,قطار|مترو,سيارة|شاحنة,بحر|نهر,تفاح|كمثرى,مدرسة|جامعة,طبيب|ممرض,برتقال|يوسفي,قطة|نمر,هاتف|لابتوب,حليب|لبن,شمس|قمر'.split(',').map(x=>x.split('|'));
+/* ===== الحالة والتخزين ===== */
+const $=s=>document.querySelector(s),A=$('#app');
+const ld=(k,d)=>{try{const v=localStorage.getItem('bs_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem('bs_'+k,JSON.stringify(v));return true}catch(e){toast('تعذر الحفظ على الجهاز');return false}};
+let cfg=Object.assign({names:[1,2,3,4,5].map(i=>'لاعب '+i),cats:['الطعام'],spies:'auto',mode:'normal',hint:false,timer:3,vote:true,guess:true,turn:true,qr:2,sound:true,theme:'dark'},ld('cfg',{}));
+let st=ld('st',{}),cw=ld('cw',{}),ses=ld('ses',{}),g=ld('cur',null),scr='home',ui={},tmr=null;
+const save=()=>sv('cfg',cfg),saveG=()=>sv('cur',g);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=()=>{const o={};for(const k in D)o[k]=D[k].split('،');for(const k in cw)o[k]=cw[k];return o};
+function toast(m){const t=document.createElement('div');t.className='ts';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+let ac;function bp(f=600,d=.12){if(!cfg.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),n=ac.createGain();o.frequency.value=f;n.gain.value=.08;o.connect(n);n.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function ask(msg,ok,okT='تأكيد',no){const m=document.createElement('div');m.className='mo';m.innerHTML=`<div class=bx><p>${msg}</p><button class="b p" id=y>${okT}</button><button class=b id=n>إلغاء</button></div>`;document.body.appendChild(m);m.querySelector('#y').onclick=()=>{m.remove();ok()};m.querySelector('#n').onclick=()=>{m.remove();no&&no()};m.querySelector('#y').focus()}
+function go(s){scr=s;clearInterval(tmr);render()}
+function render(){document.documentElement.dataset.t=cfg.theme;A.innerHTML=(V[scr]||V.home)();A.scrollTop=0;window.scrollTo(0,0);if(scr==='play')runTimer()}
+const hd=(t,b='home')=>`<div class=hd><button class=b onclick="go('${b}')" aria-label="رجوع">→</button><h2>${t}</h2></div>`;
+const tg=(k,l)=>`<label class=tg>${l}<input type=checkbox ${cfg[k]?'checked':''} onchange="cfg.${k}=this.checked;save()"></label>`;
+const pad=n=>String(n).padStart(2,'0');
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<24;i++){const e=document.createElement('div');e.className='cf';e.textContent='🎉🎊✨'[i%3*2]||'🎉';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
+/* ===== الشاشات ===== */
+const V={
+home:()=>`<h1>برا السالفة</h1><p class="c mu">مين برا السالفة؟ اضحك، لمّح، واكشفه قبل لا يكشفكم! 🕵️</p>
+<button class="b p" onclick="go('setup')">▶ ابدأ لعبة جديدة</button>
+<button class="b s" onclick="quick()">⚡ اللعب السريع</button>
+<div class=g2><button class=b onclick="go('cats')">🗂️ اختيار فئة الكلمات</button><button class=b onclick="go('players')">👥 إدارة اللاعبين</button>
+<button class=b onclick="go('custom')">✏️ إنشاء كلمات خاصة</button><button class=b onclick="go('stats')">🏆 الإحصائيات</button>
+<button class=b onclick="go('help')">📖 شرح اللعبة</button><button class=b onclick="go('settings')">⚙️ الإعدادات</button></div>`,
+help:()=>`${hd('شرح اللعبة')}<div class=card><p>١. يمرّر اللاعبون الجهاز؛ كلٌّ يكشف دوره سرًا.</p><p>٢. الجميع يعرفون الكلمة السرية إلا «برا السالفة».</p><p>٣. في جولات الأسئلة يحدد التطبيق من يسأل ومن يجيب في كل سؤال، دون ذكر الكلمة.</p><p>٤. يصوّت الجميع على المشتبه به، ثم يُكشف الدور.</p><p>٥. إن اكتُشف السري فله فرصة أخيرة لتخمين الكلمة.</p><p><b>وضع الكلمات المتشابهة:</b> اللاعبون العاديون يرون كلمة، والسريّون يرون كلمة مقاربة لها دون أن يعرفوا أنهم سريّون! لا توجد فرصة تخمين في هذا الوضع.</p><p><b>النقاط:</b> فوز الفريق ٢ لكل عادي، وفوز السري ٣ (اكتشاف ناجح، أو هروب، أو تخمين صحيح).</p><p class=mu>الخصوصية: لا تُرسل أي بيانات خارج جهازك. تمرير جهاز واحد لا يحمي من شخص يفحص أدوات المطوّر عمدًا.</p></div>`,
+settings:()=>`${hd('الإعدادات')}<div class=card>${tg('sound','🔊 المؤثرات الصوتية')}<label class=tg>🌙 الوضع الداكن<input type=checkbox ${cfg.theme==='dark'?'checked':''} onchange="cfg.theme=this.checked?'dark':'light';save();render()"></label></div>
+<button class="b d" onclick="ask('إعادة ضبط كل الكلمات المخصصة؟',()=>{cw={};sv('cw',cw);toast('تمت إعادة الضبط')})">حذف المحتوى المخصص</button>`,
+players:()=>`${hd('إدارة اللاعبين','setup')}<div class=card><div class=row><button class=b style=width:60px onclick=cnt(-1)>−</button><h2>${cfg.names.length} لاعبين</h2><button class=b style=width:60px onclick=cnt(1)>+</button></div>
+${cfg.names.map((n,i)=>`<input value="${esc(n)}" maxlength=14 aria-label="اللاعب ${i+1}" oninput="cfg.names[${i}]=this.value">`).join('')}</div><button class="b p" onclick=savePl()>حفظ اللاعبين</button>`,
+cats:()=>{const c=cats();return`${hd('اختيار الفئات','setup')}<div class=card>${Object.keys(c).filter(k=>c[k].length).map(k=>`<button class="chip ${cfg.cats.includes(k)?'on':''}" onclick="tc('${esc(k).replace(/'/g,"\\'")}')">${esc(k)} (${c[k].length})</button>`).join('')}</div>
+<button class=b onclick="cfg.cats=Object.keys(cats()).filter(k=>cats()[k].length);save();render()">🎲 كل الفئات (عشوائي)</button><button class="b p" onclick="go('setup')">تم</button>`},
+setup:()=>`${hd('إعداد اللعبة')}<div class=card><div class=row><span>👥 ${cfg.names.length} لاعبين</span><button class=b style=width:auto onclick="go('players')">تعديل</button></div>
+<div class=row><span>🗂️ ${cfg.cats.length} فئات</span><button class=b style=width:auto onclick="go('cats')">تعديل</button></div></div>
+<div class=card>عدد برا السالفة<select onchange="cfg.spies=this.value;save()">${[['auto','تلقائي'],[1,'واحد'],[2,'اثنان'],[3,'ثلاثة']].map(([v,t])=>`<option value=${v} ${cfg.spies==v?'selected':''}>${t}</option>`).join('')}</select>
+الوضع<select onchange="cfg.mode=this.value;save()"><option value=normal ${cfg.mode=='normal'?'selected':''}>الأساسي</option><option value=sim ${cfg.mode=='sim'?'selected':''}>الكلمات المتشابهة</option></select>
+المدة بالدقائق<select onchange="cfg.timer=+this.value;save()">${[[0,'بدون مؤقت'],[2,2],[3,3],[5,5],[8,8]].map(([v,t])=>`<option value=${v} ${cfg.timer==v?'selected':''}>${t}</option>`).join('')}</select>
+${tg('hint','💡 تلميح للسري (يرى الفئة)')}${tg('turn','❓ جولات أسئلة (التطبيق يحدد من يسأل ومن يجيب)')}<label class=tg>عدد جولات الأسئلة<select style="width:auto" onchange="cfg.qr=+this.value;save()">${[1,2,3].map(v=>`<option ${(cfg.qr||2)==v?'selected':''}>${v}</option>`).join('')}</select></label>${tg('vote','🗳️ تصويت فردي')}${tg('guess','🎯 فرصة التخمين الأخيرة')}${tg('sound','🔊 الصوت')}</div>
+<button class="b p" onclick=startGame()>ابدأ الجولة</button>`,
+reveal:()=>{const p=g.players[g.idx],n=g.players.length,r=ui.r||0;
+let body;
+if(r==0)body=`<h2 class=c>${esc(p.n)}</h2><p class="c mu">مرر الجهاز إلى ${esc(p.n)}، وتأكد أن الآخرين لا ينظرون إلى الشاشة.</p><button class="b p" onclick="ui.r=1;render()">أنا جاهز</button>`;
+else if(r==1)body=`<div class=rc>❓</div><button class="b p" onclick="bp(700);ui.r=2;render()">اضغط للكشف</button>`;
+else if(r==2){const w=p.spy&&g.mode=='normal'?`🕵️ أنت برا السالفة!${cfg.hint?`<br><small>الفئة: ${esc(g.cat)}</small>`:''}`:esc(p.spy?g.w2:g.w);body=`<div class="rc sh">${w}</div><button class="b p" onclick="ui.r=3;render()">إخفاء البطاقة</button>`}
+else body=`<div class=rc>🙈</div><button class="b p" onclick=nextP()>${g.idx<n-1?'تسليم الجهاز للاعب التالي':'ابدأ النقاش'}</button>`;
+return`<div class=pg><i style="width:${(g.idx+(r>2?1:0))/n*100}%"></i></div><p class="c mu">${g.idx+1} من ${n}</p>${body}${r==0&&g.idx==0?`<button class="b d" onclick="ask('سيتم تغيير الأدوار الحالية. متابعة؟',redeal)">إعادة توزيع الأدوار</button>`:''}`},
+play:()=>`<p class="c mu">الجولة ${g.round} • ${g.players.length} لاعبين</p>${cfg.timer?'<div class=tm id=tm>--:--</div>':''}
+${cfg.turn&&g.q?qCard():'<div class=card><p class=c>نقاش حر: تبادلوا الأسئلة والتلميحات، ثم انتقلوا للتصويت.</p></div>'}
+<button class="b p" onclick=startVote()>بدء التصويت</button><button class="b d" onclick="ask('إنهاء الجولة دون نتائج؟',()=>{g=null;sv('cur',null);go('home')})">إنهاء الجولة</button>`,
+vote:()=>{const vs=g.voters,v=vs[g.vi],name=v==null?'قرار المجموعة':g.players[v].n;
+return`<p class="c mu">${g.vi+1} من ${vs.length}</p><h2 class=c>${esc(name)}</h2><p class="c mu">من برا السالفة؟ (لا يرى الآخرون اختيارك)</p>
+${g.cand.filter(i=>i!==v).map(i=>`<button class=b onclick=castVote(${i})>${esc(g.players[i].n)}</button>`).join('')}<button class="b d" onclick=castVote(-1)>امتناع</button>`},
+guess:()=>`<h2 class=c>🎯 فرصة أخيرة</h2><p class=c>${esc(g.players[g.acc].n)}، خمّن الكلمة السرية!</p><input id=gs placeholder="اكتب تخمينك" autocomplete=off><button class="b p" onclick=submitGuess()>تأكيد التخمين</button>`,
+result:()=>{const sp=g.players.filter(p=>p.spy).map(p=>esc(p.n)).join('، '),mx=Math.max(1,...Object.values(g.cnt||{0:0}));
+return`<h1 style="font-size:2.2rem">${g.win==='p'?'🎉 فاز الفريق':'🕵️ فاز برا السالفة'}</h1>
+<div class=card><p>الكلمة السرية: <b>${esc(g.w)}</b>${g.mode=='sim'?` (كلمة السري: ${esc(g.w2)})`:''}</p><p>برا السالفة: <b>${sp}</b></p>${g.acc==null?'<p>لم يُحسم التصويت</p>':`<p>المتهم: ${esc(g.players[g.acc].n)}</p>`}${g.gmsg?`<p>${g.gmsg}</p>`:''}</div>
+<div class=card><b>توزيع الأصوات</b>${g.players.map((p,i)=>`<div>${esc(p.n)} (${g.cnt[i]||0})<div class=bar style="width:${(g.cnt[i]||0)/mx*100}%"></div></div>`).join('')}</div>
+<div class=card><b>النقاط</b><table><tr><th>اللاعب</th><th>الجولة</th><th>المجموع</th></tr>${g.players.map(p=>`<tr><td>${esc(p.n)}</td><td>+${g.pts[p.n]||0}</td><td>${ses[p.n]||0}</td></tr>`).join('')}</table></div>
+<button class="b p" onclick="g=null;sv('cur',null);go('setup')">جولة جديدة</button><button class=b onclick="g=null;sv('cur',null);go('home')">الرئيسية</button>`},
+stats:()=>{const r=Object.entries(st).sort((a,b)=>b[1].pts-a[1].pts);return`${hd('الإحصائيات')}<div class=card>${r.length?`<table><tr><th>اللاعب</th><th>نقاط</th><th>جولات</th><th>فوز</th><th>سري</th><th>اكتُشف</th><th>خمّن</th></tr>${r.map(([n,s])=>`<tr><td>${esc(n)}</td><td>${s.pts}</td><td>${s.g}</td><td>${s.w}</td><td>${s.sp}</td><td>${s.ca}</td><td>${s.go}</td></tr>`).join('')}</table>`:'<p class="c mu">لا توجد إحصائيات بعد. العبوا جولة أولًا!</p>'}</div><button class="b d" onclick="ask('حذف كل الإحصائيات؟',()=>{st={};ses={};sv('st',st);sv('ses',ses);render()})">إعادة تعيين الإحصائيات</button>`},
+custom:()=>{const ks=Object.keys(cw),k=ui.ck&&cw[ui.ck]?ui.ck:ks[0],q=(ui.q||'').trim(),ws=k?cw[k].filter(w=>!q||w.includes(q)):[],dup=k?cw[k].filter((w,i,a)=>a.indexOf(w)!==i):[];
+return`${hd('كلمات خاصة')}<div class=card><input id=nc placeholder="اسم فئة جديدة" maxlength=24><button class="b s" onclick=addCat()>إنشاء فئة</button></div>
+${k?`<div class=card><select onchange="ui.ck=this.value;render()">${ks.map(x=>`<option ${x==k?'selected':''}>${esc(x)}</option>`).join('')}</select>
+<div class=g2><button class=b onclick=renCat()>تعديل الاسم</button><button class="b d" onclick="delCat()">حذف الفئة</button></div>
+<input id=nw placeholder="كلمة جديدة" onkeydown="if(event.key=='Enter')addW()"><button class="b p" onclick=addW()>إضافة كلمة</button>
+<input placeholder="بحث" value="${esc(q)}" oninput="ui.q=this.value;render();const e=document.querySelector('[placeholder=بحث]');e.focus();e.setSelectionRange(99,99)">
+${dup.length?`<p style=color:var(--er)>⚠️ مكررة: ${esc(dup.join('، '))}</p><button class=b onclick=dedupe()>إزالة المكرر</button>`:''}
+${ws.map(w=>`<span class=chip>${esc(w)} <b onclick="editW(${cw[k].indexOf(w)})">✎</b> <b onclick="delW(${cw[k].indexOf(w)})">✕</b></span>`).join('')||'<p class="mu c">لا كلمات. أضف أولى كلماتك!</p>'}</div>`:'<p class="c mu">أنشئ فئتك الأولى للبدء.</p>'}
+<div class=card><textarea id=js rows=4 placeholder='{"فئتي":["كلمة١","كلمة٢"]}'></textarea><div class=g2><button class=b onclick=expW()>تصدير</button><button class=b onclick=impW()>استيراد</button></div></div>`}
+};
+/* ===== منطق اللعب ===== */
+const cnt=d=>{const n=cfg.names.length+d;if(n<3||n>20)return toast('العدد بين 3 و 20');if(d>0)cfg.names.push('لاعب '+n);else cfg.names.pop();save();render()};
+function savePl(){const ns=cfg.names.map(x=>x.trim());if(ns.some(x=>!x))return toast('يوجد اسم فارغ');if(new Set(ns).size<ns.length)return toast('يوجد اسم مكرر، غيّره');cfg.names=ns;save();toast('تم الحفظ');go('setup')}
+const tc=k=>{cfg.cats=cfg.cats.includes(k)?cfg.cats.filter(x=>x!==k):[...cfg.cats,k];save();render()};
+function quick(){cfg.cats=Object.keys(cats()).filter(k=>cats()[k].length);cfg.mode='normal';cfg.timer=3;startGame()}
+function validate(){const n=cfg.names.length;if(n<3||n>20)return'عدد اللاعبين يجب أن يكون بين 3 و 20';const ns=cfg.names.map(x=>x.trim());if(ns.some(x=>!x)||new Set(ns).size<n)return'أسماء اللاعبين فارغة أو مكررة';
+const k=spyCount();if(k<1||k>=n/2)return'عدد برا السالفة كبير جدًا لهذا العدد من اللاعبين';if(cfg.mode=='normal'&&!poolOf().length)return'اختر فئة تحتوي كلمات';return''}
+const spyCount=()=>{const n=cfg.names.length;return cfg.spies==='auto'?(n<=6?1:n<=12?2:3):+cfg.spies};
+const poolOf=()=>{const c=cats(),o=[];cfg.cats.forEach(k=>(c[k]||[]).forEach(w=>o.push({w,c:k})));return o};
+function pickWord(){if(cfg.mode=='sim'){const p=P[Math.random()*P.length|0],f=Math.random()<.5;return{w:p[f?0:1],w2:p[f?1:0],c:'متشابهة'}}
+let pool=poolOf(),used=ld('used',[]),f=pool.filter(x=>!used.includes(x.w));if(!f.length){f=pool;used=[];toast('انتهت الكلمات، أُعيد التدوير')}
+const x=f[Math.random()*f.length|0];used.push(x.w);sv('used',used);return{w:x.w,w2:'',c:x.c}}
+function deal(){const n=g.players.length,idx=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,g.k);g.players.forEach((p,i)=>p.spy=idx.includes(i))}
+function startGame(){const e=validate();if(e)return toast(e);const w=pickWord();g={players:cfg.names.map(n=>({n:n.trim(),spy:false})),k:spyCount(),mode:cfg.mode,w:w.w,w2:w.w2,cat:w.c,idx:0,t:0,round:(g&&g.round||0)+1,scored:false};g.round=(ld('rd',0))+1;sv('rd',g.round);deal();ui={r:0};saveG();bp(500);go('reveal')}
+function redeal(){deal();g.idx=0;ui={r:0};saveG();go('reveal')}
+function mkQ(){const n=g.players.length,q=[],ans=Array(n).fill(0);for(let r=0;r<(cfg.qr||2);r++){const o=[...Array(n).keys()].sort(()=>Math.random()-.5);o.forEach(a=>{const l=q[q.length-1];let c=[...Array(n).keys()].filter(x=>x!==a&&!(l&&l[0]===x&&l[1]===a));const m=Math.min(...c.map(x=>ans[x]));c=c.filter(x=>ans[x]==m);const b=c[Math.random()*c.length|0];ans[b]++;q.push([a,b])})}return q}
+function qCard(){const n=g.q.length,i=g.qi,per=g.players.length;
+if(i>=n)return`<div class=card><h2 class=c>✅ انتهت جولات الأسئلة</h2><p class="c mu">حان وقت التصويت!</p><button class=b onclick="g.qi=${n-1};saveG();render()">رجوع للسؤال الأخير</button></div>`;
+const[a,b]=g.q[i];return`<div class=card><p class="c mu">الجولة ${(i/per|0)+1} • سؤال ${i+1} من ${n}</p>
+<p class="c mu">يسأل</p><h1 style="font-size:2rem;text-shadow:none;margin:0">${esc(g.players[a].n)}</h1>
+<p class="c mu">ويجيب</p><h1 style="font-size:2rem;text-shadow:none;color:var(--ac2);margin:0">${esc(g.players[b].n)}</h1>
+<p class="c mu">اسأل عن الموضوع دون ذكر الكلمة، ويجيب بجواب لا يكشفها (ولا يفضح أنك لا تعرفها!)</p>
+<div class=g2><button class="b s" onclick="g.qi++;bp(600,.08);saveG();render()">السؤال التالي</button><button class=b ${i?'':'disabled'} onclick="g.qi--;saveG();render()">السابق</button></div></div>`}
+function nextP(){ui.r=0;if(g.idx<g.players.length-1){g.idx++;render()}else{g.t=0;g.q=mkQ();g.qi=0;g.phase='play';saveG();go('play')}}
+function runTimer(){if(!cfg.timer)return;const end=Date.now()+cfg.timer*60000,f=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),e=$('#tm');if(!e)return clearInterval(tmr);e.textContent=pad(s/60|0)+':'+pad(s%60);if(!s){clearInterval(tmr);bp(300,.5);e.textContent='انتهى الوقت!'}};f();tmr=setInterval(f,500)}
+function startVote(){g.cnt={};g.voters=cfg.vote?[...Array(g.players.length).keys()]:[null];g.cand=[...Array(g.players.length).keys()];g.vi=0;g.tally={};g.rv=0;g.phase='vote';saveG();go('vote')}
+function castVote(i){if(i>=0)g.tally[i]=(g.tally[i]||0)+1;bp(500,.06);g.vi++;if(g.vi<g.voters.length){saveG();return render()}
+const tl=Object.entries(g.tally);if(!g.cnt||!Object.keys(g.cnt).length)g.cnt=Object.assign({},g.tally);
+const mx=Math.max(0,...tl.map(x=>x[1])),top=tl.filter(x=>x[1]==mx).map(x=>+x[0]);
+if(mx==0){g.acc=null;return afterVote()}
+if(top.length>1&&!g.rv){g.rv=1;g.cand=top;g.vi=0;g.tally={};toast('تعادل! تصويت إضافي بين المتعادلين');saveG();return render()}
+g.acc=top.length==1?top[0]:null;afterVote()}
+function afterVote(){const a=g.acc!=null&&g.players[g.acc].spy;if(a&&cfg.guess&&g.mode=='normal'){g.phase='guess';saveG();return go('guess')}finish(a,'')}
+const nz=s=>s.trim().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,'').replace(/\s+/g,' ');
+function submitGuess(){const v=$('#gs').value;if(!v.trim())return toast('اكتب تخمينًا أولًا');const ok=nz(v)===nz(g.w);g.gok=ok;finish(!ok,ok?'✅ خمّن الكلمة بشكل صحيح!':'❌ تخمين خاطئ')}
+function finish(playersWin,msg){if(g.scored)return go('result');g.scored=true;g.win=playersWin?'p':'s';g.gmsg=msg;g.pts={};
+g.players.forEach(p=>{let pt=0;if(playersWin&&!p.spy)pt=2;if(!playersWin&&p.spy)pt=3;g.pts[p.n]=pt;ses[p.n]=(ses[p.n]||0)+pt;
+const s=st[p.n]=st[p.n]||{g:0,w:0,sp:0,ca:0,go:0,pts:0};s.g++;s.pts+=pt;if(pt)s.w++;if(p.spy){s.sp++;if(g.acc!=null&&g.players[g.acc]===p)s.ca++;if(g.gok&&g.players[g.acc]===p)s.go++}});
+sv('st',st);sv('ses',ses);g.phase='done';saveG();bp(playersWin?800:400,.4);if(playersWin||true)confetti();go('result')}
+/* ===== المحتوى المخصص ===== */
+const sc=()=>sv('cw',cw);
+function addCat(){const n=$('#nc').value.trim();if(!n)return toast('اكتب اسم الفئة');if(D[n]||cw[n])return toast('الفئة موجودة');cw[n]=[];ui.ck=n;sc();render()}
+function renCat(){const k=ui.ck||Object.keys(cw)[0],n=prompt('الاسم الجديد',k);if(!n||!n.trim()||n==k)return;if(D[n.trim()]||cw[n.trim()])return toast('الاسم مستخدم');cw[n.trim()]=cw[k];delete cw[k];ui.ck=n.trim();sc();render()}
+function delCat(){const k=ui.ck||Object.keys(cw)[0];ask('حذف الفئة «'+esc(k)+'»؟',()=>{delete cw[k];cfg.cats=cfg.cats.filter(c=>c!==k);if(!cfg.cats.length)cfg.cats=['الطعام'];save();sc();ui.ck=null;render()})}
+function addW(){const k=ui.ck||Object.keys(cw)[0],w=$('#nw').value.trim();if(!w)return toast('اكتب الكلمة');if(cw[k].includes(w))return toast('الكلمة مكررة');cw[k].push(w);sc();render();$('#nw').focus()}
+function editW(i){const k=ui.ck||Object.keys(cw)[0],w=prompt('تعديل الكلمة',cw[k][i]);if(w&&w.trim()){cw[k][i]=w.trim();sc();render()}}
+function delW(i){const k=ui.ck||Object.keys(cw)[0];cw[k].splice(i,1);sc();render()}
+function dedupe(){const k=ui.ck||Object.keys(cw)[0];cw[k]=[...new Set(cw[k])];sc();render()}
+function expW(){$('#js').value=JSON.stringify(cw,null,1);toast('انسخ النص واحفظه')}
+function impW(){try{const o=JSON.parse($('#js').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;for(const k in o){if(!Array.isArray(o[k])||o[k].some(w=>typeof w!=='string'))throw 0}
+for(const k in o){cw[k]=[...new Set([...(cw[k]||[]),...o[k].map(w=>w.trim()).filter(Boolean)])]}sc();toast('تم الاستيراد');render()}catch(e){toast('ملف JSON غير صالح')}}
+/* ===== التشغيل ===== */
+window.addEventListener('error',()=>toast('حدث خطأ غير متوقع'));
+(function initApp(){render();if(g&&g.phase&&g.phase!=='done'){ask('وُجدت جولة غير منتهية. استعادتها؟ (ستبقى الأدوار مخفية)',()=>{ui={r:0};const p=g.phase;go(p=='play'?'play':p=='vote'?'vote':p=='guess'?'guess':'reveal')},'استعادة',()=>{g=null;sv('cur',null)})}})();
+</script>
+</body>
+</html>

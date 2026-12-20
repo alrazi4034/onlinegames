@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142823"><title>dontrepeat</title>
+<style>
+:root{color-scheme:light;--ink:#142823;--muted:#50645c;--cream:#f5f3ea;--green:#145744;--mint:#dff4e9;--lime:#deef9b;--line:#d5ded7;--danger:#9b3731;--paper:#fff}
+*{box-sizing:border-box} [hidden]{display:none!important}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}button,input,select{font:inherit}button,input,select,summary{touch-action:manipulation}button,input,select{min-height:46px}button{cursor:pointer;border:1px solid transparent;background:var(--green);color:white;font-weight:750;border-radius:12px;padding:.63rem .9rem;line-height:1.35}button.alt{background:var(--paper);border-color:#a9bfb4;color:var(--green)}button.soft{background:var(--mint);color:var(--green)}button.danger{color:var(--danger)}button:disabled{opacity:.55;cursor:not-allowed}button:not(:disabled):hover{filter:brightness(.94)}:focus-visible{outline:3px solid #856000;outline-offset:3px}input:not([type=checkbox]),select{width:100%;border:1px solid #a9bfb4;border-radius:11px;background:var(--paper);color:var(--ink);padding:.58rem .75rem}input[type=checkbox]{min-height:0;width:19px;height:19px;accent-color:var(--green)}label{font-weight:700;display:block;margin-bottom:.35rem}p{margin:.25rem 0 .85rem}h1,h2,h3{margin:0;line-height:1.25}h2{font-size:1.38rem}h3{font-size:1rem}small,.muted{color:var(--muted)}main,.top>div{width:min(calc(100% - 24px),760px);margin-inline:auto}.top{background:var(--ink);color:white}.top>div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;gap:12px}.brand{display:flex;align-items:center;gap:.55rem;font-weight:850}.brand svg{width:30px;height:30px;flex:none}.tag{border-radius:999px;padding:.25rem .65rem;background:var(--mint);color:var(--green);font-weight:750;font-size:.82rem;width:max-content;max-width:100%}.top .tag{background:var(--lime);color:var(--ink)}main{padding-block:15px 24px}.panel,.hero{border-radius:20px;padding:clamp(14px,3.3vw,26px);margin-bottom:12px}.panel{background:var(--paper);border:1px solid var(--line)}.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--green);color:white;padding-block:clamp(25px,5vw,50px)}.hero:after{content:"≠";position:absolute;inset-inline-end:-.08em;top:-.48em;z-index:-1;font-size:clamp(150px,31vw,330px);color:#ffffff18;font-weight:900;pointer-events:none}.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:.65rem 0 .55rem;font-weight:900}.hero p{color:#f3fbf6;margin:0;font-size:1.04rem}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:7px}.actions>*{flex:1 1 auto}.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.field,.gap{margin-top:12px}.full{width:100%}.joinrow{display:flex;gap:7px}.joinrow input{min-width:0;flex:1}.roomno{font:900 clamp(2rem,8vw,3.1rem)/1.2 ui-monospace,monospace;letter-spacing:.11em;color:var(--green)}.compact{border-radius:14px;padding:.7rem .9rem}.notice{background:var(--mint);color:var(--green);font-weight:700;border-radius:9px;padding:.6rem .8rem;margin-bottom:10px}.error{color:var(--danger);font-weight:700}.split{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750;gap:.5rem}summary:before{content:'+';display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:var(--mint);color:var(--green);font-weight:900}details[open]>summary:before{content:'−'}ol{margin:.25rem 0;padding-inline-start:1.4rem}ol li{margin:.3rem 0}.list{display:grid;gap:6px;margin-block:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:7px;min-width:0;border-radius:10px;background:#f3f7f4;padding:.53rem .65rem}.item>div{min-width:0}.break{overflow-wrap:anywhere;unicode-bidi:plaintext}.mini{padding:.38rem .6rem;font-size:.83rem;min-height:44px}.check{display:flex;align-items:center;gap:6px;min-height:44px;margin:0}.question{background:#142823;color:white}.question .muted{color:#d3e2d9}.question h2{font-size:clamp(1.35rem,5vw,2.12rem);margin:.6rem 0 .5rem}.progress{height:8px;background:#4e695f;border-radius:999px;overflow:hidden;margin-top:14px}.progress div{height:100%;background:var(--lime);border-radius:999px}.status{font-weight:750}.status.found{color:var(--green)}.status.invalid{color:var(--danger)}.answer-tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.55fr);gap:7px;align-items:end}.answer-tile>div:first-child{grid-column:1/-1}.answer-tile .review-hint{grid-column:1/-1}.correction{border:1px solid var(--line);border-radius:11px;padding:.65rem;margin-block:.55rem}.status.pending{color:#815700}.priority{border-color:#c6a65e}.points{color:var(--green);font-weight:850;white-space:nowrap}.winner{background:var(--mint)}dialog{width:min(calc(100% - 24px),430px);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink)}dialog::backdrop{background:#081b14a6}#qr{width:min(230px,100%);height:auto;display:block;margin:10px auto;image-rendering:pixelated}.helptext{font-size:.91rem}.shade{margin:.25rem 0 0}.footer{color:var(--muted);font-size:.84rem;text-align:center;padding-bottom:18px}bdi{white-space:nowrap}
+#stakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.55rem 0 0;gap:6px}
+#stakes button{min-width:0;font-size:.95rem;padding-inline:.15rem}
+#stakes button[aria-pressed="true"]{opacity:1;background:var(--lime);border-color:var(--lime);color:var(--ink)}
+#stake-note{margin:.45rem 0 0;font-size:.85rem}
+@media(max-width:480px){.grid{grid-template-columns:1fr}#settings,#waiting{order:-1}.actions button{padding-inline:.7rem}.top .tag{font-size:.75rem}.answer-tile{grid-template-columns:minmax(0,1fr)}.answer-tile>div{grid-column:1/-1}}
+.weight-head{margin-bottom:6px;gap:2px 8px}.weight-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.weight-option{display:grid;place-content:center;justify-items:center;gap:1px;padding:3px 0;font-size:1rem;min-height:46px}.weight-option small{font-size:.69rem;line-height:1.15;color:inherit;font-weight:700}.weight-option[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green);box-shadow:inset 0 0 0 1px #fff}.weight-option.used{opacity:1;background:#edf0ee;border-color:#d5ded7;color:#50645c}
+</style></head><body>
+<header class="top"><div><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#deef9b"/><path d="M8 12h16M8 20h16M12 25l8-18" stroke="#142823" stroke-width="2.4" stroke-linecap="round"/></svg>dontrepeat</span><span class="tag">لعب جماعي</span></div></header>
+<main>
+<div id="notice" class="notice" role="status" hidden></div>
+<section id="entry">
+<div class="hero"><span class="tag">لعبة الإجابات الفريدة</span><h1 dir="ltr" style="text-align:right">dontrepeat</h1><p>جاوب بشي صحيح ما رح يخطر ببال غيرك.</p></div>
+<div class="panel"><h2 id="entry-title">ابدأ أو انضم</h2><div class="field"><label for="name">اسمك في اللعبة</label><input dir="auto" id="name" maxlength="24" placeholder="اكتب اسمك" autocomplete="off"></div>
+<div class="grid field" id="entry-options"><div id="code-area"><label for="code">كود الغرفة</label><form id="join" class="joinrow"><input id="code" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="4 أرقام" aria-describedby="entry-title"><button id="join-btn">انضم</button></form></div><div id="create-area"><label>غرفة جديدة</label><button id="create" class="full alt" type="button">افتح غرفة</button></div></div></div>
+<div class="panel"><details><summary>كيف نلعب؟</summary><ol><li>اقرأ السؤال، اكتب إجابة واحدة، واختر وزنها من 1 إلى عدد الأسئلة. كل وزن يُستخدم مرة واحدة في الجولة.</li><li>مفاتيح التصحيح مش معروضة للاعبين. إذا إجابتك مش موجودة ضمنها، المضيف براجعها قبل الاحتساب.</li><li>الإجابات مخفية حتى يكشفها المضيف. الإجابة الصحيحة اللي ما كتبها غيرك بتربح الوزن اللي اخترته. غير هيك: صفر.</li><li>بعد آخر سؤال، كل متصدّر بيشوف السؤال الفاصل وبيختار رهانه: 10 أو 15 أو 20 نقطة. الإجابة الصحيحة والفريدة بتزيد الرهان، والغلط أو التكرار أو عدم الإجابة بيخصمه.</li></ol></details></div></section>
+<section id="lobby" hidden>
+<div class="panel"><div class="row"><div><small>كود الغرفة</small><div class="roomno" id="roomno" dir="ltr"></div></div><button id="share" class="soft" type="button">مشاركة الرابط أو QR</button></div></div>
+<div class="grid"><div class="panel"><div class="row"><h2>اللاعبون</h2><span id="count" class="tag"></span></div><div id="roster" class="list"></div><p class="muted helptext shade">من لاعبين إلى 10 أجهزة في الغرفة.</p></div>
+<div id="settings" class="panel"><h2>إعداد الجولة</h2><div class="field"><label for="length">عدد الأسئلة</label><select id="length"><option value="10">10 أسئلة</option><option value="15">15 سؤالًا</option><option value="20">20 سؤالًا</option></select></div><label class="check field"><input type="checkbox" id="host-play" checked> أشارك باللعب</label><p class="muted helptext">خلّي تبويب المضيف مفتوحًا أثناء اللعب. تنتهي الغرفة بعد ساعتين.</p><button id="start" class="full" type="button">ابدأ الجولة</button></div>
+<div id="waiting" class="panel"><h2>غرفة الانتظار</h2><p class="muted gap">بانتظار المضيف يبدأ الجولة.</p></div></div></section>
+<section id="game" hidden>
+<div class="panel question" id="question-panel"><div class="row"><span id="category" class="tag"></span><span class="muted" id="step"></span></div><h2 id="prompt"></h2>
+<div id="stakes" class="actions" role="group" aria-label="اختيار الرهان" hidden><button type="button" class="alt" data-stake="10" aria-pressed="false">10 نقاط</button><button type="button" class="alt" data-stake="15" aria-pressed="false">15 نقطة</button><button type="button" class="alt" data-stake="20" aria-pressed="false">20 نقطة</button></div>
+<p id="stake-note" class="muted" role="status" hidden></p><div class="progress" id="question-progress" aria-hidden="true"><div id="bar"></div></div></div>
+<div id="answer-panel" class="panel" hidden><form id="answer-form"><label for="answer">إجابتك</label><input id="answer" dir="auto" autocomplete="off" maxlength="100" placeholder="اكتب إجابة واحدة" required><div class="field" id="weight-field"><div class="row weight-head"><strong id="weight-title">وزن الإجابة</strong><small id="weight-count"></small></div><div id="weights" class="weight-grid" role="group" aria-labelledby="weight-title" aria-describedby="weight-count"></div></div><div class="field"><button id="submit" class="full">ثبّت إجابتي</button></div></form><p id="spectator" class="muted" hidden>السؤال للمتصدّرين.</p><p id="sent" class="notice" hidden></p><p id="progress" class="muted shade" aria-live="polite"></p><button id="lock" class="full alt field" type="button" hidden>أغلق الإجابات وابدأ المراجعة</button></div>
+<div id="review-panel" class="panel" hidden><h2>مراجعة الإجابات</h2><p id="review-help" class="muted gap"></p><div id="review-rows"></div><p id="pending" class="status pending" role="status" hidden></p><button id="score" class="full field" type="button">احسب النقاط واكشف الإجابات</button></div>
+<div id="reveal-panel" class="panel" hidden><h2>نتيجة السؤال</h2><div id="results" class="list"></div><p class="muted shade" id="next-hint" hidden>بانتظار المضيف.</p><button id="next" class="full field" type="button"></button></div>
+<div id="ranking-panel" class="panel" hidden><h2 id="ranking-title">الترتيب</h2><div id="ranking" class="list"></div><button id="rematch" class="full field" type="button" hidden>العودة للانتظار لجولة جديدة</button></div></section>
+<button class="alt danger mini" type="button" id="leave" hidden>الخروج</button>
+</main><footer class="footer"><span id="bank-count"></span> · لعبة غرف على الإنترنت</footer>
+<dialog id="dialog" aria-labelledby="share-title"><div class="row"><h2 id="share-title">دعوة للغرفة</h2><button id="dismiss" class="alt mini" type="button">إغلاق</button></div><div class="field"><label for="invite">رابط الغرفة</label><input id="invite" dir="ltr" readonly></div><div class="actions field"><button id="copy" type="button">انسخ الرابط</button><button id="show-qr" class="alt" type="button" aria-expanded="false">إظهار رمز QR</button></div><div id="qr-area" hidden><canvas id="qr" role="img" aria-label="رمز QR لرابط الغرفة"></canvas><p class="muted">امسحه بكاميرا الهاتف لفتح صفحة الدخول والكود جاهز.</p></div><p id="copy-note" class="muted shade" role="status"></p></dialog>
+<!-- QR encoder: @paulmillr/qr 0.3.0 (MIT)
+The MIT License (MIT)
+
+Copyright (c) 2023 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<script>var BaraQR=(()=>{var C=Object.defineProperty;var U=Object.getOwnPropertyDescriptor;var G=Object.getOwnPropertyNames;var D=Object.prototype.hasOwnProperty;var F=(t,e)=>{for(var r in e)C(t,r,{get:e[r],enumerable:!0})},z=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of G(e))!D.call(t,i)&&i!==r&&C(t,i,{get:()=>e[i],enumerable:!(n=U(e,i))||n.enumerable});return t};var O=t=>z(C({},"__esModule",{value:!0}),t);var le={};F(le,{encode:()=>N});var E={newline:10,reset:27};function Q(t){if(!Number.isSafeInteger(t))throw new Error(`integer expected: ${t}`)}function q(t){if(!Number.isSafeInteger(t)||t<1||t>40)throw new Error(`Invalid version=${t}. Expected number [1..40]`)}function b(t,e){return t.toString(2).padStart(e,"0")}function B(t,e){let r=t%e;return r>=0?r:e+r}function x(t,e){return new Array(t).fill(e)}function I(...t){let e=0;for(let n of t)e=Math.max(e,n.length);let r=[];for(let n=0;n<e;n++)for(let i of t)n>=i.length||r.push(i[n]);return new Uint8Array(r)}function k(t,e,r){if(r<0||r+e.length>t.length)return!1;for(let n=0;n<e.length;n++)if(e[n]!==t[r+n])return!1;return!0}function V(){let t,e=1/0;return{add(r,n){r>=e||(t=n,e=r)},get:()=>t,score:()=>e}}function M(t){return{has:e=>t.includes(e),decode:e=>{if(!Array.isArray(e)||e.length&&typeof e[0]!="string")throw new Error("alphabet.decode input should be array of strings");return e.map(r=>{if(typeof r!="string")throw new Error(`alphabet.decode: not string element=${r}`);let n=t.indexOf(r);if(n===-1)throw new Error(`Unknown letter: "${r}". Allowed: ${t}`);return n})},encode:e=>{if(!Array.isArray(e)||e.length&&typeof e[0]!="number")throw new Error("alphabet.encode input should be an array of numbers");return e.map(r=>{if(Q(r),r<0||r>=t.length)throw new Error(`Digit index outside alphabet: ${r} (alphabet: ${t.length})`);return t[r]})}}}var v=class t{static size(e,r){if(typeof e=="number"&&(e={height:e,width:e}),!Number.isSafeInteger(e.height)&&e.height!==1/0)throw new Error(`Bitmap: invalid height=${e.height} (${typeof e.height})`);if(!Number.isSafeInteger(e.width)&&e.width!==1/0)throw new Error(`Bitmap: invalid width=${e.width} (${typeof e.width})`);return r!==void 0&&(e={width:Math.min(e.width,r.width),height:Math.min(e.height,r.height)}),e}static fromString(e){e=e.replace(/^\n+/g,"").replace(/\n+$/g,"");let r=e.split(String.fromCharCode(E.newline)),n=r.length,i=new Array(n),o;for(let s of r){let h=s.split("").map(a=>{if(a==="X")return!0;if(a===" ")return!1;if(a!=="?")throw new Error(`Bitmap.fromString: unknown symbol=${a}`)});if(o&&h.length!==o)throw new Error(`Bitmap.fromString different row sizes: width=${o} cur=${h.length}`);o=h.length,i.push(h)}return o||(o=0),new t({height:n,width:o},i)}constructor(e,r){let{height:n,width:i}=t.size(e);this.data=r||Array.from({length:n},()=>x(i,void 0)),this.height=n,this.width=i}point(e){return this.data[e.y][e.x]}isInside(e){return 0<=e.x&&e.x<this.width&&0<=e.y&&e.y<this.height}size(e){if(!e)return{height:this.height,width:this.width};let{x:r,y:n}=this.xy(e);return{height:this.height-n,width:this.width-r}}xy(e){if(typeof e=="number"&&(e={x:e,y:e}),!Number.isSafeInteger(e.x))throw new Error(`Bitmap: invalid x=${e.x}`);if(!Number.isSafeInteger(e.y))throw new Error(`Bitmap: invalid y=${e.y}`);return e.x=B(e.x,this.width),e.y=B(e.y,this.height),e}rect(e,r,n){let{x:i,y:o}=this.xy(e),{height:s,width:h}=t.size(r,this.size({x:i,y:o}));for(let a=0;a<s;a++)for(let d=0;d<h;d++)this.data[o+a][i+d]=typeof n=="function"?n({x:d,y:a},this.data[o+a][i+d]):n;return this}rectRead(e,r,n){return this.rect(e,r,(i,o)=>(n(i,o),o))}hLine(e,r,n){return this.rect(e,{width:r,height:1},n)}vLine(e,r,n){return this.rect(e,{width:1,height:r},n)}border(e=2,r){let n=this.height+2*e,i=this.width+2*e,o=x(e,r),s=Array.from({length:e},()=>x(i,r));return new t({height:n,width:i},[...s,...this.data.map(h=>[...o,...h,...o]),...s])}embed(e,r){return this.rect(e,r.size(),({x:n,y:i})=>r.data[i][n])}rectSlice(e,r=this.size()){let n=new t(t.size(r,this.size(this.xy(e))));return this.rect(e,r,({x:i,y:o},s)=>n.data[o][i]=s),n}inverse(){let{height:e,width:r}=this;return new t({height:r,width:e}).rect({x:0,y:0},1/0,({x:i,y:o})=>this.data[i][o])}scale(e){if(!Number.isSafeInteger(e)||e>1024)throw new Error(`invalid scale factor: ${e}`);let{height:r,width:n}=this;return new t({height:e*r,width:e*n}).rect({x:0,y:0},1/0,({x:o,y:s})=>this.data[Math.floor(s/e)][Math.floor(o/e)])}clone(){return new t(this.size()).rect({x:0,y:0},this.size(),({x:r,y:n})=>this.data[n][r])}assertDrawn(){this.rectRead(0,1/0,(e,r)=>{if(typeof r!="boolean")throw new Error(`Invalid color type=${typeof r}`)})}toString(){return this.data.map(e=>e.map(r=>r===void 0?"?":r?"X":" ").join("")).join(String.fromCharCode(E.newline))}toASCII(){let{height:e,width:r,data:n}=this,i="";for(let o=0;o<e;o+=2){for(let s=0;s<r;s++){let h=n[o][s],a=o+1>=e?!0:n[o+1][s];!h&&!a?i+="\u2588":!h&&a?i+="\u2580":h&&!a?i+="\u2584":h&&a&&(i+=" ")}i+=String.fromCharCode(E.newline)}return i}toTerm(){let e=String.fromCharCode(E.reset),r=e+"[0m",n=e+"[1;47m  "+r,i=e+"[40m  "+r;return this.data.map(o=>o.map(s=>s?i:n).join("")).join(String.fromCharCode(E.newline))}toSVG(){let e=`<svg xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 ${this.width} ${this.height}" version="1.1" xmlns="http://www.w3.org/2000/svg">`;return this.rectRead(0,1/0,({x:r,y:n},i)=>{i&&(e+=`<rect x="${r}" y="${n}" width="1" height="1" />`)}),e+="</svg>",e}toGIF(){let e=h=>[h&255,h>>>8&255],r=[...e(this.width),...e(this.height)],n=[];this.rectRead(0,1/0,(h,a)=>n.push(+(a===!0)));let i=126,o=[71,73,70,56,55,97,...r,246,0,0,255,255,255,...x(381,0),44,0,0,0,0,...r,0,7],s=Math.floor(n.length/i);for(let h=0;h<s;h++)o.push(i+1,128,...n.slice(i*h,i*(h+1)).map(a=>+a));return o.push(n.length%i+1,128,...n.slice(s*i).map(h=>+h)),o.push(1,129,0,59),new Uint8Array(o)}toImage(e=!1){let{height:r,width:n}=this.size(),i=new Uint8Array(r*n*(e?3:4)),o=0;for(let s=0;s<r;s++)for(let h=0;h<n;h++){let a=this.data[s][h]?0:255;i[o++]=a,i[o++]=a,i[o++]=a,e||(i[o++]=255)}return{height:r,width:n,data:i}}},L=["low","medium","quartile","high"],j=["numeric","alphanumeric","byte","kanji","eci"],K=[26,44,70,100,134,172,196,242,292,346,404,466,532,581,655,733,815,901,991,1085,1156,1258,1364,1474,1588,1706,1828,1921,2051,2185,2323,2465,2611,2761,2876,3034,3196,3362,3532,3706],X={low:[7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],medium:[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],quartile:[13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],high:[17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]},H={low:[1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],medium:[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],quartile:[1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],high:[1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]},y={size:{encode:t=>21+4*(t-1),decode:t=>(t-17)/4},sizeType:t=>Math.floor((t+7)/17),alignmentPatterns(t){if(t===1)return[];let e=6,r=y.size.encode(t)-e-1,n=r-e,i=Math.ceil(n/28),o=Math.floor(n/i);o%2?o+=1:n%i*2>=i&&(o+=2);let s=[e];for(let h=1;h<i;h++)s.push(r-(i-h)*o);return s.push(r),s},ECCode:{low:1,medium:0,quartile:3,high:2},formatMask:21522,formatBits(t,e){let r=y.ECCode[t]<<3|e,n=r;for(let i=0;i<10;i++)n=n<<1^(n>>9)*1335;return(r<<10|n)^y.formatMask},versionBits(t){let e=t;for(let r=0;r<12;r++)e=e<<1^(e>>11)*7973;return t<<12|e},alphabet:{numeric:M("0123456789"),alphanumerc:M("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:")},lengthBits(t,e){return{numeric:[10,12,14],alphanumeric:[9,11,13],byte:[8,16,16],kanji:[8,10,12],eci:[0,0,0]}[e][y.sizeType(t)]},modeBits:{numeric:"0001",alphanumeric:"0010",byte:"0100",kanji:"1000",eci:"0111"},capacity(t,e){let r=K[t-1],n=X[e][t-1],i=H[e][t-1],o=Math.floor(r/i)-n,s=i-r%i;return{words:n,numBlocks:i,shortBlocks:s,blockLen:o,capacity:(r-n*i)*8,total:(n+o)*i+i-s}}},A=[(t,e)=>(t+e)%2==0,(t,e)=>e%2==0,(t,e)=>t%3==0,(t,e)=>(t+e)%3==0,(t,e)=>(Math.floor(e/2)+Math.floor(t/3))%2==0,(t,e)=>t*e%2+t*e%3==0,(t,e)=>(t*e%2+t*e%3)%2==0,(t,e)=>((t+e)%2+t*e%3)%2==0],f={tables:(t=>{let e=x(256,0),r=x(256,0);for(let n=0,i=1;n<256;n++)e[n]=i,r[i]=n,i<<=1,i&256&&(i^=t);return{exp:e,log:r}})(285),exp:t=>f.tables.exp[t],log(t){if(t===0)throw new Error(`GF.log: invalid arg=${t}`);return f.tables.log[t]%255},mul(t,e){return t===0||e===0?0:f.tables.exp[(f.tables.log[t]+f.tables.log[e])%255]},add:(t,e)=>t^e,pow:(t,e)=>f.tables.exp[f.tables.log[t]*e%255],inv(t){if(t===0)throw new Error(`GF.inverse: invalid arg=${t}`);return f.tables.exp[255-f.tables.log[t]]},polynomial(t){if(t.length==0)throw new Error("GF.polymomial: invalid length");if(t[0]!==0)return t;let e=0;for(;e<t.length-1&&t[e]==0;e++);return t.slice(e)},monomial(t,e){if(t<0)throw new Error(`GF.monomial: invalid degree=${t}`);if(e==0)return[0];let r=x(t+1,0);return r[0]=e,f.polynomial(r)},degree:t=>t.length-1,coefficient:(t,e)=>t[f.degree(t)-e],mulPoly(t,e){if(t[0]===0||e[0]===0)return[0];let r=x(t.length+e.length-1,0);for(let n=0;n<t.length;n++)for(let i=0;i<e.length;i++)r[n+i]=f.add(r[n+i],f.mul(t[n],e[i]));return f.polynomial(r)},mulPolyScalar(t,e){if(e==0)return[0];if(e==1)return t;let r=x(t.length,0);for(let n=0;n<t.length;n++)r[n]=f.mul(t[n],e);return f.polynomial(r)},mulPolyMonomial(t,e,r){if(e<0)throw new Error("GF.mulPolyMonomial: invalid degree");if(r==0)return[0];let n=x(t.length+e,0);for(let i=0;i<t.length;i++)n[i]=f.mul(t[i],r);return f.polynomial(n)},addPoly(t,e){if(t[0]===0)return e;if(e[0]===0)return t;let r=t,n=e;r.length>n.length&&([r,n]=[n,r]);let i=x(n.length,0),o=n.length-r.length,s=n.slice(0,o);for(let h=0;h<s.length;h++)i[h]=s[h];for(let h=o;h<n.length;h++)i[h]=f.add(r[h-o],n[h]);return f.polynomial(i)},remainderPoly(t,e){let r=Array.from(t);for(let n=0;n<t.length-e.length+1;n++){let i=r[n];if(i!==0)for(let o=1;o<e.length;o++)e[o]!==0&&(r[n+o]=f.add(r[n+o],f.mul(e[o],i)))}return r.slice(t.length-e.length+1,r.length)},divisorPoly(t){let e=[1];for(let r=0;r<t;r++)e=f.mulPoly(e,[1,f.pow(2,r)]);return e},evalPoly(t,e){if(e==0)return f.coefficient(t,0);let r=t[0];for(let n=1;n<t.length;n++)r=f.add(f.mul(e,r),t[n]);return r},euclidian(t,e,r){f.degree(t)<f.degree(e)&&([t,e]=[e,t]);let n=t,i=e,o=[0],s=[1];for(;2*f.degree(i)>=r;){let d=n,g=o;if(n=i,o=s,n[0]===0)throw new Error("rLast[0] === 0");i=d;let l=[0],u=f.inv(n[0]);for(;f.degree(i)>=f.degree(n)&&i[0]!==0;){let c=f.degree(i)-f.degree(n),w=f.mul(i[0],u);l=f.addPoly(l,f.monomial(c,w)),i=f.addPoly(i,f.mulPolyMonomial(n,c,w))}if(l=f.mulPoly(l,o),s=f.addPoly(l,g),f.degree(i)>=f.degree(n))throw new Error(`Division failed r: ${i}, rLast: ${n}`)}let h=f.coefficient(s,0);if(h==0)throw new Error("sigmaTilde(0) was zero");let a=f.inv(h);return[f.mulPolyScalar(s,a),f.mulPolyScalar(i,a)]}};function Y(t){return{encode(e){let r=f.divisorPoly(t),n=Array.from(e);return n.push(...r.slice(0,-1).fill(0)),Uint8Array.from(f.remainderPoly(n,r))},decode(e){let r=e.slice(),n=f.polynomial(Array.from(e)),i=x(t,0),o=!1;for(let l=0;l<t;l++){let u=f.evalPoly(n,f.exp(l));i[i.length-1-l]=u,u!==0&&(o=!0)}if(!o)return r;i=f.polynomial(i);let s=f.monomial(t,1),[h,a]=f.euclidian(s,i,t),d=x(f.degree(h),0),g=0;for(let l=1;l<256&&g<d.length;l++)f.evalPoly(h,l)===0&&(d[g++]=f.inv(l));if(g!==d.length)throw new Error("RS.decode: invalid errors number");for(let l=0;l<d.length;l++){let u=r.length-1-f.log(d[l]);if(u<0)throw new Error("RS.decode: invalid error location");let c=f.inv(d[l]),w=1;for(let m=0;m<d.length;m++)l!==m&&(w=f.mul(w,f.add(1,f.mul(d[m],c))));r[u]=f.add(r[u],f.mul(f.evalPoly(a,c),f.inv(w)))}return r}}}function Z(t,e){let{words:r,shortBlocks:n,numBlocks:i,blockLen:o,total:s}=y.capacity(t,e),h=Y(r);return{encode(a){let d=[],g=[];for(let w=0;w<i;w++){let m=w<n,p=o+(m?0:1);d.push(a.subarray(0,p)),g.push(h.encode(a.subarray(0,p))),a=a.subarray(p)}let l=I(...d),u=I(...g),c=new Uint8Array(l.length+u.length);return c.set(l),c.set(u,l.length),c},decode(a){if(a.length!==s)throw new Error(`interleave.decode: len(data)=${a.length}, total=${s}`);let d=[];for(let u=0;u<i;u++){let c=u<n;d.push(new Uint8Array(r+o+(c?0:1)))}let g=0;for(let u=0;u<o;u++)for(let c=0;c<i;c++)d[c][u]=a[g++];for(let u=n;u<i;u++)d[u][o]=a[g++];for(let u=o;u<o+r;u++)for(let c=0;c<i;c++){let w=c<n;d[c][u+(w?0:1)]=a[g++]}let l=[];for(let u of d)l.push(...Array.from(h.decode(u)).slice(0,-r));return Uint8Array.from(l)}}}function J(t,e,r,n=!1){let i=y.size.encode(t),o=new v(i+2),s=new v(3).rect(0,3,!0).border(1,!1).border(1,!0).border(1,!1);o=o.embed(0,s).embed({x:-s.width,y:0},s).embed({x:0,y:-s.height},s),o=o.rectSlice(1,i);let h=new v(1).rect(0,1,!0).border(1,!1).border(1,!0),a=y.alignmentPatterns(t);for(let d of a)for(let g of a)o.data[d][g]===void 0&&o.embed({x:g-2,y:d-2},h);o=o.hLine({x:0,y:6},1/0,({x:d},g)=>g===void 0?d%2==0:g).vLine({x:6,y:0},1/0,({y:d},g)=>g===void 0?d%2==0:g);{let d=y.formatBits(e,r),g=l=>!n&&(d>>l&1)==1;for(let l=0;l<6;l++)o.data[l][8]=g(l);for(let l=6;l<8;l++)o.data[l+1][8]=g(l);for(let l=8;l<15;l++)o.data[i-15+l][8]=g(l);for(let l=0;l<8;l++)o.data[8][i-l-1]=g(l);for(let l=8;l<9;l++)o.data[8][15-l-1+1]=g(l);for(let l=9;l<15;l++)o.data[8][15-l-1]=g(l);o.data[i-8][8]=!n}if(t>=7){let d=y.versionBits(t);for(let g=0;g<18;g+=1){let l=!n&&(d>>g&1)==1,u=Math.floor(g/3),c=g%3+i-8-3;o.data[u][c]=l,o.data[c][u]=l}}return o}function _(t,e,r){let n=t.height,i=A[e],o=-1,s=n-1;for(let h=n-1;h>0;h-=2){for(h==6&&(h=5);;s+=o){for(let a=0;a<2;a+=1){let d=h-a;t.data[s][d]===void 0&&r(d,s,i(d,s))}if(s+o<0||s+o>=n)break}o=-o}}function W(t){let e="numeric";for(let r of t)if(!y.alphabet.numeric.has(r)&&(e="alphanumeric",!y.alphabet.alphanumerc.has(r)))return"byte";return e}function ee(t){if(typeof t!="string")throw new Error(`utf8ToBytes expected string, got ${typeof t}`);return new Uint8Array(new TextEncoder().encode(t))}function R(t,e,r,n){let i="",o=r.length;if(n==="numeric"){let l=y.alphabet.numeric.decode(r.split("")),u=l.length;for(let c=0;c<u-2;c+=3)i+=b(l[c]*100+l[c+1]*10+l[c+2],10);u%3===1?i+=b(l[u-1],4):u%3===2&&(i+=b(l[u-2]*10+l[u-1],7))}else if(n==="alphanumeric"){let l=y.alphabet.alphanumerc.decode(r.split("")),u=l.length;for(let c=0;c<u-1;c+=2)i+=b(l[c]*45+l[c+1],11);u%2==1&&(i+=b(l[u-1],6))}else if(n==="byte"){let l=ee(r);o=l.length,i=Array.from(l).map(u=>b(u,8)).join("")}else throw new Error("encode: unsupported type");let{capacity:s}=y.capacity(t,e),h=b(o,y.lengthBits(t,n)),a=y.modeBits[n]+h+i;if(a.length>s)throw new Error("Capacity overflow");a+="0".repeat(Math.min(4,Math.max(0,s-a.length))),a.length%8&&(a+="0".repeat(8-a.length%8));let d="1110110000010001";for(let l=0;a.length!==s;l++)a+=d[l%d.length];let g=Uint8Array.from(a.match(/(.{8})/g).map(l=>+`0b${l}`));return Z(t,e).encode(g)}function T(t,e,r,n,i=!1){let o=J(t,e,n,i),s=0,h=8*r.length;if(_(o,n,(a,d,g)=>{let l=!1;s<h&&(l=(r[s>>>3]>>(7-s&7)&1)!==0,s++),o.data[d][a]=l!==g}),s!==h)throw new Error("QR: bytes left after draw");return o}function te(t){let e=t.inverse(),r=c=>{let w=0;for(let m=0,p=1,$=void 0;m<c.length;m++)$===c[m]&&(p++,m!==c.length-1)||(p>=5&&(w+=3+(p-5)),$=c[m],p=1);return w},n=0;t.data.forEach(c=>n+=r(c)),e.data.forEach(c=>n+=r(c));let i=0,o=t.data,s=t.width-1,h=t.height-1;for(let c=0;c<s;c++)for(let w=0;w<h;w++){let m=c+1,p=w+1;o[c][w]===o[m][w]&&o[m][w]===o[c][p]&&o[m][w]===o[m][p]&&(i+=3)}let a=c=>{let w=[!0,!1,!0,!0,!0,!1,!0],m=[!1,!1,!1,!1],p=[...w,...m],$=[...m,...w],P=0;for(let S=0;S<c.length;S++)k(c,p,S)&&(P+=40),k(c,$,S)&&(P+=40);return P},d=0;for(let c of t.data)d+=a(c);for(let c of e.data)d+=a(c);let g=0;t.rectRead(0,1/0,(c,w)=>g+=w?1:0);let l=g/(t.height*t.width)*100,u=10*Math.floor(Math.abs(l-50)/5);return n+i+d+u}function re(t,e,r,n){if(n===void 0){let i=V();for(let o=0;o<A.length;o++)i.add(te(T(t,e,r,o,!0)),o);n=i.get()}if(n===void 0)throw new Error("Cannot find mask");return T(t,e,r,n)}function ne(t){if(!L.includes(t))throw new Error(`Invalid error correction mode=${t}. Expected: ${L}`)}function ie(t){if(!j.includes(t))throw new Error(`Encoding: invalid mode=${t}. Expected: ${j}`);if(t==="kanji"||t==="eci")throw new Error(`Encoding: ${t} is not supported (yet?).`)}function oe(t){if(![0,1,2,3,4,5,6,7].includes(t)||!A[t])throw new Error(`Invalid mask=${t}. Expected number [0..7]`)}function N(t,e="raw",r={}){let n=r.ecc!==void 0?r.ecc:"medium";ne(n);let i=r.encoding!==void 0?r.encoding:W(t);ie(i),r.mask!==void 0&&oe(r.mask);let o=r.version,s,h=new Error("Unknown error");if(o!==void 0)q(o),s=R(o,n,t,i);else for(let g=1;g<=40;g++)try{s=R(g,n,t,i),o=g;break}catch(l){h=l}if(!o||!s)throw h;let a=re(o,n,s,r.mask);a.assertDrawn();let d=r.border===void 0?2:r.border;if(!Number.isSafeInteger(d))throw new Error(`invalid border type=${typeof d}`);if(a=a.border(d,!1),r.scale!==void 0&&(a=a.scale(r.scale)),e==="raw")return a.data;if(e==="ascii")return a.toASCII();if(e==="svg")return a.toSVG();if(e==="gif")return a.toGIF();if(e==="term")return a.toTerm();throw new Error(`Unknown output: ${e}`)}return O(le);})();</script>
+<script>
+// Each line in open groups is a separate prompt. Finite sets use canonical label | accepted variants.
+const BANK=[];
+const marks=/[\p{M}\u0640]/gu;
+function normalize(s){return String(s??'').normalize('NFKC').toLowerCase().replace(marks,'').replace(/[أإآٱ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه').replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632))).replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+const keyOf=s=>normalize(s).replace(/ /g,'');
+function finite(cat,prompt,rows){const a=new Map();for(const raw of rows){const [label,...variants]=raw.split('|');for(const v of [label,...variants]){const k=keyOf(v);if(k)a.set(k,label);}}BANK.push({cat,prompt,a,open:false});}
+const ARAB=[
+'الأردن|اردن|Jordan|المملكة الأردنية الهاشمية','الإمارات|امارات|الإمارات العربية المتحدة|الامارات المتحدة|United Arab Emirates|UAE','البحرين|بحرين|Bahrain','تونس|Tunisia','الجزائر|جزائر|Algeria','جزر القمر|القمر|قمر|Comoros','جيبوتي|Djibouti','السعودية|السعوديه|المملكة العربية السعودية|Saudi Arabia|KSA','السودان|سودان|Sudan','سوريا|سورية|الجمهورية العربية السورية|Syria','الصومال|صومال|Somalia','العراق|عراق|Iraq','عُمان|سلطنة عمان|Oman','فلسطين|Palestine','قطر|Qatar','الكويت|كويت|Kuwait','لبنان|Lebanon','ليبيا|ليبية|Libya','مصر|جمهورية مصر العربية|Egypt','المغرب|مغرب|Morocco','موريتانيا|Mauritania','اليمن|يمن|Yemen'];
+// Membership sources: EEAS (Arab League) and GCC Secretariat (GCC states).
+finite('جغرافيا','اذكر دولة عربية عضوًا في جامعة الدول العربية.',ARAB);
+finite('جغرافيا','اذكر دولة عضوًا في مجلس التعاون الخليجي.',[1,2,7,12,14,15].map(i=>ARAB[i]));
+// UNEP Mediterranean Action Plan list, plus Palestine (Mediterranean coast of Gaza).
+finite('جغرافيا','اذكر دولة تطل على البحر الأبيض المتوسط.',[ARAB[3],ARAB[4],ARAB[9],ARAB[13],ARAB[16],ARAB[17],ARAB[18],ARAB[19],
+'ألبانيا|Albania','البوسنة والهرسك|البوسنة|Bosnia and Herzegovina|Bosnia','كرواتيا|Croatia','قبرص|Cyprus','فرنسا|France','اليونان|يونان|Greece','إسرائيل|Israel','إيطاليا|Italy','مالطا|مالطة|Malta','موناكو|Monaco','الجبل الأسود|مونتينيغرو|مونتينيجرو|Montenegro','سلوفينيا|Slovenia','إسبانيا|Spain','تركيا|Turkey|Türkiye|Turkiye']);
+finite('جغرافيا','اذكر اسم إمارة من الإمارات السبع.', ['أبوظبي|ابو ظبي|Abu Dhabi','دبي|Dubai','الشارقة|شارقة|Sharjah','عجمان|Ajman','أم القيوين|Umm Al Quwain|UAQ','رأس الخيمة|Ras Al Khaimah|RAK','الفجيرة|فجيرة|Fujairah']);
+finite('جغرافيا','وفق نموذج القارات السبع، اذكر اسم قارة.', ['آسيا|Asia','أفريقيا|إفريقيا|Africa','أوروبا|Europe','أمريكا الشمالية|أميركا الشمالية|North America','أمريكا الجنوبية|أميركا الجنوبية|South America','أستراليا|أوقيانوسيا|Australia|Oceania','القارة القطبية الجنوبية|أنتاركتيكا|أنتارتيكا|Antarctica']);
+// Each open line is prompt :: sample answers. A new answer needs the host's explicit approval.
+function openGroup(cat,text){for(const row of text.trim().split('\n')){const [question,examples]=row.trim().split('::').map(s=>s.trim());const choices=examples.split('،').map(s=>s.trim()).filter(Boolean);const a=new Map(choices.map(x=>[keyOf(x),x]));if(a.size!==choices.length||a.size<5)throw new Error('Bad answer list: '+question);BANK.push({cat,prompt:question+'؟',open:true,a});}}
+openGroup('أكل ومطبخ',`
+شو ممكن تحط بساندويشة:: جبنة، زعتر، لبنة، دجاج، خس، طماطم، خيار، تونة، بيض، فلافل
+اذكر أكلة فيها بطاطا:: بطاطا مقلية، بطاطا مشوية، مسقعة، عجة بطاطا، كبة بطاطا، شوربة بطاطا، بطاطا مهروسة، صينية بطاطا
+اذكر شي بتحطه عالبيتزا:: جبنة، زيتون، فطر، فلفل، طماطم، ريحان، بصل، ذرة، تونة، بيبروني
+شو ممكن تحط على التوست:: مربى، عسل، زبدة، جبنة، أفوكادو، بيض، لبنة، زعتر، زبدة الفول السوداني، شوكولاتة
+اذكر فاكهة إلها قشرة خضراء:: بطيخ، كيوي، تفاح أخضر، عنب أخضر، جوافة، أفوكادو، ليمون أخضر، كمثرى
+اذكر فاكهة ممكن تعمل منها عصير:: برتقال، مانجا، تفاح، رمان، جوافة، أناناس، ليمون، بطيخ، عنب، فراولة
+اذكر فاكهة ممكن تاكلها مجففة:: عنب، تمر، تين، مشمش، برقوق، موز، أناناس، مانجا، توت، تفاح
+اذكر نوع خضار ممكن تحطه بسلطة:: خيار، طماطم، خس، جرجير، جزر، فجل، ذرة، فلفل، بصل، ملفوف
+شو ممكن تضيف عالشوربة:: عدس، شعيرية، جزر، بطاطا، كرفس، دجاج، بصل، حمص، فطر، ذرة
+اذكر نوع من البقوليات:: عدس، حمص، فول، فاصولياء، بازلاء، لوبيا، ترمس، فول الصويا
+اذكر بهار أو خلطة بهارات بتحطها بالأكل:: كمون، كركم، قرفة، سماق، فلفل أسود، بابريكا، كزبرة ناشفة، هيل، زنجبيل، بهار مشكل
+اذكر أكلة فلسطينية:: مسخن، مقلوبة، مفتول، قدرة، سماقية، رمانية، فريكة، كنافة نابلسية، رشوف، قلاية بندورة
+اذكر طبق عربي فيه رز:: مقلوبة، كبسة، مندي، برياني عراقي، أوزي، صيادية، مجدرة الرز، ورق عنب، محشي كوسا، رز بالحليب
+اذكر طبق فيه حمص:: حمص بطحينة، فتة حمص، مسبحة، فلافل بالحمص، مفتول، كشري، حريرة، سلطة حمص، رمانية
+اذكر طبق فيه بيض:: عجة، شكشوكة، بيض مسلوق، بيض عيون، كيش، بان كيك، كاسترد، بيض مخفوق، سلطة البيض
+اذكر نوع خبز:: خبز عربي، صاج، شراك، طابون، باغيت، توست، نان، تشاباتا، فوكاتشا، تورتيلا
+اذكر حلوى عربية:: كنافة، معمول، قطايف، بسبوسة، بقلاوة، مهلبية، أم علي، لقيمات، ليالي لبنان، عوامة
+شو بتحط عادة بعجينة الكيك أو فوقها:: طحين، بيض، سكر، فانيلا، كاكاو، حليب، زيت، زبدة، بيكنج باودر، كريمة
+اذكر نوع شوربة:: عدس، خضار، فطر، دجاج، طماطم، ذرة، بصل، شعيرية، قرع، حريرة
+اذكر مشروب بنشربه سخن:: شاي، قهوة، كاكاو، سحلب، زنجبيل، يانسون، بابونج، زهورات، حليب، أعشاب
+اذكر مشروب بنشربه بارد:: ماء، عصير برتقال، ليموناضة، شاي مثلج، قهوة مثلجة، سموذي، حليب، لبن، عصير مانجا، عصير رمان
+اذكر نكهة بوظة:: فانيلا، شوكولاتة، فراولة، فستق، مانجا، قهوة، كراميل، ليمون، توت، نعناع
+اذكر شي بتلاقيه عند الخباز:: خبز، كعك، مناقيش، فطائر، كرواسون، صمون، معجنات، بسكويت، توست، كيك
+اذكر أداة من المطبخ:: سكين، لوح تقطيع، مغرفة، قدر، مصفاة، مقلاة، خفاقة، مبشرة، ميزان، مقشرة
+اذكر شي بنحطه بالثلاجة:: حليب، لبن، جبنة، بيض، عصير، خس، جزر، زبدة، بقايا عشاء، صلصة
+اذكر أكلة أو طبخة شكلها غالبًا دائري:: بيتزا، بان كيك، دونات، كوكيز، فلافل، برغر، رغيف خبز، قرص عجة، تورتيلا، كعك
+اذكر شي بتغمسه بالحمص:: خبز، خيار، جزر، فلفل، فلافل، بطاطا، كرفس، قرنبيط، كراكرز
+اذكر شي بتتزوق فيه الحلويات:: فستق، لوز، صوص شوكولاتة، كريمة، فراولة، رشات ملونة، جوز هند، كرز، سكر بودرة، توت
+`);
+openGroup('الحيوانات والطبيعة',`
+اذكر حيوان بتشوفه بالمزرعة:: بقرة، حصان، ماعز، خروف، حمار، دجاجة، بطة، إوزة، أرنب، ديك رومي
+اذكر حيوان يعيش بالصحراء:: جمل، ثعلب الفنك، ضب، عقرب، مها عربي، غزال الريم، يرابيع، قط الرمال، أفعى الرمل
+اذكر كائن بحري مش سمكة:: دولفين، حوت، أخطبوط، قنديل، سلحفاة بحرية، سلطعون، حبار، محار، نجم البحر، فقمة
+اذكر نوع سمك:: هامور، سردين، تونة، سلمون، بلطي، قرش، شعري، كنعد، شعوم، أنشوجة
+اذكر حشرة:: نحلة، نملة، فراشة، بعوضة، ذبابة، صرصور، جرادة، يعسوب، دعسوقة، خنفساء
+اذكر طير بنشوفه قرب الشاطئ:: نورس، خرشنة، بجع، غاق، بلشون، زقزاق، طيطوي، نحام، كروان الماء
+اذكر طير جارح:: صقر، نسر، عقاب، باز، باشق، بومة، حدأة، مرزة، عقاب نساري
+اذكر طير ما بيطير:: نعامة، بطريق، كيوي، إيمو، كاسواري، ريا، كاكابو، تاكاهي
+اذكر حيوان من الزواحف:: تمساح، سلحفاة، ثعبان، حرباء، وزغ، ضب، إغوانا، ورل، سقنقور
+اذكر حيوان مشهور بالقفز:: كنغر، أرنب، ضفدع، جرادة، غزال، يرابيع، برغوث، قرد، سنجاب
+اذكر حيوان ينشط بالليل:: بومة، خفاش، قنفذ، راكون، قط الرمال، ثعلب الفنك، غرير، أفعى الرمل، وزغ، يرابيع
+اذكر حيوان عنده خطوط أو بقع:: حمار وحشي، نمر، فهد، زرافة، دعسوقة، سمكة مهرج، ضبع مرقط، وشق، دجاج غينيا، سمكة الأسد
+اذكر حيوان بيعيش بقرب المياه العذبة:: تمساح نهري، قندس، فرس النهر، ضفدع، بط، ثعلب الماء، سمندر، سلحفاة نهرية، بلشون، جراد البحر النهري
+اذكر حيوان عنده قرون:: ماعز، ثور، جاموس، وحيد القرن، مها، وعل، خروف، ظبي، بيسون
+اذكر شي من الطبيعة ممكن يكون لونه بنفسجي:: باذنجان، عنب، لافندر، بنفسج، سوسن، توت، ملفوف بنفسجي، برقوق، أميثيست، بطاطا بنفسجية
+اذكر زهرة ممكن تهديها لحدا:: ورد، توليب، نرجس، ياسمين، قرنفل، أوركيد، زنبق، دوار الشمس، أقحوان، سوسن
+اذكر نبات ممكن تزرعه بأصيص:: نعناع، ريحان، بقدونس، صبار، ألوفيرا، زعتر، إكليل الجبل، طماطم كرزية، فراولة، فلفل
+اذكر شجرة بتعطي ثمر بنوكله:: نخيل، تفاح، تين، زيتون، ليمون، برتقال، رمان، مانجا، مشمش، جوز
+اذكر شي بتشوفه بالحديقة:: عشب، ورق شجر، زهرة، حجر، تراب، فراشة، نحلة، نملة، عصفور، بركة
+اذكر صوت ممكن تسمعه بالطبيعة:: خرير ماء، زقزقة، رعد، حفيف أوراق، عواء، نقيق، طنين، صوت موج، مواء، صفير رياح
+اذكر شي ممكن تشوفه بالسما:: شمس، قمر، نجوم، غيوم، طائرة، طير، قوس قزح، شهاب، منطاد، طائرة ورقية
+اذكر شي بطفو على المي:: فلين، كرة هواء، خشب، ورقة شجر، ثلج، ريشة، علبة فارغة مغلقة، طوق سباحة، سترة نجاة، قارب
+`);
+openGroup('حول العالم',`
+اذكر اسم بحر:: البحر المتوسط، البحر الأحمر، البحر الأسود، بحر العرب، بحر قزوين، بحر إيجه، بحر البلطيق، بحر الكاريبي، بحر الشمال، بحر اليابان
+اذكر مدينة فلسطينية:: القدس، غزة، نابلس، الخليل، رام الله، جنين، طولكرم، أريحا، قلقيلية، بيت لحم
+اذكر مدينة عربية عالبحر:: غزة، يافا، بيروت، الإسكندرية، طرابلس، العقبة، جدة، مسقط، دبي، الدار البيضاء
+اذكر مدينة بدولة الإمارات:: دبي، أبوظبي، الشارقة، العين، عجمان، خورفكان، كلباء، دبا الفجيرة، الفجيرة، رأس الخيمة
+اذكر مدينة بالأردن:: عمان، إربد، الزرقاء، السلط، العقبة، جرش، الكرك، مأدبا، عجلون، المفرق
+اذكر مدينة بمصر:: القاهرة، الإسكندرية، أسوان، الأقصر، طنطا، المنصورة، السويس، بورسعيد، الغردقة، الإسماعيلية
+اذكر مدينة بالمغرب:: الرباط، الدار البيضاء، مراكش، فاس، طنجة، تطوان، أكادير، مكناس، وجدة، الصويرة
+اذكر عاصمة عربية:: القدس، أبوظبي، الدوحة، مسقط، الرياض، الكويت، عمان، بيروت، القاهرة، الرباط
+اذكر عاصمة بأوروبا:: باريس، روما، لندن، برلين، مدريد، أثينا، فيينا، لشبونة، وارسو، أوسلو
+اذكر جزيرة حقيقية أو خيالية مشهورة:: قبرص، صقلية، سردينيا، كريت، زنجبار، سقطرى، مدغشقر، بالي، سومطرة، جزيرة الكنز
+اذكر نهر معروف:: النيل، الأردن، دجلة، الفرات، الأمازون، الدانوب، السين، التايمز، الراين، المسيسيبي
+اذكر معلم ممكن تزوره في بلد عربي:: الأهرامات، البتراء، برج خليفة، المسجد الأقصى، قلعة صلاح الدين بالقاهرة، قلعة البحرين، جامع الشيخ زايد، جامع الحسن الثاني، مدائن صالح، قلعة نزوى
+اذكر اسم دولة يبدأ بحرف الميم:: مصر، مالي، ماليزيا، موريتانيا، موزمبيق، مالطا، ملاوي، مدغشقر، موناكو، مولدوفا
+اذكر بلد ممكن يزوروه الناس عشان الثلج:: سويسرا، النمسا، فرنسا، إيطاليا، اليابان، كندا، النرويج، فنلندا، جورجيا، تركيا
+اذكر بلد لغته الرسمية الإسبانية:: إسبانيا، المكسيك، الأرجنتين، تشيلي، كولومبيا، بيرو، الإكوادور، أوروغواي، باراغواي، بنما
+اذكر دولة بتبدأ بحرف الباء:: بلجيكا، بلغاريا، بولندا، باكستان، بنغلاديش، بيرو، بنما، بوليفيا، بوتان، بوتسوانا
+`);
+openGroup('مدرسة وتقنية',`
+شو ممكن تلاقي بشنطة طالب:: قلم، كتاب، دفتر، ممحاة، مسطرة، قنينة مي، علبة أكل، براية، مقلمة، ورقة
+اذكر شي ممكن تستخدمه بحصة الرسم:: فرشاة، قلم رصاص، ورق، ممحاة، ألوان مائية، أقلام تلوين، فحم، مسطرة، قماش، باليت
+اذكر قطعة أو ملحق للكمبيوتر:: شاشة، ماوس، لوحة مفاتيح، معالج، قرص تخزين، ذاكرة، سماعة، كاميرا، ميكروفون، طابعة
+اذكر جهاز ممكن يتصل بالإنترنت:: هاتف، حاسوب، تلفزيون ذكي، ساعة ذكية، جهاز ألعاب، جهاز لوحي، قارئ إلكتروني، كاميرا، طابعة، مكبر صوت ذكي
+اذكر نوع تطبيق بتستعمله عالموبايل:: خرائط، تواصل، كاميرا، ملاحظات، طقس، بريد، ترجمة، ألعاب، كتب، منبه
+اذكر اسم لغة برمجة:: بايثون، جافا، جافاسكريبت، سكراتش، سي، سي شارب، سويفت، روبي، راست، كوتلن
+اذكر شغلة بتعملها بلوحة المفاتيح:: كتابة، حذف، نسخ، لصق، حفظ، بحث، تراجع، تنقّل بين الخانات، التقاط شاشة، تكبير النص
+اذكر شي ممكن تطبعه بطابعة ثلاثية الأبعاد:: مجسم، حامل هاتف، مشبك، ميدالية، قطعة لعبة، علبة، ترس، قالب، مسطرة، أصيص
+اذكر شي ممكن تبرمج روبوت صغير يعمله:: يمشي، يوقف، يلف، يتبع خط، يحمل غرض، يتجنب عقبة، يضوي، يطلع صوت، يصفق، يرسم
+اذكر شي بيقيسه حساس:: حرارة، ضوء، صوت، مسافة، رطوبة، ضغط، حركة، مستوى سائل، تسارع، لون
+اذكر شي ممكن تستعيره من مكتبة:: رواية، قاموس، قصة أطفال، خريطة، كتاب علوم، أطلس، موسوعة، مجلة، كتاب شعر، كتاب طبخ
+اذكر شي ممكن تكتبه على السبورة:: عنوان، سؤال، عملية حسابية، اسم، تاريخ، رسم، واجب، كلمة جديدة، ملاحظة، جملة
+اذكر مادة أو نشاط بتتعلمه بالمدرسة:: رياضيات، علوم، لغة عربية، إنجليزي، رياضة، فن، برمجة، جغرافيا، تاريخ، موسيقى
+اذكر نشاط مدرسي ممكن تعمله مع فريق:: مشروع روبوت، مسابقة معلومات، مسرحية، مباراة، تجربة علمية، رسم لوحة، نقاش، حملة نظافة، إذاعة مدرسية، معرض
+اذكر شي ممكن نرسمه باستعمال دائرة كبداية:: وجه، شمس، ساعة، كرة، كوكب، وردة، عجلة، بالون، صحن، عين
+اذكر شي بنقيسه بمختبر أو بتجربة صفية:: حرارة، كتلة، طول، حجم، زمن، سرعة، ارتفاع، رطوبة، مسافة، ضغط
+اذكر شي بتلاقيه على سطح مكتب الكمبيوتر:: ملف، مجلد، سلة المحذوفات، خلفية، اختصار، ساعة، شريط المهام، أيقونة تطبيق، صورة، مستند
+اذكر شي ممكن تشحنه بالكهربا:: هاتف، سماعة، حاسوب محمول، ساعة، بطارية، جهاز ألعاب، يد تحكم، كاميرا، دراجة كهربائية، فرشاة أسنان كهربائية
+`);
+openGroup('رياضة وهوايات',`
+اذكر رياضة بتستعمل فيها كرة:: كرة القدم، كرة السلة، كرة الطائرة، كرة اليد، تنس، تنس الطاولة، كرة الماء، بيسبول، غولف، ركبي
+اذكر رياضة أو لعبة بتستعمل فيها مضرب:: تنس، تنس الطاولة، سكواش، بادل، ريشة طائرة، بيكل بول، بيسبول، سوفت بول، كريكيت
+اذكر رياضة بتنعمل بالمي:: سباحة، غطس، كرة الماء، ركوب الأمواج، تجديف، إبحار، تزلج مائي، سباحة فنية، سباق زوارق، سباحة بالزعانف
+اذكر رياضة ممكن تلعبها لحالك:: سباحة، جري، ركوب دراجة، ملاكمة ظل، يوغا، غولف، تزلج، تسلق، رماية، قفز حبل
+اذكر رياضة إلها علاقة بالثلج أو الجليد:: هوكي جليد، تزحلق على الجليد، تزلج جبلي، تزلج قفز، كيرلنغ، تزلج سريع، تزلج لوحي، زلاجة جماعية، بياثلون
+اذكر شي ممكن تلبسه وإنت بتلعب رياضة:: حذاء، قفاز، خوذة، واقي ركبة، ربطة شعر، جورب، شورت، قميص، نظارة سباحة، واقي أسنان
+اذكر فريق كرة قدم إسباني:: ريال مدريد، برشلونة، أتلتيكو مدريد، إشبيلية، فالنسيا، فياريال، ريال بيتيس، ريال سوسيداد، أتلتيك بلباو، سيلتا فيغو
+اذكر بلد استضاف كأس العالم للرجال:: قطر، البرازيل، ألمانيا، فرنسا، إيطاليا، اليابان، جنوب أفريقيا، روسيا، المكسيك، إنجلترا
+اذكر شغلة بتاخدها معك عالتخييم:: خيمة، مصباح، بطانية، إبريق، ماء، حبل، حقيبة، كيس نوم، حصيرة، طارد حشرات
+اذكر نشاط ممكن تعمله عالشاطئ:: سباحة، مشي، جمع أصداف، بناء قلعة رمل، صيد سمك، كرة طائرة، تصوير، رسم على الرمل، قراءة، طيارة ورق
+اذكر هواية ما بتحتاج شاشة:: قراءة، رسم، مشي، طبخ، زراعة، تطريز، كتابة، تصوير بكاميرا فيلم، فخار، شطرنج
+اذكر شي ناس بتجمعه كهواية:: طوابع، عملات، مجسمات، أصداف، أحجار، كتب، بطاقات، صور، ملصقات، قمصان فرق
+اذكر لعبة لوحية أو لعبة طاولة:: شطرنج، داما، طاولة الزهر، مونوبولي، سكرابل، دومينو، لودو، كاتان، ريسك، وصل أربعة
+اذكر لعبة أو نشاط بتعمله بقلم وورقة:: إكس أو، اسم حيوان نبات جماد، رسم، كلمات متقاطعة، متاهة، سودوكو، توصيل النقاط، كتابة قصة، البحث عن الكلمات، تصميم خريطة
+اذكر آلة موسيقية:: عود، بيانو، كمان، طبلة، ناي، غيتار، دف، قانون، أكورديون، مزمار
+اذكر مادة بتعمل منها مجسم صغير:: ورق، كرتون، طين، صلصال، خشب، فلين، أسلاك، شمع، جبس، ورق ألمنيوم
+اذكر نشاط ممكن تعمله بجمعة عائلية:: لعبة ورق، شوي، مسابقة، تصوير، طبخ، حكي قصص، رسم، مشي، مشاهدة فيلم، شطرنج
+اذكر شغلة بدها توازن:: ركوب دراجة، تزلج، مشي على عارضة، وقوف على رجل، يوغا، ركوب أمواج، جمباز، لوح تزلج، قفز على قدم، ركوب خيل
+اذكر شي ممكن تخبّيه بلعبة البحث عن الكنز:: مفتاح، رسالة، عملة، صورة، بطاقة، لعبة صغيرة، صدفة، حجر ملون، ملصق، قطعة بازل
+`);
+openGroup('الحياة اليومية',`
+اذكر شغلة بتلاقيها بغرفة الجلوس:: كنباية، تلفزيون، ريموت، مخدة، سجادة، طاولة، ستارة، لوحة، ساعة، مصباح
+اذكر شي بتلاقيه بغرفة النوم:: تخت، مخدة، غطا، خزنة، شماعة، مرآة، كومودينا، منبه، ستارة، مصباح
+اذكر شي بتعمله قبل النوم:: بفرشي سناني، بقرأ، بلبس بيجاما، بضبط المنبه، بطفي الضو، بشرب مي، بشحن موبايلي، بسكر الشباك، بغسل وجهي، بدعي
+اذكر شي ممكن تعمله أول ما تصحى:: بغسل وجهي، بشرب مي، بفتح الشباك، بتطلع عالساعة، بلبس، برتب التخت، بعمل قهوة، بفرشي سناني، بتمدد، بجهز الفطور
+اذكر شي بتحطه بشنطة السفر:: ملابس، شاحن، فرشاة أسنان، حذاء، جواز، نظارة، منشفة، كتاب، قبعة، أدوية
+اذكر شي ممكن تشتريه من محل قرطاسية:: دفتر، قلم، براية، ممحاة، ألوان، ورق، مقص، صمغ، مسطرة، دباسة
+اذكر لعبة بتلاقيها بمحل ألعاب:: بازل، مكعبات، سيارة لعبة، دمية، كرة، شطرنج، قطار لعبة، طائرة ورق، دب محشو، يويو
+اذكر شي بتشوفه بالمطار:: طيارة، جواز سفر، حزام حقائب، بوابة، تذكرة، شاشة رحلات، عربة شنط، حقيبة، برج مراقبة، كاونتر تسجيل
+اذكر شي ممكن تشوفه بمحطة قطار:: قطار، مقعد، تذكرة، ساعة، سكة، رصيف، لوحات إرشاد، خريطة، جسر مشاة، كشك
+اذكر شي بنحتمي فيه من المطر:: مظلة، معطف مطر، سقف، شرفة مسقوفة، خيمة، مظلة موقف باص، قنطرة، سيارة، قبعة واقية
+اذكر شي بساعدك لما الشمس قوية:: قبعة، مظلة، نظارة شمس، واقي شمس، ظل شجرة، خيمة، مروحة، مي، ملابس خفيفة، مظلة سيارة
+اذكر وسيلة نقل بتمشي عالمي:: قارب شراعي، سفينة شحن، عبّارة، يخت، كاياك، زورق مطاطي، جت سكي، طوف، لوح تجديف، جندول
+اذكر شي عنده عجلات:: سيارة، باص، شاحنة، دراجة، سكوتر، كرسي متحرك، عربة تسوق، حقيبة سفر، قطار، لوح تزلج
+اذكر شي ممكن يعمل بالبطارية:: ريموت، ساعة، مصباح يدوي، مروحة، سماعة، لعبة، ميزان، فرشاة أسنان، ماوس، آلة حاسبة
+اذكر شي بينصنع من الخشب:: باب، طاولة، كرسي، رف، قلم رصاص، عود، ملعقة، صندوق، شماعة، إطار صورة
+اذكر شي بينصنع من الزجاج:: كوب، قارورة عطر، مرطبان، شباك، زجاجة، مزهرية، مرآة، عدسة، صحن، مصباح
+اذكر شي ممكن تعمله من الورق:: طيارة، قارب، دفتر، ظرف، بطاقة، قبعة، مروحة، وردة، ملصق، كتاب
+اذكر شي ممكن نطويه:: ورقة، بطانية، منشفة، قميص، شال، مظلة، كرسي قابل للطي، خريطة، سجادة صلاة، ستارة قابلة للطي
+اذكر شي ممكن ينفتح بمفتاح:: باب، قفل دراجة، سيارة، خزنة، خزانة، صندوق بريد، درج، صندوق عدة، قفل شنطة، قفل بوابة
+اذكر شي بيطلع ضو:: شمس، مصباح، شمعة، كشاف، شاشة، يراعة، نجمة، إشارة مرور، نار، برق
+اذكر شي صوته ممكن يكون عالي:: رعد، بوق، طبل، خلاط، مكنسة، جرس، طائرة، صفارة، منبه، مكبر صوت
+اذكر شي إله مقبض:: باب، حقيبة، مظلة، كوب، قدر، مقلاة، مطرقة، مكنسة، مفتاح ربط، سكين
+اذكر شي إله غطا:: قنينة، قدر، علبة، سلة نفايات، مرطبان، صندوق، قلم، إبريق، علبة مناديل، علبة هدية
+اذكر هدية بسيطة ممكن تعطيها لصاحبك:: كتاب، وردة، شوكولاتة، بطاقة، قلم، ميدالية، كوب، ملصق، سوار، دفتر
+اذكر مكان عادةً الناس فيه بيحكوا بهدوء:: مكتبة، متحف، مستشفى، قاعة اختبار، سينما، مسجد، صف أثناء الشرح، قاعة دراسة، دار عبادة
+اذكر شي ممكن تعلقه عالحيط:: لوحة، صورة، ساعة، تقويم، مرآة، خريطة، رف، شهادة، لافتة، سجادة زخرفية
+اذكر شي ممكن تشوف عليه كود QR:: قائمة أكل، إعلان، تذكرة، بوستر مدرسي، صندوق، إيصال، بطاقة، كتاب، كتالوج، طرد
+اذكر شي ممكن تنفخه بالهوا:: بالون، كرة قدم، كرة شاطئ، طوق سباحة، إطار، مرتبة هوائية، قارب نفخ، وسادة هوائية، مسبح نفخ، عوامة
+اذكر شي بتستعمله لتخزن أغراض:: صندوق، جارور، علبة، حقيبة، خزانة، سلة، مرطبان، ظرف، كيس، رف
+اذكر شي مفيد لو قطعت الكهربا:: كشاف، بطارية، شاحن متنقل، مروحة بطارية، راديو بطارية، ثلاجة محمولة، مصباح شمسي، ساعة بطارية، مولد، لمبة طوارئ
+اذكر شغل ناس فيه بيلبسوا زي:: طيار، طبيب، ممرض، إطفائي، شرطي، طباخ، عامل إسعاف، عامل نظافة، حارس أمن، حكم مباراة
+اذكر مهنة إلها علاقة بالأكل:: طباخ، خباز، حلواني، بائع خضار، مزارع، صياد، نادل، جزار، أخصائي تغذية، صانع أجبان
+اذكر مكان بتستنى فيه دورك:: عيادة، محل آيس كريم، بنك، موقف باص، مطعم، كاشير، حلاق، صيدلية، مركز حكومي، مدينة ألعاب
+اذكر شي بتاخده لما تطلع مشوار قصير:: مفتاح، محفظة، هاتف، قنينة مي، نظارة، شاحن متنقل، كيس قماش، مناديل، سماعات، بطاقة مواصلات
+اذكر شي ممكن تلاقيه بجيب البنطلون:: عملة، مفتاح، مناديل، هاتف، إيصال، بطاقة، محفظة صغيرة، قلم، لبان، سماعات
+اذكر شي عادةً لونه أصفر:: ليمون، موز، ذرة، صفار بيض، خردل، كناري، دوار الشمس، زبدة، تاكسي أصفر، جبنة صفراء
+اذكر شي عادةً لونه أبيض:: ثلج، حليب، سكر، ملح، طحين، سحابة، طبشور، قطن، ورق، فوم
+اذكر شي بتعمله يوم العطلة:: بنام زيادة، بمشي، بقرأ، بطبخ، بطلع مع أهلي، بلعب، بزور حدا، بحضر فيلم، برتب الغرفة، بطلع عالحديقة
+اذكر شي ممكن تلاقيه في درج المكتب:: قلم، ممحاة، مشبك، دباسة، ورق، مناديل، كابل، بطارية، ظرف، دفتر
+اذكر شي بتلاقيه بالسيارة:: مقعد، حزام، مقود، مرآة، فرش أرضية، مكيف، مسند، إشارة ضو، مسجل، نافذة
+اذكر شي بتسمع صوته بالشارع:: بوق، سيارة، صوت خطوات، بسطة بتنادي، عصفور، محرك، باص، دراجة، صفارة، صوت ناس
+اذكر شي عادة بتشتريه بالكيلو:: تفاح، بندورة، بطاطا، خيار، رز، طحين، لحم، سمك، سكر، عدس
+اذكر شي ممكن تعمله وإنت ناطر:: أقرأ، أعدّ، أشرب مي، أكتب، أسمع موسيقى، أتمشى، أحكي، أحل لغز، أرسم، أتطلع عالساعة
+اذكر شغلة بتحتاج تمسحها لتنظيفها:: طاولة، شاشة، شباك، مرآة، بلاط، باب، سبورة، مقبض، نظارة، رف
+اذكر شي بتشوفه بحديقة عامة:: أرجوحة، زحليقة، مقعد، شجرة، نافورة، عشب، ممر، سلة نفايات، عمود ضو، بركة
+اذكر شي دافي ممكن تلبسه:: جاكيت، كنزة، معطف، شال، قفازات، قبعة صوف، جورب صوف، روب، عباءة، هودي
+اذكر شي ممكن تحمله بكيس قماش:: خبز، فواكه، كتاب، قنينة مي، هدية، ملابس، ألعاب، دفتر، مظلة، مشتريات
+اذكر شي بتحط عليه ملصق باسمك:: دفتر، حقيبة، قنينة مي، كتاب، علبة أكل، مقلمة، جهاز لوحي، شاحن، ملف، جاكيت
+اذكر شي ممكن يكون شكله نجمة:: ملصق، وسام، قلادة، بسكويت، زينة، نجمة بحر، لعبة، دمية، قالب، بالون
+اذكر شي بتحطه جنب تختك:: جوال، مي، كتاب، ساعة، شاحن، مصباح، نظارة، مناديل، دفتر، قلم
+اذكر شي بتشوفه على باب غرفة:: مقبض، رقم، قفل، جرس، نافذة صغيرة، ملصق، لوحة اسم، ثقب عين، خطاف، علامة ممنوع الدخول
+اذكر مناسبة الناس فيها بيصوروا مع بعض:: عرس، تخرج، عيد، عيد ميلاد، رحلة، مباراة، عزومة، حفلة مدرسة، افتتاح، رجعة من السفر
+اذكر شي ممكن تهديه لمعلّم أو معلمة:: بطاقة شكر، وردة، شوكولاتة، قلم، كتاب، عمل يدوي، لوحة، دفتر، ميدالية، رسالة
+اذكر صوت تنبيه ممكن تسمعه بالبيت:: جرس الباب، منبه، غسالة خلصت، إشعار الهاتف، مؤقت الفرن، صوت الميكروويف، تنبيه الثلاجة، إنذار الدخان، صفير إبريق
+اذكر شي بتضيفه عخلفية تصوير:: ستارة، نبات، ضو، صورة، كتب، لوحة، رف، بالونات، قماش، لوحة نيون
+اذكر شي ممكن تلزقه بشريط لاصق:: ورقة، ملصق، ظرف، علبة، بطاقة، سلك، ملاحظة، صورة، كيس، لوحة ورق
+اذكر شي ممكن تعمل منه ظل:: شجرة، مظلة، يد، مبنى، سقف، قبعة، خيمة، ورقة كبيرة، قطعة كرتون، ستارة
+اذكر شي بتستخدمه لما شعرك مبلول:: منشفة، مشط، مجفف، ربطة، فرشاة، سيروم، قبعة استحمام، مشبك، كريم شعر
+`);
+openGroup('كلام وحروف',`
+اذكر كلمة عربية بتدل على الحركة:: جري، مشي، قفز، سباحة، ركض، دوران، زحف، انزلاق، طيران، تأرجح
+اذكر صفة بتحبها بالصديق:: طيب، وفي، صادق، مرح، متعاون، شجاع، صبور، كريم، محترم، أمين
+اذكر كلمة فيها حرف الضاد:: بيضة، ضوء، ضمير، أخضر، أرض، ضحك، مضرب، مريض، قضية، وضوء
+اذكر كلمة بتنتهي بتاء مربوطة:: مدرسة، لعبة، مدينة، قطة، قبعة، كرة، ساعة، وردة، أريكة، نافذة
+اذكر كلمة عربية فيها السين واللام:: سلام، سلّم، مسلسل، سلة، سليمان، سؤال، غسل، جلس، سلسلة، سلاح
+اذكر كلمة عربية من ثلاث حروف:: شمس، بحر، قلم، باب، قمر، نهر، جبل، ولد، بنت، ورق
+اذكر كلمة عربية من أربع حروف:: كتاب، دفتر، ساعة، كرسي، وردة، حائط، صديق، سحاب، بريد، طريق
+اذكر كلمة بتدل على وقت:: ساعة، دقيقة، صباح، مساء، لحظة، عصر، أسبوع، شهر، سنة، نهار
+اذكر شي يبدأ اسمه بحرف الشين:: شمس، شنطة، شباك، شجرة، شوكة، شمعة، شاي، شال، شارع، شطيرة
+اذكر شي يبدأ اسمه بحرف الخاء:: خبز، خيار، خاتم، خيط، خيمة، خشب، خزانة، خروف، خفاش، خوخة
+اذكر مكان يبدأ اسمه بحرف الباء:: بيت، بقالة، بنك، بلدية، بستان، بحر، بركة، برج، بريد، بادية
+اذكر صفة بتوصف ملمس شي:: ناعم، خشن، أملس، لزج، جاف، رطب، حريري، مطاطي، شائك، زلق
+اذكر كلمة بنقولها لما نقابل حدا:: مرحبا، أهلا، السلام عليكم، هاي، صباح الخير، مساء الخير، يا هلا، أهلين، يعطيك العافية، كيفك
+اذكر كلمة أو عبارة ممكن تقولها لتشجع حدا:: شاطر، كمل، بتقدر، ممتاز، أحسنت، برافو، قدها، يلا، شد حيلك، لا تستسلم
+`);
+const PEOPLE={
+'أ':['أحمد، أمين، آدم، إياد، أكرم، أيمن، أمير، أنس، أدهم، إبراهيم','أميرة، أمل، أسماء، إيمان، إسراء، آية، أروى، ألين، أحلام، أسيل'],
+'ب':['باسل، باسم، بلال، بدر، براء، بشار، بكر، بهاء، بشير، برهان','بسمة، بشرى، بتول، بيان، بنان، بيسان، بلقيس، بهية، بدور، بدرية'],
+'ت':['تامر، تيم، تيمور، تميم، تيسير، توفيق، تحسين، تاج الدين','تالا، تاليا، تهليل، تيا، تقى، تسنيم، تغريد، تهاني، تمارا، ترف'],
+'ج':['جمال، جاسم، جابر، جميل، جعفر، جهاد، جواد، جلال، جبر، جاد','جنى، جود، جمانة، جميلة، جليلة، جلنار، جيهان، جواهر، جوري، جيلان'],
+'ح':['حسن، حسين، حسان، حازم، حاتم، حمد، حمزة، حفص، حسام، حارث','حنان، حنين، حلا، حفصة، حور، حياة، حبيبة، حورية، حليمة، حمدة'],
+'ر':['رامي، رضوان، رائد، راشد، ريان، ركان، ربيع، رشيد، رأفت، رحيم','ريم، رنيم، رؤى، رقية، رنا، رزان، رهف، راما، رباب، ريتال'],
+'س':['سامي، سليم، سليمان، سعد، سعيد، سيف، سلمان، سامر، سند، سراج','سلمى، سارة، سجى، سحر، سعاد، سما، سمر، سلاف، سوسن، سيرين'],
+'ش':['شادي، شريف، شهاب، شاهم، شفيق، شهم، شوقي، شكري، شعيب، شاكر','شهد، شيماء، شذى، شادية، شيرين، شروق، شمس، شوق، شريفة، شفاء'],
+'ع':['عمر، علي، عادل، عمار، عاصم، عباس، عامر، عدي، عبد الله، عز الدين','عائشة، عفاف، عالية، عهد، عبير، عروبة، عهود، عفراء، عزيزة، عتاب'],
+'ف':['فارس، فادي، فراس، فؤاد، فهد، فايز، فيصل، فاروق، فواز، فريد','فاطمة، فرح، فريدة، فوزية، فداء، فدوى، فاتن، فريال، فردوس، فلك'],
+'ك':['كريم، كمال، كاظم، كنان، كرم، كاسب، كامل، كايد','كوثر، كريمة، كاميليا، كندا، كنزة، كنانة، كفاية، كيان'],
+'ل':['لؤي، ليث، لطفي، لطيف، لقمان، لبيب، لامع، لافي','ليلى، لينا، لارا، لمى، ليان، لجين، لبنى، لمياء، لانا، لُطفية'],
+'م':['محمد، محمود، مصطفى، مازن، معتز، معاذ، مالك، مراد، مرهف، مروان','مريم، ميس، ملاك، ملك، منى، مها، ميار، مروة، ميرا، مرح'],
+'ن':['نبيل، نادر، ناصر، ناجي، نائل، نايف، نواف، نضال، نور الدين، نزار','ندى، نور، نورا، نجوى، نجلاء، نهى، نسرين، نرمين، نغم، نسمة'],
+'ه':['هادي، هاني، هيثم، هشام، هاشم، هلال، هارون، هزاع','هبة، هدى، هالة، هناء، هيا، هند، هاجر، هنادي، هديل، هتون'],
+'ي':['يوسف، ياسين، ياسر، يحيى، يزيد، يامن، يزن، يونس، يعقوب، يمان','ياسمين، يارا، يسرى، يمنى، ياسمينة، ياقوت، يسر، يقين']};
+for(const [letter,[boys,girls]] of Object.entries(PEOPLE)){
+ const l=letter==='أ'?'الألف':`«${letter}»`;
+ openGroup('أسماء وحروف',`اذكر اسم ولد يبدأ بحرف ${l} :: ${boys}\nاذكر اسم بنت يبدأ بحرف ${l} :: ${girls}`);
+}
+function answer(q,text){const generic=keyOf(text);if(!generic)return {status:'invalid',key:'',label:''};
+ const n=normalize(text);const values=[generic,keyOf(n.replace(/^(?:(?:دوله|بلد|قاره|اماره)\s+)+/,'').replace(/\s+(?:دوله|بلد|قاره|اماره)$/,''))];
+ for(const k of values){const label=q.a.get(k);if(label)return {status:'known',key:keyOf(label),label};}
+ return {status:'pending',key:q.open?generic:values.at(-1)||generic,label:''};
+}
+'use strict';
+const $=id=>document.getElementById(id), txt=(id,text)=>{$(id).textContent=text;}, visible=(id,yes)=>{$(id).hidden=!yes;};
+const APP='mamnou-altakrar-v2', RELAY='wss://bara-alrasma2-relay.bara2-relay-5e285c.workers.dev', WSP='bara2-v1';
+const SAVED=APP+':session', REF=APP+':ref', DRAFT=APP+':draft';
+const CODE=/^[0-9]{4}$/, TOKEN=/^[a-f0-9]{32}$/;
+const CONN={ready:'جارٍ الاتصال…',offline:'تعذر الاتصال. تأكد من الإنترنت وحاول مرة ثانية.',retry:'انقطع الاتصال. نحاول نرجّعك للغرفة…',missing:'الغرفة غير متاحة. تأكد من الكود وأن المضيف فاتح الصفحة.',busy:'تعذّر حجز كود غرفة. جرّب مرة ثانية.',full:'الغرفة ممتلئة.',rate:'محاولات كثيرة. جرّب بعد شوي.',expired:'انتهت مدة الغرفة. افتح غرفة جديدة.',ended:'المضيف سكّر الغرفة.',wrong:'هذا الكود ليس لغرفة مفتوحة للعبة dontrepeat.',late:'الجولة بدأت. اطلب من المضيف يرجع لغرفة الانتظار.',duplicate:'هذا الاسم مستخدم. اختر اسمًا مختلفًا.',kicked:'المضيف أزالك من الغرفة.'};
+const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const newCode=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');
+const codeFormat=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632))).replace(/\D/g,'').slice(0,4);
+const safe=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,n):'';
+function cache(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,JSON.stringify(v));}catch{}}
+function load(k){try{return JSON.parse(sessionStorage.getItem(k));}catch{return null;}}
+let session=null, ref=null, state=null, ws=null, ready=false, online=false, msg='', retry=0, deadline=0, gap=0, busy=0, sentTimer=0, submitting=false, stakePending=0, stakeTimer=0;
+const wires=new Map();
+let lastScreen='', lastQuestion='', reviewDrawn='', lastRx=0;
+const outer={hello:'ready',act:'guess',leave:'leave',state:'view',reject:'reject',closed:'closed',ping:'ping',pong:'pong'};
+function send(op){if(!ready||ws?.readyState!==WebSocket.OPEN||ws.bufferedAmount>131072)return false;try{ws.send(JSON.stringify(op));return true;}catch{return false;}}
+function packet(type,data={},id){return send({op:'data',...(id?{id}:{}),body:{t:outer[type],app:APP,type,...data}});}
+function hash(c){history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''));}
+function detach(){const old=ws;ws=null;ready=false;online=false;clearTimeout(deadline);try{old?.close()}catch{}}
+function clearStake(){stakePending=0;clearTimeout(stakeTimer);}
+function clearSend(){submitting=false;clearTimeout(sentTimer);}
+function forget(why='',preserve=false){const c=preserve&&!session?.host?session?.code||'':'';detach();clearTimeout(retry);retry=gap=busy=0;clearSend();clearStake();wires.clear();session=ref=state=null;msg=CONN[why]||'';cache(SAVED,null);cache(REF,null);cache(DRAFT,null);cache(DRAFT+':review',null);hash(c);$('code').value=c;if($('dialog').open)$('dialog').close();render();}
+function enter(host){if(session)return;const name=safe($('name').value,24),code=host?newCode():codeFormat($('code').value);if(!name||!keyOf(name)){msg='اكتب اسمك أولاً.';render();$('name').focus();return;}if(!CODE.test(code)){msg='اكتب كود الغرفة من 4 أرقام.';render();$('code').focus();return;}session={host,code,name,secret:key(),joined:false,created:Date.now()};connect();}
+function fail(reason='offline'){
+  if(!session)return;
+  if(['expired','ended','kicked'].includes(reason)){forget(reason,true);return;}
+  if(!session.joined){if(session.host&&reason==='busy'&&busy++<4){session.code=newCode();connect();return;}forget(CONN[reason]?reason:'offline',true);return;}
+  detach();clearSend();clearStake();wires.clear();if(ref)update();
+  gap=gap||Date.now();msg=CONN.retry;if(Date.now()-gap>=80000){forget('offline',true);return;}
+  render();clearTimeout(retry);retry=setTimeout(connect,reason==='rate'?6000:1800+Math.random()*650);
+}
+function connect(){if(!session)return;clearTimeout(retry);detach();msg=CONN[session.joined?'retry':'ready'];render();if(gap&&Date.now()-gap>=80000){forget('offline',true);return;}
+  let sock;try{sock=new WebSocket(`${RELAY}/v1/room/${session.code}/${session.host?'host':'guest'}`,session.host?[WSP,session.secret]:[WSP]);}catch{fail();return;}
+  ws=sock;lastRx=Date.now();deadline=setTimeout(()=>{if(ws===sock)fail();},12000);
+  sock.onmessage=e=>{if(ws!==sock||typeof e.data!=='string')return;let m;try{m=JSON.parse(e.data);}catch{return;}if(!m)return;
+    if(m.op==='fail'){fail(m.reason);return;}
+    if(m.op==='ready'&&!ready){ready=true;clearTimeout(deadline);lastRx=Date.now();
+      if(session.host){online=true;msg='';gap=0;session.joined=true;wires.clear();ref=ref||{players:[{id:key(),name:session.name}],settings:{n:10,play:true},used:[],game:null};hash(session.code);cache(SAVED,session);update();}
+      else{deadline=setTimeout(()=>{if(ws===sock&&!online)fail(session.joined?'offline':'wrong');},7000);packet('hello',{key:session.secret,name:session.name});}return;
+    }
+    if(!ready)return;
+    if(session.host){
+      if(m.op==='join'&&typeof m.id==='string'){wires.set(m.id,{seen:Date.now(),seat:null});return;}
+      if(m.op==='gone'){const w=wires.get(m.id);wires.delete(m.id);if(w?.seat)update();return;}
+      if(m.op==='data'&&wires.has(m.id))fromGuest(m.id,m.body);
+    }else if(m.op==='data')fromHost(m.body);
+  };
+  sock.onerror=sock.onclose=()=>{if(ws===sock)fail();};
+}
+function connected(p){return !p.key||[...wires.values()].some(w=>w.seat===p.id);}
+function fromGuest(id,d){const w=wires.get(id);if(!d||d.app!==APP||w.denied)return;w.seen=Date.now();
+  if(d.type==='hello'&&!w.seat){const name=safe(d.name,24), secret=d.key;if(!keyOf(name)||typeof secret!=='string'||!TOKEN.test(secret))return;
+    let p=ref.players.find(x=>x.key===secret);
+    const deny=!p&&(ref.game?'late':ref.players.length>=10?'full':ref.players.some(x=>keyOf(x.name)===keyOf(name))?'duplicate':'');
+    if(deny){packet('reject',{why:deny},id);w.denied=true;return;}
+    if(!p){p={id:key(),key:secret,name};ref.players.push(p);}
+    for(const [other,v] of wires)if(other!==id&&v.seat===p.id){wires.delete(other);send({op:'drop',id:other});}
+    w.seat=p.id;update();return;
+  }
+  const p=ref.players.find(x=>x.id===w.seat);if(!p)return;
+  if(d.type==='leave'){w.seat=null;w.denied=true;if(!ref.game)ref.players=ref.players.filter(x=>x!==p);update();return;}
+  if(d.type==='act'){const ok=d.stake!==undefined?setStake(p.id,d):commit(p.id,d);if(!ok)packet('state',{state:forPlayer(p,false)},id);}
+}
+function fromHost(d){if(!d||d.app!==APP)return;lastRx=Date.now();if(d.type==='reject'){forget(d.why,true);return;}if(d.type==='closed'){forget('ended',true);return;}if(d.type==='ping'){packet('pong');return;}if(d.type!=='state'||!d.state?.me)return;
+  clearTimeout(deadline);gap=0;online=true;msg='';session.joined=true;hash(session.code);cache(SAVED,session);state=d.state;
+  if(state.game?.mine||state.game?.phase!=='play')clearSend();
+  if(state.game?.bonus?.weight||state.game?.phase!=='wager')clearStake();render();
+}
+function refreshPeers(){if(!session?.joined||!online)return;if(!session.host){if(Date.now()-lastRx>37000)fail();return;}
+  let changed=false;for(const [id,w] of wires){if(Date.now()-w.seen>35000){send({op:'drop',id});wires.delete(id);changed=changed||!!w.seat;}else if(w.seat)packet('ping',{},id);}
+  if(changed)update();
+}
+setInterval(refreshPeers,10000);
+function activeSeats(g){return g.bonus?.ids||g.ids;}
+function questionOf(g){return BANK[g.bonus?.question??g.questions[g.i]];}
+function roundKey(g){return g.id+':'+(g.bonus?'bonus-'+g.bonus.num:g.i);}
+function forPlayer(p,host){const g=ref.game;
+  const v={me:p.id,players:ref.players.map(x=>({id:x.id,name:x.name,host:!x.key,on:connected(x)})),settings:{...ref.settings},game:null};if(!g)return v;
+  const open=g.phase==='reveal'||g.phase==='final', player=activeSeats(g).includes(p.id), q=questionOf(g);
+  v.game={id:g.id,round:roundKey(g),phase:g.phase,bonus:g.bonus?{num:g.bonus.num,weight:g.bonus.stakes[p.id]??null,picked:Object.keys(g.bonus.stakes).length}:null,i:g.i,n:g.questions.length,cat:q?.cat||'',prompt:q?.prompt||'',player,spent:!g.bonus&&player?(g.spent?.[p.id]||[]):[],mine:player?g.entries[p.id]||null:null,submitted:Object.keys(g.entries).length,total:activeSeats(g).length,
+    result:open?g.result:null,rank:g.ids.map(id=>({id,name:ref.players.find(x=>x.id===id).name,score:g.scores[id]})).sort((a,b)=>b.score-a.score)};
+  if(host&&g.phase==='review')v.game.entries=g.entries;
+  return v;
+}
+function update(){if(!ref||!session?.host)return;cache(REF,ref);state=forPlayer(ref.players[0],true);render();if(!online)return;for(const [id,w] of wires){const p=ref.players.find(x=>x.id===w.seat);if(p)packet('state',{state:forPlayer(p,false)},id);}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function draw(n){
+  const used=new Set(ref.used);const unused=BANK.map((_,i)=>i).filter(i=>!used.has(i));
+  // Include one reference-list question while available; spread the rest across topic groups.
+  const picks=[];const finitePool=shuffle(unused.filter(i=>!BANK[i].open));if(finitePool.length)picks.push(finitePool[0]);
+  const rest=unused.filter(i=>!picks.includes(i));const opens=rest.filter(i=>BANK[i].open);const pool=opens.length>=n-picks.length?opens:rest;
+  const groups=Object.groupBy?Object.groupBy(pool,i=>BANK[i].cat):pool.reduce((a,i)=>((a[BANK[i].cat]??=[]).push(i),a),{});
+  Object.values(groups).forEach(shuffle);while(picks.length<n){const g=shuffle(Object.values(groups).filter(x=>x.length));if(!g.length)break;for(const list of g){picks.push(list.pop());if(picks.length===n)break;}}
+  if(picks.length<n){const add=shuffle(BANK.map((_,i)=>i).filter(i=>!picks.includes(i))).slice(0,n-picks.length);ref.used=[...picks,...add];picks.push(...add);}else ref.used.push(...picks);
+  return picks;
+}
+function eligible(){return ref.players.filter(p=>p.key?connected(p):ref.settings.play).map(p=>p.id);}
+function begin(){if(!session?.host||!online||ref.game)return;const ids=eligible();if(ids.length<2)return;
+  ref.game={id:key(),phase:'play',i:0,questions:draw(ref.settings.n),ids,entries:{},spent:{},scores:Object.fromEntries(ids.map(id=>[id,0])),result:null};update();
+}
+function commit(id,d){const g=ref?.game;
+  if(!online||g?.phase!=='play'||d.round!==roundKey(g)||!activeSeats(g).includes(id)||g.entries[id])return false;
+  const text=safe(d.text,100), weight=d.weight;if(!keyOf(text)||!Number.isInteger(weight)||(g.bonus?weight!==g.bonus.stakes[id]:weight<1||weight>g.questions.length||g.spent?.[id]?.includes(weight)))return false;
+  if(!g.bonus)((g.spent??={})[id]??=[]).push(weight);
+  g.entries[id]={text,weight};update();return true;
+}
+function verdict(q,text,override){const a=answer(q,text);return {...a,valid:!!a.key&&(override==='yes'||(override!=='no'&&a.status==='known')),pending:!!a.key&&a.status==='pending'&&override!=='yes'&&override!=='no'};}
+function settle(g,q,edits){const tally=new Map();const answers=activeSeats(g).map(id=>{const raw=g.entries[id];if(!raw){const weight=g.bonus?.stakes[id]||0;return {id,text:'',weight,status:'missing',gain:weight?-weight:0};}const text=safe(edits[id]?.text??raw.text,100),a=verdict(q,text,edits[id]?.mode);
+  if(a.valid)tally.set(a.key,(tally.get(a.key)||0)+1);
+  return {id,text,label:a.label,key:a.key,weight:raw.weight,status:a.valid?'valid':'invalid',gain:0};});
+  return answers.map(({key:normalized,...a})=>{if(a.status==='valid'){if(tally.get(normalized)===1){a.status='unique';a.gain=a.weight;}else a.status='repeat';}if(g.bonus&&a.status!=='unique')a.gain=-a.weight;return a;});
+}
+function lock(){if(!online||ref?.game?.phase!=='play')return;const g=ref.game;
+  if(Object.keys(g.entries).length<activeSeats(g).length&&!confirm(g.bonus?'في لاعبين لسه ما جاوبوا. إذا سكّرت الفاصل رح ينخصم من كل واحد رهانه. تكمّل؟':'في لاعبين لسه ما جاوبوا. إذا أغلقت السؤال، يأخذون صفرًا. تكمّل؟'))return;
+  g.phase='review';update();
+}
+function score(){if(!online||ref?.game?.phase!=='review')return;const g=ref.game, edits={};
+  for(const row of $('review-rows').querySelectorAll('[data-seat]'))edits[row.dataset.seat]={text:row.querySelector('input').value,mode:row.querySelector('select').value};
+  const q=questionOf(g);if(Object.values(edits).some(e=>verdict(q,e.text,e.mode).pending))return;
+  g.result=settle(g,q,edits);for(const r of g.result)g.scores[r.id]+=r.gain;g.phase='reveal';update();
+}
+function leaders(g){const best=Math.max(...g.ids.map(id=>g.scores[id]));return g.ids.filter(id=>g.scores[id]===best);}
+const STAKE_OPTIONS=[10,15,20];
+function setStake(id,d){
+  const g=ref?.game;
+  if(!online||g?.phase!=='wager'||d.round!==roundKey(g)||!g.bonus.ids.includes(id)||g.bonus.stakes[id]||!STAKE_OPTIONS.includes(d.stake))return false;
+  g.bonus.stakes[id]=d.stake;
+  if(Object.keys(g.bonus.stakes).length===g.bonus.ids.length)g.phase='play';
+  update();return true;
+}
+function startBonus(g,ids){
+  g.bonus={num:(g.bonus?.num||0)+1,question:draw(1)[0],ids,stakes:{}};
+  g.entries={};g.result=null;g.phase='wager';
+}
+function next(){
+  if(!online||ref?.game?.phase!=='reveal')return;const g=ref.game;
+  if(g.bonus){const top=leaders(g);if(top.length>1)startBonus(g,top);else g.phase='final';}
+  else if(g.i+1===g.questions.length)startBonus(g,leaders(g));
+  else{g.i++;g.entries={};g.result=null;g.phase='play';}
+  update();
+}
+function eject(p){if(!online||!session?.host||ref.game||!p.key||!confirm(`إزالة ${p.name} من الغرفة؟`))return;
+  for(const [id,w] of wires)if(w.seat===p.id){packet('reject',{why:'kicked'},id);w.seat=null;w.denied=true;}
+  ref.players=ref.players.filter(x=>x!==p);update();
+}
+function el(tag,text,cl){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cl)e.className=cl;return e;}
+function badge(text){return el('span',text,'tag');}
+function item(name,detail,value,extra=''){const row=el('div',null,'item'+(extra?' '+extra:''));const body=el('div');body.append(el('strong',name,'break'));if(detail)body.append(el('div',detail,'muted break'));row.append(body);if(value!=null)row.append(el('span',value,'points'));return row;}
+function screen(which){if(lastScreen===which)return;lastScreen=which;for(const x of ['entry','lobby','game'])visible(x,x===which);window.scrollTo(0,0);}
+function review(g){const can=session.host;
+  txt('review-help',can?'صحّح النص أو غيّر الحكم قبل الكشف. أي جواب خارج القائمة بدّه قبول أو رفض منك. الوزن ما بيتغيّر.':'تم إغلاق السؤال. المضيف يراجع الإجابات قبل الكشف.');
+  visible('score',can);if(!can){visible('pending',false);return;}if(reviewDrawn===g.round){reviewReady();return;}reviewDrawn=g.round;
+  const wrap=$('review-rows');wrap.replaceChildren();const q=questionOf(ref.game);
+  const saved=load(DRAFT+':review');
+  function remember(){const items={};for(const row of wrap.querySelectorAll('[data-seat]'))items[row.dataset.seat]={text:row.querySelector('input').value,mode:row.querySelector('select').value};cache(DRAFT+':review',{round:g.round,items});}
+  for(const r of g.rank){const raw=g.entries[r.id];if(!raw){wrap.append(item(r.name,'لم يرسل إجابة',null));continue;}
+    const row=el('div',null,'correction answer-tile');row.dataset.seat=r.id;row.append(el('div',`${r.name} · وزن ${raw.weight}`,'break'));const inp=el('input');inp.id='review-'+r.id;inp.dir='auto';inp.maxLength=100;
+    const existing=saved?.round===g.round?saved.items[r.id]:null;inp.value=existing?.text??raw.text;
+    const il=el('label','نص الإجابة');il.htmlFor=inp.id;const ic=el('div');ic.append(il,inp);
+    const sel=el('select');sel.id='verdict-'+r.id;for(const [id,name] of [['auto','تلقائي'],['yes','اقبل الإجابة'],['no','ارفض الإجابة']]){const o=el('option',name);o.value=id;sel.append(o);}sel.value=existing?.mode||'auto';
+    const sl=el('label','الحكم');sl.htmlFor=sel.id;const sc=el('div');sc.append(sl,sel);
+    const h=el('small','','review-hint');function note(){const v=verdict(q,inp.value,sel.value);row.dataset.pending=v.pending?'1':'0';row.classList.toggle('priority',v.pending);h.textContent=!v.key?'إجابة فارغة أو بلا حروف أو أرقام':v.pending?'إجابة أخرى. اختَر قبولها أو رفضها.':!v.valid?'لن تُحتسب':v.label?`ستُحتسب باسم: ${v.label}`:'مقبولة بقرار المضيف';h.className='review-hint status '+(v.pending?'pending':v.valid?'found':'invalid');}
+    note();inp.oninput=sel.onchange=()=>{note();remember();reviewReady();};row.append(ic,sc,h);wrap.append(row);
+  }
+  reviewReady();
+}
+function reviewReady(){const n=$('review-rows').querySelectorAll('[data-pending="1"]').length;visible('pending',n>0);txt('pending',n===1?'في إجابة خارج القائمة تنتظر قرارك.':`إجابات خارج القائمة تنتظر قرارك: ${n}`);$('score').disabled=!online||n>0;}
+const statuses={unique:'صحيحة وفريدة',repeat:'مكررة',invalid:'غير مقبولة',missing:'لم يرسل إجابة'};
+let weightChoice=0;
+function renderWeights(g){
+  const spent=new Set(g.spent||[]), wrap=$('weights');
+  if(spent.has(weightChoice)||weightChoice>g.n)weightChoice=0;
+  if(wrap.children.length!==g.n){
+    wrap.replaceChildren();
+    for(let i=1;i<=g.n;i++){
+      const b=el('button',null,'alt weight-option'), note=el('small');
+      b.type='button';b.dataset.weight=i;note.hidden=true;b.append(el('span',String(i)),note);wrap.append(b);
+    }
+  }
+  txt('weight-count',`المتبقي: ${g.n-spent.size} من ${g.n}`);
+  for(const b of wrap.children){
+    const n=Number(b.dataset.weight), used=spent.has(n), picked=n===weightChoice;
+    b.disabled=used||!online||submitting;b.classList.toggle('used',used);
+    b.setAttribute('aria-pressed',String(picked));
+    b.lastElementChild.hidden=!used&&!picked;b.lastElementChild.textContent=used?'مستخدم':'مختار';
+  }
+}
+function render(){
+  const joined=!!(session?.joined&&state);visible('notice',!!msg);txt('notice',msg);$('create').disabled=$('join-btn').disabled=!!session;visible('leave',joined);txt('leave',session?.host?'إغلاق الغرفة للجميع':'الخروج من الغرفة');
+  if(!joined){screen('entry');lastQuestion=reviewDrawn='';return;}
+  const g=state.game,can=session.host;
+  if(!g){screen('lobby');lastQuestion=reviewDrawn='';txt('roomno',session.code);txt('count',`${state.players.filter(x=>x.on).length} متصل`);visible('settings',can);visible('waiting',!can);$('length').value=String(state.settings.n);$('host-play').checked=state.settings.play;
+    $('start').disabled=!can||!online||eligible().length<2;$('length').disabled=$('host-play').disabled=!online;
+    const roster=$('roster');roster.replaceChildren();for(const p of state.players){const r=item(p.name,[p.host?'المضيف':'',!p.on?'غير متصل':''].filter(Boolean).join(' · '),null);if(can&&!p.host){const x=el('button','إزالة','alt mini danger');x.type='button';x.setAttribute('aria-label',`إزالة ${p.name}`);x.disabled=!online;x.onclick=()=>eject(ref.players.find(o=>o.id===p.id));r.append(x);}roster.append(r);}return;
+  }
+  if($('dialog').open)$('dialog').close();screen('game');
+  if(lastQuestion!==g.round){lastQuestion=g.round;reviewDrawn='';clearSend();clearStake();const draft=load(DRAFT);$('answer').setCustomValidity('');$('answer').value=draft?.round===g.round?draft.text:'';weightChoice=draft?.round===g.round?Number(draft.weight)||0:0;
+    window.scrollTo(0,0);
+  }
+  const wagering=g.phase==='wager', playing=g.phase==='play', bonus=g.bonus;
+  const showStakes=!!bonus&&g.player&&(wagering||playing), selected=bonus?.weight||stakePending;
+  visible('question-panel',g.phase!=='final');visible('category',!!g.cat);txt('category',g.cat);
+  txt('step',bonus?`السؤال الفاصل${bonus.num>1?' '+bonus.num:''}`:`السؤال ${g.i+1} من ${g.n}`);
+  txt('prompt',g.prompt||'السؤال الفاصل');visible('question-progress',!bonus);$('bar').style.width=`${100*(g.i+1)/g.n}%`;
+  visible('stakes',showStakes);
+  $('stakes').querySelectorAll('button').forEach(b=>{
+    b.disabled=!online||!wagering||!!selected;
+    b.setAttribute('aria-pressed',String(Number(b.dataset.stake)===selected));
+  });
+  const stakeNote=wagering?(stakePending?'جارٍ تثبيت الرهان…':g.player&&!bonus.weight?'اختَر رهانك.':`بانتظار الرهانات: ${bonus.picked} من ${g.total}`):'';
+  visible('stake-note',!!stakeNote);txt('stake-note',stakeNote);
+  visible('answer-panel',playing);visible('review-panel',g.phase==='review');visible('reveal-panel',g.phase==='reveal');visible('ranking-panel',g.phase==='reveal'||g.phase==='final');
+  if(wagering)return;
+  if(playing){
+    visible('answer-form',g.player&&!g.mine);visible('spectator',!!bonus&&!g.player);visible('weight-field',!bonus);if(!bonus&&g.player&&!g.mine)renderWeights(g);visible('sent',!!g.mine);if(g.mine)txt('sent',`تم تثبيت إجابتك بوزن ${g.mine.weight}: «${g.mine.text}».`);
+    $('submit').disabled=!online||submitting||(!bonus&&!weightChoice);$('submit').textContent=submitting?'جارٍ تثبيت الإجابة…':'ثبّت إجابتي';
+    txt('progress',`${g.submitted} من ${g.total} ثبّتوا إجاباتهم.`);visible('lock',can);$('lock').disabled=!online;return;
+  }
+  if(g.phase==='review'){review(g);return;}
+  if(g.phase==='reveal'){
+    const r=$('results');r.replaceChildren();for(const a of g.result){const p=g.rank.find(x=>x.id===a.id);const row=item(p.name,`${a.text||'بدون إجابة'} · ${statuses[a.status]}`,a.gain>0?`+${a.gain}`:String(a.gain),a.gain>0?'winner':'');row.lastElementChild.dir='ltr';r.append(row);}
+    visible('next',can);visible('next-hint',!can);$('next').disabled=!online;txt('next',g.bonus?(g.rank[0].score===g.rank[1]?.score?'سؤال فاصل جديد':'النتيجة النهائية'):g.i+1===g.n?'ابدأ السؤال الفاصل':'السؤال التالي');
+  }
+  const final=g.phase==='final', rank=$('ranking');rank.replaceChildren();txt('ranking-title',final?'النتيجة النهائية':'الترتيب بعد هذا السؤال');let place=0, previous=null;
+  for(const [i,p] of g.rank.entries()){if(p.score!==previous)place=i+1;previous=p.score;const title=p.name+(p.id===state.me?' (أنت)':'');rank.append(item(title,final&&place===1?(g.rank.filter(x=>x.score===p.score).length>1?'الأول مكرّر':'الفائز'):`المركز ${place}`,p.score,final&&place===1?'winner':''));}
+  visible('rematch',can&&final);$('rematch').disabled=!online;
+}
+function rememberAnswer(){if(state?.game?.phase==='play')cache(DRAFT,{round:state.game.round,text:$('answer').value,weight:weightChoice});}
+$('answer').oninput=rememberAnswer;
+$('weights').onclick=e=>{
+  const b=e.target.closest('[data-weight]'),g=state?.game;
+  if(!b||b.disabled||!online||g?.phase!=='play'||g.bonus||!g.player||g.mine)return;
+  weightChoice=Number(b.dataset.weight);rememberAnswer();render();
+};
+$('answer-form').onsubmit=e=>{e.preventDefault();const g=state?.game;if(!online||!g?.player||g.mine||g.phase!=='play'||submitting)return;
+  const text=safe($('answer').value,100), weight=g.bonus?g.bonus.weight:weightChoice;if(!g.bonus&&(!weight||(g.spent||[]).includes(weight)))return;if(!keyOf(text)){$('answer').setCustomValidity('اكتب إجابة فيها حروف أو أرقام.');$('answer').reportValidity();$('answer').addEventListener('input',()=>$('answer').setCustomValidity(''),{once:true});return;}
+  const d={round:g.round,text,weight};if(session.host){commit(state.me,d);return;}submitting=true;if(!packet('act',d))submitting=false;clearTimeout(sentTimer);sentTimer=setTimeout(()=>{submitting=false;render();},3000);render();
+};
+$('join').onsubmit=e=>{e.preventDefault();enter(false);};$('create').onclick=()=>enter(true);
+$('code').oninput=()=>{$('code').value=codeFormat($('code').value);};
+$('length').onchange=()=>{const n=Number($('length').value);if(online&&ref&&!ref.game&&[10,15,20].includes(n)){ref.settings.n=n;update();}};
+$('host-play').onchange=()=>{if(online&&ref&&!ref.game){ref.settings.play=$('host-play').checked;update();}};
+$('stakes').onclick=e=>{const b=e.target.closest('[data-stake]'),g=state?.game;if(!b||b.disabled||!online||g?.phase!=='wager'||!g.player||g.bonus.weight||stakePending)return;const d={round:g.round,stake:Number(b.dataset.stake)};
+  if(session.host){setStake(state.me,d);return;}
+  if(packet('act',d)){stakePending=d.stake;stakeTimer=setTimeout(()=>{clearStake();render();},3000);render();}
+};
+$('start').onclick=begin;$('lock').onclick=lock;$('score').onclick=score;$('next').onclick=next;$('rematch').onclick=()=>{if(online&&ref?.game?.phase==='final'){ref.game=null;ref.players=ref.players.filter(connected);update();}};
+$('leave').onclick=()=>{if(!session)return;if(!confirm(session.host?'رح تسكر الغرفة عند الجميع. متأكد؟':'تطلع من الغرفة؟'))return;
+  if(session.host){for(const [id,w] of wires)if(w.seat)packet('closed',{},id);send({op:'end'});}
+  else packet('leave');forget();
+};
+$('share').onclick=()=>{const u=new URL(location.href);u.search='';u.hash=session.code;$('invite').value=u.href;visible('qr-area',false);$('show-qr').setAttribute('aria-expanded','false');txt('show-qr','إظهار رمز QR');txt('copy-note','');$('dialog').showModal();};
+$('dismiss').onclick=()=>$('dialog').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('invite').value);txt('copy-note','تم نسخ الرابط.');}catch{$('invite').focus();$('invite').select();txt('copy-note','انسخ الرابط المحدد.');}};
+$('show-qr').onclick=()=>{const opening=$('qr-area').hidden;if(opening){try{const bits=BaraQR.encode($('invite').value,'raw',{border:4,ecc:'medium'}),c=$('qr'),factor=8;c.width=c.height=bits.length*factor;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#000';bits.forEach((r,y)=>r.forEach((on,x)=>{if(on)ctx.fillRect(x*factor,y*factor,factor,factor);}));}catch{txt('copy-note','لم يظهر الرمز. شارك الرابط بدلًا منه.');return;}}visible('qr-area',opening);$('show-qr').setAttribute('aria-expanded',opening);txt('show-qr',opening?'إخفاء رمز QR':'إظهار رمز QR');};
+txt('bank-count',`${BANK.length} سؤالًا متنوعًا`);
+const invite=CODE.test(location.hash.slice(1))?location.hash.slice(1):'', saved=load(SAVED), record=load(REF);
+$('code').value=invite;if(invite)txt('entry-title','انضم للغرفة');
+if(invite&&saved?.joined&&(!saved.host||Date.now()-saved.created<7200000)&&saved.code===invite&&TOKEN.test(saved.secret)&&(!saved.host||record?.players?.length)){
+  session=saved;ref=saved.host?record:null;
+  // Keep rooms started before the individual-wager update resumable.
+  const g=ref?.game;
+  if(g&&!g.spent)g.spent=g.bonus?{}:Object.fromEntries(Object.entries(g.entries).map(([id,a])=>[id,[a.weight]]));
+  if(g?.phase==='vote'||g?.phase==='vote-tie')startBonus(g,leaders(g));
+  else if(g?.bonus){
+    if(!g.bonus.stakes)g.bonus.stakes=Object.fromEntries(g.bonus.ids.map(id=>[id,g.bonus.weight]));
+    if(g.phase==='wager'){
+      if(g.bonus.question==null)g.bonus.question=draw(1)[0];
+      if(Object.keys(g.bonus.stakes).length===g.bonus.ids.length)g.phase='play';
+    }
+  }
+  $('name').value=saved.name;gap=Date.now();if(ref)state=forPlayer(ref.players[0],true);connect();
+}else render();
+</script>
+</body></html>
