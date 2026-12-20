@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141125">
-<meta name="description" content="ألعاب جماعية: برا الرسمة، كود نيمز، dontrepeat وعلى الجبهة، وقول ولا تقول وبرا السالفة. اختاروا لعبة والعبوا سوا.">
+<meta name="description" content="ألعاب جماعية: برا الرسمة، كود نيمز، ممنوع التكرار، وعلى الجبهة، وقول ولا تقول وبرا السالفة. اختاروا لعبة والعبوا سوا.">
 <title>Online Games | يلا نلعب</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="art/app-icon-180.png">
+<script src="install.js" defer></script>
 </head>
 <body>
 <div class="shell">
@@ -17,7 +20,7 @@
 </header>
 <main>
 <section class="hero" aria-labelledby="welcome">
-  <div class="hero-copy"><p class="eyebrow"><i></i> ألعاب جماعية</p><h1 id="welcome">يلا <span>نلعب!</span></h1><p class="lead">لَمّوا أصحابكم واختاروا لعبة. على جهاز واحد أو كل واحد من جهازه.</p><a class="start" href="#games">اختاروا لعبة <span aria-hidden="true">↓</span></a></div>
+  <div class="hero-copy"><p class="eyebrow"><i></i> ألعاب جماعية</p><h1 id="welcome">يلا <span>نلعب!</span></h1><p class="lead">لَمّوا أصحابكم واختاروا لعبة. على جهاز واحد أو كل واحد من جهازه.</p><div class="hero-actions"><a class="start" href="#games">اختاروا لعبة <span aria-hidden="true">↓</span></a><button type="button" class="install-launch" id="install-launch" aria-haspopup="dialog" aria-controls="install-dialog" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>تثبيت اللعبة</button></div></div>
   <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><img src="art/icon.svg" alt="" width="170" height="170"><i>✦</i><i>✧</i></div>
 </section>
 <section class="catalog" id="games" aria-labelledby="games-title">
@@ -33,7 +36,7 @@
     </article>
     <article class="game orange">
       <div class="cover"><img src="art/dontrepeat.svg" alt="بطاقتان مختلفتان وبينهما رمز منع التكرار" width="480" height="260"><span>أسئلة وتحدّي</span></div>
-      <div class="content"><h3><bdi>dontrepeat</bdi></h3><p>جاوبوا بإجابة صح ما حدا غيركم اختارها.</p><div class="modes"><a class="fill" href="dontrepeat.html" aria-label="dontrepeat، أجهزة متعددة">أجهزة متعددة</a></div></div>
+      <div class="content"><h3>ممنوع التكرار</h3><p>جاوبوا بإجابة صح ما حدا غيركم اختارها.</p><div class="modes"><a class="fill" href="dontrepeat.html" aria-label="ممنوع التكرار، أجهزة متعددة">أجهزة متعددة</a></div></div>
     </article>
     <article class="game green">
       <div class="cover"><img src="art/headsup.svg" alt="لاعب يحمل هاتفاً على جبهته وعليه علامة استفهام" width="480" height="260"><span>تخمين سريع</span></div>
@@ -50,6 +53,22 @@
   </div>
 </section>
 </main>
+<dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title">
+  <form method="dialog"><button type="submit" class="install-close" aria-label="إغلاق">×</button></form>
+  <div class="install-heading"><img src="art/app-icon-180.png" width="48" height="48" alt=""><h2 id="install-title">ثبّت «يلا نلعب»</h2></div>
+  <p>ضيف أيقونة الألعاب على شاشتك الرئيسية، بدون متجر.</p>
+  <div class="install-platforms" role="group" aria-label="اختار جهازك">
+    <button type="button" id="install-android" aria-pressed="false" aria-controls="android-guide" dir="ltr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m5 10-2-3m16 3 2-3"/><path d="M2 18c0-5 4-9 10-9s10 4 10 9Z" fill="currentColor"/><path d="M8 14h.01M16 14h.01" stroke="#251d38" stroke-width="2"/></svg>Android</button>
+    <button type="button" id="install-apple" aria-pressed="false" aria-controls="apple-guide" dir="ltr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.7 12.7c0-1.7.8-3 2.2-3.9-.9-1.3-2.3-2-4-2.1-1.6-.2-3 .9-3.7.9-.8 0-2.1-.9-3.4-.8-1.8 0-3.4 1-4.3 2.5-1.9 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.5 3.2 2.4 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.7c1.4 0 2.3-1.2 3.2-2.4 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-3.9ZM15.9 5.1c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.5-.6.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.3Z" transform="translate(-1 0)"/></svg>iPhone / iPad</button>
+  </div>
+  <section id="android-guide" class="install-guide" hidden>
+    <ol><li>افتح الرابط في <bdi>Chrome</bdi>.</li><li>من قائمة <bdi>⋮</bdi> اختار «إضافة إلى الشاشة الرئيسية»، وبعدها «تثبيت» إذا ظهر. في بعض النسخ بيظهر «تثبيت التطبيق» مباشرة.</li></ol>
+  </section>
+  <section id="apple-guide" class="install-guide" hidden>
+    <ol><li>افتح الرابط في <bdi>Safari</bdi> واضغط زر المشاركة <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-8 4-4 4 4M8 9H5v12h14V9h-3"/></svg>. لو مش ظاهر، دور عليه في قائمة «المزيد».</li><li>اختار «إضافة إلى الشاشة الرئيسية».</li><li>فعّل «فتح كتطبيق ويب» إذا ظهر، واضغط «إضافة».</li></ol>
+  </section>
+  <p class="install-status" id="install-status" role="status" hidden></p>
+</dialog>
 <footer><bdi>Online Games</bdi><a href="#top" aria-label="الرجوع لأعلى الصفحة">فوق <span aria-hidden="true">↑</span></a></footer>
 </div>
 </body></html>
